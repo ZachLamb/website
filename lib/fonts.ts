@@ -29,9 +29,15 @@ export const plexMono = IBM_Plex_Mono({
 // The poster voice: tall, heavy, condensed capitals, in the manner of the
 // hand-cut gothic lettering on screen-printed national park posters. Used
 // for the name, section titles and labels; never for running text.
+// next/font has no metrics for Big Shoulders to size a fallback with, so it
+// would set --font-display to the web font alone and text would show in the
+// browser's default serif until it loads. List condensed fallbacks instead,
+// matching the stack in globals.css.
 export const bigShoulders = Big_Shoulders({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-display',
   weight: ['600', '800', '900'],
+  adjustFontFallback: false,
+  fallback: ['Arial Narrow', 'Helvetica Neue', 'Impact', 'sans-serif'],
 });
