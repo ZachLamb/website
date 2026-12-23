@@ -90,7 +90,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <Navbar />
         <TrailRail />
         <main id="main-content">{children}</main>
-        <Footer />
+        <Footer year={new Date().getFullYear()} />
         <BackToTopButton />
         <Analytics />
       </MotionProvider>

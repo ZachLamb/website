@@ -9,7 +9,12 @@ import { useLocaleContext } from '@/components/providers/LocaleProvider';
 const linkClasses =
   'text-stone hover:text-blaze-bright focus-visible:ring-blaze-bright flex min-h-11 items-center rounded-sm font-mono text-xs tracking-[0.16em] uppercase transition-colors focus-visible:ring-2 focus-visible:outline-none';
 
-export function Footer() {
+/**
+ * `year` comes from the server render. Computing it here would run again in
+ * the browser, and a page built in one year and opened in the next would
+ * render a different year than its HTML, a hydration mismatch.
+ */
+export function Footer({ year }: { year: number }) {
   const { locale, messages } = useLocaleContext();
   const pathname = usePathname();
   const basePath = pathname?.startsWith('/')
@@ -27,7 +32,7 @@ export function Footer() {
             {messages.footer.endOfTrail}
           </p>
           <p className="text-stone mt-2 text-sm">
-            &copy; {new Date().getFullYear()} {messages.site.name}
+            &copy; {year} {messages.site.name}
           </p>
         </div>
 
