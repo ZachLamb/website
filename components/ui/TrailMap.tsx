@@ -86,6 +86,7 @@ export function TrailMap({ stops, title, legendLabel, className }: TrailMapProps
               strokeWidth="14"
               strokeLinecap="round"
               strokeDasharray="1"
+              data-route-draw=""
               style={{
                 animation: `route-draw ${DRAW_DURATION}s ease-in-out ${DRAW_DELAY}s both`,
               }}

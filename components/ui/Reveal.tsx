@@ -15,8 +15,8 @@ interface RevealProps {
 /**
  * Fades its children up once, the first time they scroll into view. The
  * motion is a CSS transition (see `.reveal` in globals.css), so it costs
- * nothing while scrolling and is switched off wholesale by the
- * reduced-motion rule there. app/[locale]/layout.tsx ships a <noscript>
+ * nothing while scrolling, and the reduced-motion rule there shows the
+ * content straight away. app/[locale]/layout.tsx ships a <noscript>
  * override so the content is never left hidden if scripts do not run.
  */
 export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: RevealProps) {

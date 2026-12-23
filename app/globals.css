@@ -155,20 +155,28 @@ body {
   }
 }
 
+/* Reduced motion switches off what moves: the hero entrance, scroll reveals,
+   the route drawing itself, the waypoint markers popping in and the pulsing
+   "you are here" marker. Each shows its finished state at once. Colour and
+   focus transitions stay, since they don't move anything. The !important is
+   for the map, whose animations are inline styles. Motion components follow
+   the same setting through MotionConfig reducedMotion="user". */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-    scroll-behavior: auto !important;
+  .animate-rise,
+  [data-route-draw],
+  [data-map-marker],
+  [data-state='here'] {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
