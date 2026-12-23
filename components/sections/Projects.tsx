@@ -8,7 +8,6 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { publishedProjects } from '@/data/projects';
 import type { Project } from '@/data/projects';
-import { waypointNumber } from '@/lib/waypoints';
 
 function ProjectLink({
   href,
@@ -36,9 +35,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal delay={index * 0.06}>
       <Card className="flex h-full flex-col p-5 sm:p-6">
-        <h3 className="text-ink font-serif text-2xl leading-tight font-semibold">
-          {project.title}
-        </h3>
+        <h3 className="text-ink text-2xl leading-tight font-semibold">{project.title}</h3>
         <p className="text-blaze mt-1 text-sm font-medium">{project.tagline}</p>
         <p className="text-ink-soft mt-3 text-base leading-relaxed">{project.description}</p>
 
@@ -89,13 +86,7 @@ export function Projects({ messages }: { messages: Messages }) {
 
   return (
     <Section id="projects" surface="meadow" after="paper">
-      <SectionHeading
-        sectionId="projects"
-        number={waypointNumber('projects')}
-        kicker={messages.kickers.projects}
-      >
-        {messages.sections.projects}
-      </SectionHeading>
+      <SectionHeading sectionId="projects">{messages.sections.projects}</SectionHeading>
       <p className="text-ink-soft mt-4 max-w-2xl text-lg">{messages.projects.intro}</p>
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">

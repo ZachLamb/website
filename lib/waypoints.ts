@@ -8,12 +8,10 @@ import { hasPublishedProjects } from '@/data/projects';
  */
 export const navLinkIds = [
   { key: 'trailGuide' as const, href: '#about', id: 'about' },
-  { key: 'lodge' as const, href: '#services', id: 'services' },
-  { key: 'trailLog' as const, href: '#experience', id: 'experience' },
   { key: 'selectedWork' as const, href: '#projects', id: 'projects' },
+  { key: 'trailLog' as const, href: '#experience', id: 'experience' },
   { key: 'recommendations' as const, href: '#endorsements', id: 'endorsements' },
   { key: 'gear' as const, href: '#skills', id: 'skills' },
-  { key: 'credentials' as const, href: '#education', id: 'education' },
   { key: 'contact' as const, href: '#contact', id: 'contact' },
 ] as const;
 

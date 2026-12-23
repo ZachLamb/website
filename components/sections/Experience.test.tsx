@@ -34,13 +34,18 @@ describe('Experience', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows every bullet of a role instead of truncating behind a "+N more" label', () => {
+  it('leads each row with one outcome and keeps the rest behind a native disclosure', () => {
     renderWithLocale(<Experience />);
-    const card = screen.getByTestId('experience-card-circadence');
-    const lists = card.querySelectorAll('ul');
-    // First list: the role's bullets. Second: its tech badges.
-    expect(lists[0].querySelectorAll('li')).toHaveLength(5);
-    expect(screen.queryByText(/^\+\d+ more$/)).not.toBeInTheDocument();
+    const entry = experiences.find((e) => e.id === 'circadence')!;
+    const row = screen.getByTestId('experience-card-circadence');
+    const outcome = within(row).getByText(entry.description[0]);
+    expect(outcome.closest('details')).toBeNull();
+    const details = row.querySelector('details')!;
+    expect(details).not.toHaveAttribute('open');
+    expect(within(details).getByText('Details')).toBeInTheDocument();
+    expect(details.querySelectorAll('ul')[0].querySelectorAll('li')).toHaveLength(
+      entry.description.length - 1,
+    );
   });
 
   it('has the experience section id', () => {
@@ -56,42 +61,20 @@ describe('Experience', () => {
     });
   });
 
-  it('renders each featured entry exactly once, each with a marker on the trail line', () => {
+  it('renders each featured entry exactly once, as a row of one ruled index', () => {
     const { container } = renderWithLocale(<Experience />);
     const featured = experiences.filter((e) => e.featured);
     for (const entry of featured) {
       expect(screen.getAllByTestId(`experience-card-${entry.id}`)).toHaveLength(1);
     }
-    expect(container.querySelectorAll('[data-trail-marker]')).toHaveLength(featured.length);
-  });
-
-  it('leaves entries unnumbered: numbers on this page identify sections', () => {
-    const { container } = renderWithLocale(<Experience />);
-    // The only number is the section's own waypoint badge.
-    expect(container.querySelectorAll('[data-waypoint-number]')).toHaveLength(1);
-    const card = screen.getByTestId('experience-card-circadence');
-    expect(within(card).queryByText(/^0\d$/)).not.toBeInTheDocument();
+    const index = screen.getByTestId(`experience-card-${featured[0].id}`).closest('ol')!;
+    expect(index.children).toHaveLength(featured.length);
+    expect(container.querySelector('[data-waypoint-number]')).toBeNull();
   });
 
   it('has no right-aligned prose', () => {
     const { container } = renderWithLocale(<Experience />);
     expect(container.querySelector('.text-right')).toBeNull();
-  });
-
-  it('draws one continuous trail line spanning all featured entries, not one per entry', () => {
-    const { container } = renderWithLocale(<Experience />);
-    const featuredCount = experiences.filter((e) => e.featured).length;
-    // One line per entry would leave gaps at the seams between rows; a
-    // single line drawn once behind the whole list stays unbroken.
-    const lines = container.querySelectorAll('.border-l.border-dashed.left-4');
-    expect(lines.length).toBe(1);
-    expect(featuredCount).toBeGreaterThan(1); // sanity: the test is meaningful
-  });
-
-  it('keeps the trail line off phones, where its width is needed for text', () => {
-    const { container } = renderWithLocale(<Experience />);
-    const line = container.querySelector('.border-l.border-dashed.left-4');
-    expect(line).toHaveClass('hidden', 'md:block');
   });
 
   it('shows every bullet and tech badge of a role', () => {

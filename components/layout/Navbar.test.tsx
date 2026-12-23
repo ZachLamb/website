@@ -21,15 +21,7 @@ describe('Navbar', () => {
 
   it('renders navigation links', () => {
     renderWithLocale(<Navbar />);
-    const links = [
-      'About',
-      'What I Do',
-      'Experience',
-      'Recommendations',
-      'Skills',
-      'Credentials',
-      'Contact',
-    ];
+    const links = ['How I lead', 'Experience', 'Kind words', 'Toolkit', 'Contact'];
     for (const label of links) {
       expect(screen.getAllByText(label).length).toBeGreaterThanOrEqual(1);
     }
@@ -85,12 +77,12 @@ describe('Navbar', () => {
     );
   });
 
-  it('numbers the mobile menu links as waypoints', () => {
+  it('labels the mobile menu links by name, with no ordinals', () => {
     renderWithLocale(<Navbar />);
     const menu = document.getElementById('mobile-nav')!;
     const links = within(menu).getAllByRole('link', { hidden: true });
-    expect(links[0]).toHaveTextContent('01About');
-    expect(links[links.length - 1]).toHaveTextContent(/^0\dContact$/);
+    expect(links[0]).toHaveTextContent(/^How I lead$/);
+    expect(links[links.length - 1]).toHaveTextContent(/^Contact$/);
   });
 
   it('choosing a menu link closes the menu, then scrolls to that section', () => {

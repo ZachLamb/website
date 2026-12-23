@@ -31,17 +31,12 @@ export function Hero({ locale, messages }: { locale: Locale; messages: Messages 
         }}
       >
         <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pt-9 sm:px-6 sm:pt-12 lg:pt-14">
-          <div {...rise(0)} className="animate-rise flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p className="text-mustard font-display text-lg font-extrabold tracking-[0.16em] break-words uppercase sm:text-xl">
-              {messages.hero.subtitle}
-            </p>
-            {siteConfig.availability && (
-              <span className="border-cream/50 text-cream inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
-                <span aria-hidden="true" className="bg-mustard h-1.5 w-1.5 rounded-full" />
-                {siteConfig.availability}
-              </span>
-            )}
-          </div>
+          <p
+            {...rise(0)}
+            className="animate-rise text-mustard font-display text-lg font-extrabold tracking-[0.16em] break-words uppercase sm:text-xl"
+          >
+            {messages.hero.subtitle}
+          </p>
 
           <h1
             {...rise(1)}
@@ -74,12 +69,22 @@ export function Hero({ locale, messages }: { locale: Locale; messages: Messages 
             >
               {messages.hero.learnMore}
             </Button>
+            {/* Availability sits with the actions it qualifies. */}
+            {siteConfig.availability && (
+              // The pill keeps the words legible where they sit over the
+              // landscape (the snowcap is the same cream as the text).
+              <span className="bg-pine/90 text-cream inline-flex items-center gap-2 self-start rounded-full px-3 py-1.5 text-sm font-medium sm:self-center">
+                <span aria-hidden="true" className="bg-mustard h-2 w-2 rounded-full" />
+                {siteConfig.availability}
+              </span>
+            )}
           </div>
         </div>
 
         {/* The landscape. It takes whatever height is left, with a floor so
-            it is never squeezed out on a short screen. */}
-        <PosterScene className="-mt-4 block h-[62vw] min-h-56 w-full overflow-visible sm:-mt-12 sm:h-[46vw] lg:-mt-28 lg:h-auto lg:min-h-0 lg:flex-1" />
+            it is never squeezed out on a short screen. It tucks up under the
+            text only from xl: at lg widths the peaks reach the lede. */}
+        <PosterScene className="-mt-4 block h-[62vw] min-h-56 w-full overflow-visible sm:-mt-12 sm:h-[46vw] lg:-mt-10 lg:h-auto lg:min-h-0 lg:flex-1 xl:-mt-28" />
 
         {/* Caption band, as along the foot of a poster */}
         <div className="bg-pine text-cream relative z-10">
@@ -94,7 +99,7 @@ export function Hero({ locale, messages }: { locale: Locale; messages: Messages 
               className="text-cream/90 max-w-2xl text-sm break-words sm:text-base"
               controlClassName="text-cream/80 hover:text-mustard focus-visible:ring-mustard focus-visible:ring-offset-pine focus-visible:ring-offset-2"
             />
-            <div className="-ml-3 flex flex-wrap items-center md:ml-0">
+            <div className="-ml-3 flex flex-wrap items-center md:ml-0 md:shrink-0 md:flex-nowrap">
               {siteConfig.links.resume && (
                 <a
                   href={siteConfig.links.resume}

@@ -3,9 +3,18 @@ import { renderWithLocale, enMessages } from '@/lib/test-utils';
 import { Skills } from './Skills';
 
 describe('Skills', () => {
-  it('renders "Skills" heading', () => {
+  it('renders the "Toolkit and credentials" heading', () => {
     renderWithLocale(<Skills messages={enMessages} />);
-    expect(screen.getByRole('heading', { level: 2, name: 'Skills' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Toolkit and credentials' }),
+    ).toBeInTheDocument();
+  });
+
+  it('includes the degrees and certifications in the same section', () => {
+    const { container } = renderWithLocale(<Skills messages={enMessages} />);
+    const section = container.querySelector('#skills')!;
+    expect(section).toHaveTextContent('University of Colorado Boulder');
+    expect(section).toHaveTextContent('Certified ScrumMaster (CSM)');
   });
 
   it('renders all 4 category names', () => {
@@ -49,8 +58,16 @@ describe('Skills', () => {
     expect(articles).toHaveLength(0);
   });
 
-  it('renders each category name as a level-3 heading', () => {
+  it('renders each skill category, then Education and Certifications, as level-3 headings', () => {
     renderWithLocale(<Skills messages={enMessages} />);
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
+    const names = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(names).toEqual([
+      'Leadership & Practices',
+      'Frontend',
+      'Backend',
+      'Tools & Infrastructure',
+      'Education',
+      'Certifications & Training',
+    ]);
   });
 });

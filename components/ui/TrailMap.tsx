@@ -53,7 +53,7 @@ export function TrailMap({ stops, title, legendLabel, className }: TrailMapProps
       )}
     >
       {/* Sheet title strip */}
-      <div className="border-ink/70 text-ink flex items-center justify-between gap-3 border-b px-3 py-2 font-mono text-[10px] tracking-[0.16em] uppercase sm:text-[11px]">
+      <div className="border-ink/70 text-ink flex items-center justify-between gap-3 border-b px-3 py-2 font-sans text-[10px] tracking-[0.16em] uppercase sm:text-[11px]">
         <span className="font-medium">{title}</span>
         <span aria-hidden="true" className="text-ink-soft whitespace-nowrap">
           40°15′N 105°37′W
@@ -116,26 +116,26 @@ export function TrailMap({ stops, title, legendLabel, className }: TrailMapProps
 
         {/* Place names. Fixed pixel sizes: these must not shrink with the map. */}
         <span
-          className="text-ink absolute -translate-x-1/2 font-mono text-[9px] leading-tight tracking-wider whitespace-nowrap uppercase sm:text-[10px]"
+          className="text-ink absolute -translate-x-1/2 font-sans text-[9px] leading-tight tracking-wider whitespace-nowrap uppercase sm:text-[10px]"
           style={{ left: pct(SUMMIT[0], MAP_WIDTH), top: pct(SUMMIT[1] - 78, MAP_HEIGHT) }}
         >
           Longs Peak · 14,259′
         </span>
         <span
-          className="text-water absolute -translate-x-1/2 -translate-y-1/2 font-serif text-xs italic sm:text-sm"
+          className="text-water absolute -translate-x-1/2 -translate-y-1/2 font-sans text-xs italic sm:text-sm"
           style={{ left: pct(LAKE[0], MAP_WIDTH), top: pct(LAKE[1], MAP_HEIGHT) }}
         >
           Bear Lake
         </span>
         <span
-          className="text-ink-soft absolute hidden -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] tracking-wider whitespace-nowrap uppercase sm:block"
+          className="text-ink-soft absolute hidden -translate-x-1/2 -translate-y-1/2 font-sans text-[10px] tracking-wider whitespace-nowrap uppercase sm:block"
           style={{ left: pct(WEST_PEAK[0], MAP_WIDTH), top: pct(WEST_PEAK[1], MAP_HEIGHT) }}
         >
           ▲ 12,324′
         </span>
 
         {/* North arrow */}
-        <div className="text-ink absolute top-3 left-3 flex flex-col items-center font-mono text-[10px] leading-none font-medium">
+        <div className="text-ink absolute top-3 left-3 flex flex-col items-center font-sans text-[10px] leading-none font-medium">
           N
           <svg viewBox="0 0 12 22" className="mt-1 h-5 w-3" fill="none" stroke="currentColor">
             <path d="M6 21V2M6 1L2 8M6 1l4 7" strokeWidth="1.3" strokeLinecap="round" />
@@ -143,7 +143,7 @@ export function TrailMap({ stops, title, legendLabel, className }: TrailMapProps
         </div>
 
         {/* Scale bar */}
-        <div className="text-ink absolute right-3 bottom-2.5 font-mono text-[9px] leading-none sm:text-[10px]">
+        <div className="text-ink absolute right-3 bottom-2.5 font-sans text-[9px] leading-none sm:text-[10px]">
           <div className="border-ink flex h-1.5 w-20 border">
             <span className="bg-ink w-1/4" />
             <span className="w-1/4" />
@@ -163,7 +163,7 @@ export function TrailMap({ stops, title, legendLabel, className }: TrailMapProps
             href={stop.href}
             tabIndex={-1}
             data-map-marker={stop.id}
-            className="bg-blaze text-paper ring-paper-raised hover:bg-ink absolute flex h-7 w-7 items-center justify-center rounded-full font-mono text-[11px] font-medium ring-2 transition-colors before:absolute before:-inset-2 before:content-['']"
+            className="bg-blaze text-paper ring-paper-raised hover:bg-ink absolute flex h-7 w-7 items-center justify-center rounded-full font-sans text-[11px] font-medium ring-2 transition-colors before:absolute before:-inset-2 before:content-['']"
             style={{
               left: `${points[i].left}%`,
               top: `${points[i].top}%`,
@@ -184,7 +184,7 @@ export function TrailMap({ stops, title, legendLabel, className }: TrailMapProps
           aria-label={legendLabel}
           // One column on the narrowest phones: at 320px two columns leave too
           // little room for long labels ("Qualifikationen") to stay on a line.
-          className="grid grid-cols-1 gap-x-2 px-2 py-1.5 min-[360px]:grid-cols-2 sm:grid-cols-4 lg:grid-cols-2"
+          className="grid grid-cols-1 gap-x-2 px-2 py-1.5 min-[360px]:grid-cols-2 sm:grid-cols-3"
         >
           {stops.map((stop, i) => (
             <li key={stop.id} className="min-w-0">
@@ -194,7 +194,7 @@ export function TrailMap({ stops, title, legendLabel, className }: TrailMapProps
               >
                 <span
                   aria-hidden="true"
-                  className="border-blaze text-blaze group-hover:bg-blaze group-hover:text-paper flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] font-medium transition-colors"
+                  className="border-blaze text-blaze group-hover:bg-blaze group-hover:text-paper flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-sans text-[10px] font-medium transition-colors"
                 >
                   {formatWaypoint(i + 1)}
                 </span>

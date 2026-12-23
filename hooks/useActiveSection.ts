@@ -5,12 +5,10 @@ import { useEffect, useState } from 'react';
 export const SECTION_IDS = [
   'hero',
   'about',
-  'services',
-  'experience',
   'projects',
+  'experience',
   'endorsements',
   'skills',
-  'education',
   'contact',
 ] as const;
 

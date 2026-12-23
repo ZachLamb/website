@@ -3,17 +3,25 @@ import { renderWithLocale, enMessages } from '@/lib/test-utils';
 import { About } from './About';
 
 describe('About', () => {
-  it('renders "About" heading', () => {
+  it('renders the "How I lead" heading', () => {
     renderWithLocale(<About messages={enMessages} />);
-    expect(screen.getByRole('heading', { level: 2, name: 'About' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'How I lead' })).toBeInTheDocument();
   });
 
-  it('renders stats grid with 4 stat cards', () => {
+  it('keeps years and industries in the reading column, leaving the backlog figure and CSM to their own sections', () => {
     renderWithLocale(<About messages={enMessages} />);
     expect(screen.getByText('10+')).toBeInTheDocument();
-    expect(screen.getByText('Years Building')).toBeInTheDocument();
-    expect(screen.getByText('CSM')).toBeInTheDocument();
-    expect(screen.getByText('409→10')).toBeInTheDocument();
+    expect(screen.getByText(/Years Building/)).toBeInTheDocument();
+    expect(screen.queryByText('409→10')).not.toBeInTheDocument();
+    expect(screen.queryByText('CSM')).not.toBeInTheDocument();
+  });
+
+  it('lists the four practices as terms and descriptions, not a card grid', () => {
+    renderWithLocale(<About messages={enMessages} />);
+    expect(screen.getByRole('heading', { level: 3, name: 'What I do' })).toBeInTheDocument();
+    const terms = document.querySelectorAll('dl dt');
+    expect(terms).toHaveLength(4);
+    expect(terms[0]).toHaveTextContent('Team Leadership');
   });
 
   it('renders bio text mentioning the Lead UI Developer title', () => {
@@ -36,20 +44,5 @@ describe('About', () => {
     renderWithLocale(<About messages={enMessages} />);
     const paragraphs = document.querySelectorAll('p[aria-label]');
     expect(paragraphs).toHaveLength(0);
-  });
-
-  it('prints the stats on one ruled board, numerals in blaze', () => {
-    renderWithLocale(<About messages={enMessages} />);
-    const values = ['10+', '5', 'CSM', '409→10'].map((v) => screen.getByText(v));
-    expect(values[0]).toHaveClass('text-blaze', 'font-serif');
-    // All four cells share a single board rather than being separate cards.
-    const board = values[0].parentElement!.parentElement!;
-    for (const value of values) expect(board).toContainElement(value);
-    expect(board).toHaveClass('grid-cols-2');
-  });
-
-  it('numbers the section as the first waypoint', () => {
-    const { container } = renderWithLocale(<About messages={enMessages} />);
-    expect(container.querySelector('[data-waypoint-number]')).toHaveTextContent('01');
   });
 });

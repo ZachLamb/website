@@ -8,13 +8,11 @@
     "description": "Circadence 的 UI 开发负责人。我带领 UI 工程团队，主持团队的敏捷流程，参与制定产品路线图，并使用 React 和 TypeScript 交付全栈功能。"
   },
   "nav": {
-    "trailGuide": "关于",
+    "trailGuide": "我的领导方式",
     "trailLog": "经历",
     "selectedWork": "精选作品",
-    "recommendations": "推荐",
-    "gear": "技能",
-    "lodge": "我的工作",
-    "credentials": "资历",
+    "recommendations": "推荐语",
+    "gear": "工具",
     "contact": "联系",
     "backToTop": "Zach Lamb – 返回顶部",
     "openMenu": "打开菜单",
@@ -40,7 +38,7 @@
     "mapLegend": "本页章节"
   },
   "about": {
-    "heading": "关于",
+    "heading": "我的领导方式",
     "body": [
       "我是 Circadence 的 UI 开发负责人。日常工作包括带领 UI 团队、主持我们的敏捷流程，并协助产品团队决定接下来做什么。我也仍在写代码，把新功能从 React 前端一路做到 API。"
     ],
@@ -92,20 +90,9 @@
   "sections": {
     "experience": "经历",
     "projects": "精选作品",
-    "endorsements": "推荐",
-    "skills": "技能",
-    "services": "我的工作",
-    "education": "资历"
-  },
-  "kickers": {
-    "about": "起点",
-    "experience": "行山日志",
-    "projects": "观景点",
-    "endorsements": "路上之声",
-    "skills": "行囊",
-    "services": "山屋",
-    "education": "登顶簿",
-    "contact": "终点"
+    "endorsements": "推荐语",
+    "skills": "工具与资质",
+    "services": "我的工作"
   },
   "projects": {
     "intro": "几个项目，展现我如何思考用户、交付以及 AI 真正发挥作用的地方。"
@@ -121,10 +108,12 @@
     "viewFullHistory": "查看完整经历",
     "hideHistory": "隐藏早期经历",
     "earlierRoles": "早期经历",
-    "tenureNote": "我在 Sana Benefits 和 StellarFi 的任职均因公司范围的裁员而结束。"
+    "tenureNote": "我在 Sana Benefits 和 StellarFi 的任职均因公司范围的裁员而结束。",
+    "details": "详情"
   },
   "education": {
-    "certifications": "认证与培训"
+    "certifications": "认证与培训",
+    "degrees": "教育背景"
   },
   "skills": {
     "intro": "我常用的工具和实践 —— 经实战验证，可用于生产环境。"
@@ -168,5 +157,14 @@
       "heading": "Privacy questions",
       "body": "For any privacy-related question, the fastest path is email:"
     }
+  },
+  "proof": {
+    "heading": "前后对比",
+    "before": "个待办事项",
+    "after": "个 Linear 结构化项目",
+    "caption": "在 Circadence，我把待办事项整合为十个 Linear 项目，并为团队建立了第一个稳定的冲刺节奏和回顾会。"
+  },
+  "interlude": {
+    "heading": "把页面看作一条步道"
   }
 }

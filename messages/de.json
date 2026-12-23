@@ -8,13 +8,11 @@
     "description": "Lead UI Developer bei Circadence. Ich leite das UI-Engineering-Team, steuere unseren agilen Prozess, gestalte die Produkt-Roadmap mit und liefere Full-Stack-Features in React und TypeScript."
   },
   "nav": {
-    "trailGuide": "Über mich",
+    "trailGuide": "Wie ich führe",
     "trailLog": "Erfahrung",
     "selectedWork": "Ausgewählte Arbeiten",
-    "recommendations": "Empfehlungen",
-    "gear": "Kenntnisse",
-    "lodge": "Was ich mache",
-    "credentials": "Qualifikationen",
+    "recommendations": "Stimmen",
+    "gear": "Werkzeuge",
     "contact": "Kontakt",
     "backToTop": "Zach Lamb – nach oben",
     "openMenu": "Menü öffnen",
@@ -40,7 +38,7 @@
     "mapLegend": "Abschnitte dieser Seite"
   },
   "about": {
-    "heading": "Über mich",
+    "heading": "Wie ich führe",
     "body": [
       "Ich bin Lead UI Developer bei Circadence. Im Alltag heißt das: das UI-Team leiten, unseren agilen Prozess steuern und gemeinsam mit dem Produktteam entscheiden, was wir als Nächstes bauen. Ich programmiere auch weiterhin selbst und bringe neue Features vom React-Frontend bis zur API."
     ],
@@ -92,20 +90,9 @@
   "sections": {
     "experience": "Erfahrung",
     "projects": "Ausgewählte Arbeiten",
-    "endorsements": "Empfehlungen",
-    "skills": "Kenntnisse",
-    "services": "Was ich mache",
-    "education": "Qualifikationen"
-  },
-  "kickers": {
-    "about": "der Ausgangspunkt",
-    "experience": "das Wanderlogbuch",
-    "projects": "die Aussichtspunkte",
-    "endorsements": "Stimmen vom Weg",
-    "skills": "die Ausrüstung",
-    "services": "die Hütte",
-    "education": "das Gipfelbuch",
-    "contact": "das Wegende"
+    "endorsements": "Stimmen",
+    "skills": "Werkzeuge und Nachweise",
+    "services": "Was ich mache"
   },
   "projects": {
     "intro": "Einige Projekte, die zeigen, wie ich über Nutzer, das Ausliefern und den sinnvollen Einsatz von KI denke."
@@ -121,10 +108,12 @@
     "viewFullHistory": "Vollständigen Werdegang anzeigen",
     "hideHistory": "Frühere Rollen ausblenden",
     "earlierRoles": "frühere Rollen",
-    "tenureNote": "Meine Zeit bei Sana Benefits und StellarFi endete jeweils durch unternehmensweite Entlassungen."
+    "tenureNote": "Meine Zeit bei Sana Benefits und StellarFi endete jeweils durch unternehmensweite Entlassungen.",
+    "details": "Details"
   },
   "education": {
-    "certifications": "Zertifizierungen & Weiterbildung"
+    "certifications": "Zertifizierungen & Weiterbildung",
+    "degrees": "Ausbildung"
   },
   "skills": {
     "intro": "Die Werkzeuge und Praktiken, auf die ich setze — wegerprobt und produktionsreif."
@@ -168,5 +157,14 @@
       "heading": "Privacy questions",
       "body": "For any privacy-related question, the fastest path is email:"
     }
+  },
+  "proof": {
+    "heading": "Vorher und nachher",
+    "before": "Backlog-Einträge",
+    "after": "strukturierte Projekte in Linear",
+    "caption": "Bei Circadence habe ich das Backlog in zehn Linear-Projekte überführt und den ersten verlässlichen Sprint-Rhythmus mit Retros im Team etabliert."
+  },
+  "interlude": {
+    "heading": "Die Seite als Wanderweg"
   }
 }

@@ -11,7 +11,6 @@ import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import type { Messages } from '@/lib/i18n';
 import { endorsements } from '@/data/endorsements';
 import { socialLinks } from '@/data/social';
-import { waypointNumber } from '@/lib/waypoints';
 import { cn } from '@/lib/utils';
 
 const linkedInUrl = socialLinks.find((l) => l.icon === 'linkedin')?.url ?? '';
@@ -32,7 +31,10 @@ function EndorsementCard({
 
   return (
     <Card as="figure" className="flex h-full flex-col p-5 sm:p-6">
-      <span aria-hidden="true" className="text-blaze font-serif text-6xl leading-[0.6] font-bold">
+      <span
+        aria-hidden="true"
+        className="text-blaze font-display text-6xl leading-[0.6] font-black"
+      >
         &ldquo;
       </span>
       <blockquote className="text-ink flex-1 text-base leading-relaxed">
@@ -57,46 +59,74 @@ function EndorsementCard({
         </button>
       )}
       <figcaption className="border-contour/40 mt-4 border-t pt-4">
-        <cite className="text-ink block font-serif text-xl font-semibold not-italic">
+        <cite className="text-ink block text-lg font-semibold not-italic">
           {endorsement.author}
         </cite>
         {endorsement.role && (
           <span className="text-ink-soft mt-0.5 block text-sm">{endorsement.role}</span>
         )}
         {endorsement.context && (
-          <span className="text-ink-soft mt-2 block font-mono text-[11px] tracking-wider uppercase">
-            {endorsement.context}
-          </span>
+          <span className="text-ink-soft mt-2 block text-sm">{endorsement.context}</span>
         )}
       </figcaption>
     </Card>
   );
 }
 
+/** The lead recommendation, set large without a card. */
+function FeaturedEndorsement({ endorsement }: { endorsement: (typeof endorsements)[number] }) {
+  return (
+    <figure>
+      <span
+        aria-hidden="true"
+        className="text-blaze font-display block text-8xl leading-[0.6] font-black"
+      >
+        &ldquo;
+      </span>
+      <blockquote className="text-ink mt-2 text-xl leading-relaxed sm:text-2xl">
+        <p>{endorsement.quote}</p>
+      </blockquote>
+      <figcaption className="mt-6">
+        <cite className="text-ink block text-lg font-semibold not-italic">
+          {endorsement.author}
+        </cite>
+        {endorsement.role && (
+          <span className="text-ink-soft mt-0.5 block text-sm">{endorsement.role}</span>
+        )}
+        {endorsement.context && (
+          <span className="text-ink-soft mt-1 block text-sm">{endorsement.context}</span>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
 export function Endorsements() {
   const { messages } = useLocaleContext();
+  const [featured, ...others] = endorsements;
 
   return (
     <Section id="endorsements" surface="meadow" after="paper">
-      <SectionHeading
-        sectionId="endorsements"
-        number={waypointNumber('endorsements')}
-        kicker={messages.kickers.endorsements}
-      >
-        {messages.sections.endorsements}
-      </SectionHeading>
+      <SectionHeading sectionId="endorsements">{messages.sections.endorsements}</SectionHeading>
       <p className="text-ink-soft mt-4 max-w-2xl text-lg">{messages.endorsements.intro}</p>
 
-      {/* A plain stack on phones and tablets, three across from lg. Every
-          recommendation is on the page at every width: no carousel, so no
-          sideways scroller competing with the page's own scroll. */}
-      <ul className="mt-8 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
-        {endorsements.map((endorsement, i) => (
-          <Reveal as="li" key={endorsement.id} delay={i * 0.06}>
-            <EndorsementCard endorsement={endorsement} messages={messages.endorsements} />
+      {/* One recommendation large, the other two beside it from lg up and
+          below it on smaller screens. Every quote is on the page at every
+          width: no carousel. */}
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+        {featured && (
+          <Reveal>
+            <FeaturedEndorsement endorsement={featured} />
           </Reveal>
-        ))}
-      </ul>
+        )}
+        <ul className="flex flex-col gap-4 sm:gap-5">
+          {others.map((endorsement, i) => (
+            <Reveal as="li" key={endorsement.id} delay={i * 0.06}>
+              <EndorsementCard endorsement={endorsement} messages={messages.endorsements} />
+            </Reveal>
+          ))}
+        </ul>
+      </div>
 
       <p className="mt-6">
         <a

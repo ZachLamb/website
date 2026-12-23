@@ -12,14 +12,13 @@ import { Button } from '@/components/ui/Button';
 import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { socialLinks } from '@/data/social';
 import { socialIconMap } from '@/lib/icons';
-import { waypointNumber } from '@/lib/waypoints';
 
 // text-base (16px) is load-bearing: iOS Safari zooms the page when a field
 // with smaller text takes focus.
 const inputClasses =
   'w-full rounded-md border border-paper/25 bg-night px-4 py-3 text-base text-paper placeholder:text-stone/60 transition-colors focus:border-blaze-bright focus:outline-none focus:ring-2 focus:ring-blaze-bright/60';
 
-const labelClasses = 'text-stone mb-2 block font-mono text-xs tracking-[0.18em] uppercase';
+const labelClasses = 'text-stone mb-2 block text-xs';
 
 const directLinkClasses =
   'text-paper hover:text-blaze-bright focus-visible:ring-blaze-bright flex min-h-12 touch-manipulation items-center gap-3 rounded-sm py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none';
@@ -99,12 +98,7 @@ export function Contact() {
 
   return (
     <Section id="contact" surface="night" after="paper">
-      <SectionHeading
-        sectionId="contact"
-        number={waypointNumber('contact')}
-        kicker={messages.kickers.contact}
-        onNight
-      >
+      <SectionHeading sectionId="contact" onNight>
         {messages.contact.heading}
       </SectionHeading>
 
@@ -143,9 +137,7 @@ export function Contact() {
                 >
                   <PaperAirplaneIcon className="h-12 w-12" />
                 </m.div>
-                <p className="text-paper font-serif text-2xl font-semibold">
-                  {messages.contact.successTitle}
-                </p>
+                <p className="text-paper text-2xl font-semibold">{messages.contact.successTitle}</p>
                 <p className="text-stone mt-1 text-base">{messages.contact.successSub}</p>
                 <Button
                   type="button"
@@ -241,7 +233,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <h3 className="text-blaze-bright flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
+          <h3 className="text-blaze-bright flex items-center gap-3 text-xs font-medium">
             {messages.contact.orReachOut}
             <span aria-hidden="true" className="bg-paper/20 h-px flex-1" />
           </h3>
@@ -286,7 +278,7 @@ export function Contact() {
               <ellipse cx="30" cy="27" rx="9" ry="5" fill="currentColor" />
               <ellipse cx="30" cy="19" rx="5" ry="3.5" fill="currentColor" />
             </svg>
-            <p className="text-stone pb-1 font-mono text-[11px] leading-relaxed tracking-[0.18em] uppercase">
+            <p className="text-stone pb-1 text-sm leading-relaxed">
               {messages.footer.endOfTrail}
               <br />
               40°15′N 105°37′W
