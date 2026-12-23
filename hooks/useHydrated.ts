@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'motion/react';
 
 const subscribe = () => () => {};
 
@@ -19,7 +19,7 @@ export function useHydrated(): boolean {
 }
 
 /**
- * framer-motion's useReducedMotion, but false until hydration finishes. The
+ * Motion's useReducedMotion, but false until hydration finishes. The
  * server can't know the preference, so anything that renders differently for
  * reduced motion must use this or the first client render won't match the
  * server HTML (React #418). Components that drop animation props when it

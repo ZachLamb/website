@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { useHydrated, usePrefersReducedMotion } from './useHydrated';
 
 // The visitor prefers reduced motion throughout this file.
-vi.mock('framer-motion', () => ({ useReducedMotion: () => true }));
+vi.mock('motion/react', () => ({ useReducedMotion: () => true }));
 
 function serverRender(hook: () => boolean) {
   function Probe() {

@@ -41,7 +41,7 @@ describe('Hero', () => {
   });
 
   it('does not hide its copy behind script: the entrance is a CSS animation', () => {
-    // The old hero rendered at opacity 0 until framer-motion hydrated, so
+    // The old hero rendered at opacity 0 until Motion hydrated, so
     // the name and pitch were invisible on a slow connection.
     renderWithLocale(<Hero />);
     const h1 = screen.getByRole('heading', { level: 1 });

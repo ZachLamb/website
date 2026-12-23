@@ -1,4 +1,4 @@
-// framer-motion is mocked globally in vitest.setup.ts.
+// Motion is mocked globally in vitest.setup.ts.
 
 // Mock the projects data source so these tests stay decoupled from whatever
 // state data/projects.ts is in. The site auto-hides the section when nothing

@@ -1,5 +1,5 @@
 // Hide-when-empty behavior. Different vi.mock for @/data/projects than
-// Projects.test.tsx — that's why the file is separate. framer-motion is
+// Projects.test.tsx — that's why the file is separate. Motion is
 // mocked globally in vitest.setup.ts.
 
 vi.mock('@/data/projects', () => ({

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { m } from 'framer-motion';
+import { m } from 'motion/react';
 import { usePrefersReducedMotion } from '@/hooks/useHydrated';
 import { Send, Mail } from 'lucide-react';
 import { Section } from '@/components/ui/Section';

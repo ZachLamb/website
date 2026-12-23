@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
-import { m, useScroll } from 'framer-motion';
+import { m, useScroll } from 'motion/react';
 import { Compass, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLocaleContext } from '@/components/providers/LocaleProvider';

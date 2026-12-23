@@ -6,7 +6,7 @@ const { motionMocks } = vi.hoisted(() => ({
   motionMocks: { useReducedMotion: vi.fn(() => false) },
 }));
 
-vi.mock('framer-motion', () => {
+vi.mock('motion/react', () => {
   const factories = {
     p: ({ children, ...props }: { children: React.ReactNode }) => <p {...props}>{children}</p>,
     div: ({ children, ...props }: { children: React.ReactNode }) => (
