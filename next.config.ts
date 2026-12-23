@@ -50,6 +50,13 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   experimental: {
     turbopackFileSystemCacheForDev: true,
+    // Ship the Tailwind CSS inside the HTML instead of a render-blocking
+    // <link>. Measured locally on throttled mobile (Slow 4G, 4x CPU): FCP
+    // 1.69 s -> 0.80 s, LCP 2.06 s -> 1.54 s, for 39 kB more gzipped HTML per
+    // page view. A one-page site with mostly first-time visitors gains more
+    // than it loses from the lost stylesheet caching. Confirm on a preview
+    // deploy; style-src already allows inline styles.
+    inlineCss: true,
     // Disable App Router's RSC payload cache so visitors who navigated to a
     // section, left, and returned after a deploy don't see stale prefetched
     // content. Default is 5min for static segments — measurable on a personal
