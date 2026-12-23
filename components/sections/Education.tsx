@@ -2,14 +2,11 @@
 
 import { useId, useState } from 'react';
 import { Award, ChevronDown } from 'lucide-react';
-import { Section } from '@/components/ui/Section';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Reveal } from '@/components/ui/Reveal';
 import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { education, certifications } from '@/data/education';
-import { waypointNumber } from '@/lib/waypoints';
 import { cn } from '@/lib/utils';
 
 function EducationRow({ entry }: { entry: (typeof education)[number] }) {
@@ -40,13 +37,11 @@ function EducationRow({ entry }: { entry: (typeof education)[number] }) {
             'hover:bg-paper focus-visible:ring-blaze cursor-pointer touch-manipulation transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
         )}
       >
-        <span className="text-ink-soft col-span-2 font-mono text-xs tracking-wider tabular-nums sm:col-span-1 sm:pt-1.5">
+        <span className="text-ink-soft col-span-2 text-sm tabular-nums sm:col-span-1 sm:pt-1">
           {entry.startYear}–{entry.endYear}
         </span>
         <span className="min-w-0">
-          <span className="text-ink block font-serif text-2xl leading-tight font-semibold">
-            {entry.degree}
-          </span>
+          <span className="text-ink block text-lg leading-tight font-semibold">{entry.degree}</span>
           <span className="text-ink-soft mt-1 block text-base">{entry.institution}</span>
           {entry.field && <Badge className="mt-2">{entry.field}</Badge>}
         </span>
@@ -76,21 +71,21 @@ function EducationRow({ entry }: { entry: (typeof education)[number] }) {
   );
 }
 
-export function Education() {
+/**
+ * Degrees and certifications, shown at the foot of the Toolkit and
+ * credentials section (components/sections/Skills.tsx).
+ */
+export function Credentials() {
   const { messages } = useLocaleContext();
 
   return (
-    <Section id="education" surface="paper" after="night">
-      <SectionHeading
-        sectionId="education"
-        number={waypointNumber('education')}
-        kicker={messages.kickers.education}
-      >
-        {messages.sections.education}
-      </SectionHeading>
-
-      <Reveal className="mt-8">
-        <Card as="div" className="bg-contour/40 overflow-hidden">
+    <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
+      <Reveal>
+        <h3 className="text-ink flex items-center gap-3 text-base font-semibold">
+          <span className="min-w-0 break-words">{messages.education.degrees}</span>
+          <span aria-hidden="true" className="bg-contour/40 h-px flex-1" />
+        </h3>
+        <Card as="div" className="bg-contour/40 mt-4 overflow-hidden">
           <ul className="flex flex-col gap-px">
             {education.map((entry) => (
               <EducationRow key={entry.id} entry={entry} />
@@ -99,12 +94,12 @@ export function Education() {
         </Card>
       </Reveal>
 
-      <Reveal className="mt-10">
-        <h3 className="text-blaze flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
-          {messages.education.certifications}
+      <Reveal>
+        <h3 className="text-ink flex items-center gap-3 text-base font-semibold">
+          <span className="min-w-0 break-words">{messages.education.certifications}</span>
           <span aria-hidden="true" className="bg-contour/40 h-px flex-1" />
         </h3>
-        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="mt-4 grid grid-cols-1 gap-3">
           {certifications.map((cert) => (
             <li key={cert.id}>
               <Card className="flex h-full items-start gap-3 p-4">
@@ -120,6 +115,6 @@ export function Education() {
           ))}
         </ul>
       </Reveal>
-    </Section>
+    </div>
   );
 }

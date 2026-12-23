@@ -15,11 +15,11 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-// Global framer-motion mock for the entire suite.
+// Global Motion mock for the entire suite.
 //
 // Why it lives here instead of being copy-pasted per-file:
 //   1) New tests don't need a 15-line fixture; they inherit this default.
-//   2) When the framer-motion API surface widens (MotionConfig added in
+//   2) When the Motion API surface widens (MotionConfig added in
 //      Phase 1, useTransform exercised by TrailExtension's test in Phase 3),
 //      we update one place instead of fanning out to every consumer.
 //
@@ -28,7 +28,7 @@ vi.mock('next/navigation', () => ({
 // the test-file vi.mock above the setup-file mock for that file. See
 // TaglineCycler.test.tsx / Hero.test.tsx / TrailExtension.test.tsx for the
 // hoisted-vi.fn pattern.
-vi.mock('framer-motion', () => {
+vi.mock('motion/react', () => {
   // Named factory so react/display-name doesn't flag the inner function.
   // The displayName also surfaces a readable label in any failed-render
   // diagnostics (e.g. "MockMotion(path) failed to render").

@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
-import { m, useScroll } from 'framer-motion';
+import { m, useScroll } from 'motion/react';
 import { Compass, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 import { LanguageDropdown } from '@/components/ui/LanguageDropdown';
-import { formatWaypoint, navLinkIds, waypoints } from '@/lib/waypoints';
+import { navLinkIds, waypoints } from '@/lib/waypoints';
 
 // Re-exported: lib/nav-section-contract.test.ts and other callers read the
 // nav list from here.
@@ -119,11 +119,10 @@ export function Navbar() {
   // Sections only exist on the home page. From anywhere else (the privacy
   // page) a bare "#about" would go nowhere, so links carry the home path.
   const onHome = pathname === basePath || pathname === '/';
-  const navLinks = waypoints.map((item, i) => ({
+  const navLinks = waypoints.map((item) => ({
     label: messages.nav[item.key],
     href: onHome ? item.href : `${basePath}${item.href}`,
     id: item.id,
-    number: formatWaypoint(i + 1),
   }));
 
   function onMobileLinkClick(e: React.MouseEvent<HTMLAnchorElement>, id: string, href: string) {
@@ -150,12 +149,12 @@ export function Navbar() {
         >
           <a
             href={`${basePath}#hero`}
-            className="group text-ink focus-visible:ring-blaze flex min-h-11 items-center gap-2 rounded-sm font-serif text-xl font-semibold whitespace-nowrap focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group text-ink focus-visible:ring-blaze flex min-h-11 min-w-0 items-center gap-2 rounded-sm text-xl leading-tight font-semibold focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             aria-label={messages.nav.backToTop}
           >
             <Compass
               aria-hidden="true"
-              className="text-blaze h-5 w-5 transition-transform duration-500 group-hover:rotate-45"
+              className="text-blaze h-5 w-5 shrink-0 transition-transform duration-500 group-hover:rotate-45"
             />
             {messages.site.name}
           </a>
@@ -225,8 +224,8 @@ export function Navbar() {
             {/* Same height and padding as the header, so the close button
                 lands exactly where the menu button was. */}
             <div className="border-contour/40 box-content flex h-16 shrink-0 items-center justify-between border-b pt-[env(safe-area-inset-top)] pr-2 pl-5 sm:px-6">
-              <span className="text-ink flex items-center gap-2 font-serif text-xl font-semibold">
-                <Compass aria-hidden="true" className="text-blaze h-5 w-5" />
+              <span className="text-ink flex min-w-0 items-center gap-2 text-xl leading-tight font-semibold">
+                <Compass aria-hidden="true" className="text-blaze h-5 w-5 shrink-0" />
                 {messages.site.name}
               </span>
               <button
@@ -250,16 +249,17 @@ export function Navbar() {
                       onClick={(e) => onMobileLinkClick(e, link.id, link.href)}
                       className="text-ink focus-visible:ring-blaze flex min-h-14 touch-manipulation items-center gap-4 rounded-sm py-2 focus-visible:ring-2 focus-visible:outline-none"
                     >
+                      {/* The current section is marked with a blaze, not a number. */}
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium',
-                          isActive ? 'bg-blaze text-paper' : 'border-blaze text-blaze border',
+                          'h-2.5 w-2.5 shrink-0 rotate-45',
+                          isActive ? 'bg-blaze' : 'border-blaze/60 border',
                         )}
-                      >
-                        {link.number}
+                      />
+                      <span className="min-w-0 text-2xl font-semibold break-words">
+                        {link.label}
                       </span>
-                      <span className="font-serif text-2xl font-semibold">{link.label}</span>
                     </a>
                   </li>
                 );

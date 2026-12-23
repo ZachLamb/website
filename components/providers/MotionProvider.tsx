@@ -1,9 +1,9 @@
 'use client';
 
-import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 
 /**
- * Wraps the app in Framer Motion's LazyMotion so the full motion feature
+ * Wraps the app in Motion's LazyMotion so the full motion feature
  * bundle is loaded on demand instead of pulled into every client bundle that
  * imports `motion.*`. Pair with `m.*` (lowercase) components throughout the
  * tree — the `strict` flag will throw at runtime if a `motion.*` slips in,

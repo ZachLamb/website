@@ -8,13 +8,11 @@
     "description": "Lead UI Developer in Circadence. Guido il team di ingegneria UI, gestisco il nostro processo agile, contribuisco a definire la roadmap di prodotto e sviluppo funzionalità full-stack in React e TypeScript."
   },
   "nav": {
-    "trailGuide": "Chi sono",
+    "trailGuide": "Come guido",
     "trailLog": "Esperienza",
     "selectedWork": "Lavori Selezionati",
-    "recommendations": "Raccomandazioni",
-    "gear": "Competenze",
-    "lodge": "Cosa faccio",
-    "credentials": "Credenziali",
+    "recommendations": "Dicono di me",
+    "gear": "Strumenti",
     "contact": "Contatto",
     "backToTop": "Zach Lamb – torna in alto",
     "openMenu": "Apri menu",
@@ -30,6 +28,8 @@
       "Gestisco la delivery: cadenza degli sprint, retrospettive e un backlog di 400 elementi ricostruito in dieci progetti Linear.",
       "Lavoro con il prodotto su cosa costruire dopo, poi lo sviluppo in React e TypeScript."
     ],
+    "pauseTaglines": "Metti in pausa le frasi",
+    "playTaglines": "Riproduci le frasi",
     "getInTouch": "Contattami",
     "learnMore": "Vedi la mia esperienza",
     "resume": "Curriculum",
@@ -38,7 +38,7 @@
     "mapLegend": "Sezioni di questa pagina"
   },
   "about": {
-    "heading": "Chi sono",
+    "heading": "Come guido",
     "body": [
       "Sono Lead UI Developer in Circadence. Nel quotidiano significa guidare il team UI, gestire il nostro processo agile e aiutare il prodotto a decidere cosa costruire dopo. Continuo anche a scrivere codice, portando le nuove funzionalità dal frontend React fino all'API."
     ],
@@ -90,20 +90,9 @@
   "sections": {
     "experience": "Esperienza",
     "projects": "Lavori Selezionati",
-    "endorsements": "Raccomandazioni",
-    "skills": "Competenze",
-    "services": "Cosa faccio",
-    "education": "Credenziali"
-  },
-  "kickers": {
-    "about": "il punto di partenza",
-    "experience": "il diario del sentiero",
-    "projects": "i belvedere",
-    "endorsements": "voci dal sentiero",
-    "skills": "lo zaino",
-    "services": "il rifugio",
-    "education": "il libro di vetta",
-    "contact": "fine del sentiero"
+    "endorsements": "Dicono di me",
+    "skills": "Strumenti e credenziali",
+    "services": "Cosa faccio"
   },
   "projects": {
     "intro": "Alcuni progetti che mostrano come penso agli utenti, a rilasciare e a dove l'IA porta davvero valore."
@@ -119,10 +108,12 @@
     "viewFullHistory": "Mostra tutto il percorso",
     "hideHistory": "Nascondi ruoli precedenti",
     "earlierRoles": "ruoli precedenti",
-    "tenureNote": "Le mie esperienze in Sana Benefits e StellarFi si sono concluse entrambe con licenziamenti a livello aziendale."
+    "tenureNote": "Le mie esperienze in Sana Benefits e StellarFi si sono concluse entrambe con licenziamenti a livello aziendale.",
+    "details": "Dettagli"
   },
   "education": {
-    "certifications": "Certificazioni e Formazione"
+    "certifications": "Certificazioni e Formazione",
+    "degrees": "Formazione"
   },
   "skills": {
     "intro": "Gli strumenti e le pratiche che utilizzo — testati sul campo e pronti per la produzione."
@@ -166,5 +157,14 @@
       "heading": "Privacy questions",
       "body": "For any privacy-related question, the fastest path is email:"
     }
+  },
+  "proof": {
+    "heading": "Prima e dopo",
+    "before": "elementi del backlog",
+    "after": "progetti strutturati in Linear",
+    "caption": "In Circadence ho consolidato il backlog in dieci progetti Linear e ho introdotto la prima cadenza affidabile di sprint e retrospettive del team."
+  },
+  "interlude": {
+    "heading": "La pagina come un sentiero"
   }
 }

@@ -1,55 +1,55 @@
-'use client';
-
+import type { Messages } from '@/lib/i18n';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Card } from '@/components/ui/Card';
 import { Reveal } from '@/components/ui/Reveal';
-import { useLocaleContext } from '@/components/providers/LocaleProvider';
-import { waypointNumber } from '@/lib/waypoints';
+import { services } from '@/data/services';
 
-export function About() {
-  const { messages } = useLocaleContext();
+/**
+ * How I lead: the statement and the four practices in one reading column.
+ * The practices are a ruled list, not a card grid, so the section reads top
+ * to bottom like the rest of the page.
+ */
+export function About({ messages }: { messages: Messages }) {
   const statement = messages.about.body[0] ?? '';
+  // Years and industries stay here; the backlog figure gets its own band
+  // further down and the certification sits with the credentials.
+  const [years, industries] = messages.about.stats;
 
   return (
     <Section id="about" surface="paper" after="paper">
-      <SectionHeading
-        sectionId="about"
-        number={waypointNumber('about')}
-        kicker={messages.kickers.about}
-      >
-        {messages.about.heading}
-      </SectionHeading>
+      <div className="max-w-3xl">
+        <SectionHeading sectionId="about">{messages.about.heading}</SectionHeading>
 
-      {/* Two columns from lg up: the statement on the left, the stat board
-          on the right. Below lg the board drops under the statement. */}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-12">
-        <Reveal>
-          <p className="text-ink text-lg leading-relaxed break-words sm:text-xl">{statement}</p>
-          <p className="text-ink-soft border-contour/50 mt-6 border-l-2 pl-4 text-base italic">
-            {messages.about.personalNote}
-          </p>
+        <Reveal className="mt-8">
+          <p className="text-ink text-xl leading-relaxed sm:text-2xl">{statement}</p>
+          {years && industries && (
+            <p className="text-ink-soft mt-4 text-base">
+              <span className="text-blaze font-semibold">{years.value}</span> {years.label}
+              <span aria-hidden="true"> · </span>
+              <span className="text-blaze font-semibold">{industries.value}</span>{' '}
+              {industries.label}
+            </p>
+          )}
         </Reveal>
 
-        {/* Stats as one ruled board, like the figures on a trailhead sign.
-            The 1px gaps show the board's border colour through as rules. */}
-        <Reveal delay={0.08}>
-          <Card className="bg-contour/40 grid grid-cols-2 gap-px overflow-hidden">
-            {messages.about.stats.map((stat) => (
+        <Reveal className="mt-12">
+          <h3 className="text-ink text-lg font-semibold">{messages.sections.services}</h3>
+          <dl className="divide-contour/40 border-contour/40 mt-4 divide-y border-y">
+            {services.map((service) => (
               <div
-                key={stat.label}
-                className="bg-paper-raised flex min-w-0 flex-col justify-center px-4 py-5 sm:px-5 sm:py-6"
+                key={service.id}
+                className="grid grid-cols-1 gap-x-8 gap-y-1 py-5 sm:grid-cols-[11rem_minmax(0,1fr)]"
               >
-                <div className="text-blaze font-serif text-4xl leading-none font-bold whitespace-nowrap lining-nums">
-                  {stat.value}
-                </div>
-                <div className="text-ink-soft mt-2 font-mono text-[11px] leading-snug tracking-wider break-words uppercase">
-                  {stat.label}
-                </div>
+                <dt className="text-ink font-semibold">{service.title}</dt>
+                <dd className="text-ink-soft leading-relaxed">{service.description}</dd>
               </div>
             ))}
-          </Card>
+          </dl>
         </Reveal>
+
+        <p className="text-ink-soft border-contour/50 mt-10 border-l-2 pl-4 text-base italic">
+          {messages.about.personalNote}
+        </p>
       </div>
     </Section>
   );

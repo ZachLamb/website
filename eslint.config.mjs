@@ -33,7 +33,7 @@ export default [
   },
   {
     // Test files often need `any` to stub opaque third-party APIs
-    // (e.g., framer-motion proxy mocks where typing each motion.* helper
+    // (e.g., Motion proxy mocks where typing each motion.* helper
     // is more noise than signal). Disable the rule for tests only.
     files: ['**/*.test.{ts,tsx}'],
     rules: {

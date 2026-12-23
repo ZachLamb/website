@@ -1,4 +1,4 @@
-// framer-motion is mocked globally in vitest.setup.ts.
+// Motion is mocked globally in vitest.setup.ts.
 
 // Mock the projects data source so these tests stay decoupled from whatever
 // state data/projects.ts is in. The site auto-hides the section when nothing
@@ -33,32 +33,32 @@ vi.mock('@/data/projects', () => {
 });
 
 import { screen } from '@testing-library/react';
-import { renderWithLocale } from '@/lib/test-utils';
+import { renderWithLocale, enMessages } from '@/lib/test-utils';
 import { Projects } from './Projects';
 import { publishedProjects } from '@/data/projects';
 
 describe('Projects (with fixtures)', () => {
   it('renders the "Selected Work" heading', () => {
-    renderWithLocale(<Projects />);
+    renderWithLocale(<Projects messages={enMessages} />);
     expect(screen.getByText('Selected Work')).toBeInTheDocument();
   });
 
   it('renders every published project by title', () => {
-    renderWithLocale(<Projects />);
+    renderWithLocale(<Projects messages={enMessages} />);
     for (const project of publishedProjects) {
       expect(screen.getByText(project.title)).toBeInTheDocument();
     }
   });
 
   it('renders every published project tagline', () => {
-    renderWithLocale(<Projects />);
+    renderWithLocale(<Projects messages={enMessages} />);
     for (const project of publishedProjects) {
       expect(screen.getByText(project.tagline)).toBeInTheDocument();
     }
   });
 
   it('renders live links (opening in a new tab) when present', () => {
-    renderWithLocale(<Projects />);
+    renderWithLocale(<Projects messages={enMessages} />);
     const withLive = publishedProjects.filter((p) => p.links.live);
     const liveLinks = screen.queryAllByRole('link', { name: /live/i });
     expect(liveLinks.length).toBe(withLive.length);
@@ -69,7 +69,7 @@ describe('Projects (with fixtures)', () => {
   });
 
   it('renders repo links (opening in a new tab) when present', () => {
-    renderWithLocale(<Projects />);
+    renderWithLocale(<Projects messages={enMessages} />);
     const withRepo = publishedProjects.filter((p) => p.links.repo);
     const repoLinks = screen.queryAllByRole('link', { name: /repo/i });
     expect(repoLinks.length).toBe(withRepo.length);
@@ -80,7 +80,7 @@ describe('Projects (with fixtures)', () => {
   });
 
   it('has the projects section id', () => {
-    const { container } = renderWithLocale(<Projects />);
+    const { container } = renderWithLocale(<Projects messages={enMessages} />);
     expect(container.querySelector('#projects')).toBeInTheDocument();
   });
 });

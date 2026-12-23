@@ -9,9 +9,7 @@
  * reserved for the route and for whatever the reader is meant to act on.
  */
 @theme {
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-display: 'Big Shoulders', 'Arial Narrow', 'Helvetica Neue', Impact, sans-serif;
 
   /* Screen-print palette: a handful of flat inks, as on a park poster. */
@@ -62,6 +60,9 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-paper);
   color: var(--color-ink);
+  /* A word longer than its column breaks instead of running past the edge,
+     which matters at 320px with large text (WCAG 1.4.10 Reflow). */
+  overflow-wrap: break-word;
   /* clip, not hidden: `hidden` turns the body into a scroll container on
      some engines, which breaks position:sticky and gives a second scrollbar. */
   overflow-x: clip;
@@ -155,20 +156,28 @@ body {
   }
 }
 
+/* Reduced motion switches off what moves: the hero entrance, scroll reveals,
+   the route drawing itself, the waypoint markers popping in and the pulsing
+   "you are here" marker. Each shows its finished state at once. Colour and
+   focus transitions stay, since they don't move anything. The !important is
+   for the map, whose animations are inline styles. Motion components follow
+   the same setting through MotionConfig reducedMotion="user". */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-    scroll-behavior: auto !important;
+  .animate-rise,
+  [data-route-draw],
+  [data-map-marker],
+  [data-state='here'] {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

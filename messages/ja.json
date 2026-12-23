@@ -8,13 +8,11 @@
     "description": "CircadenceのリードUIデベロッパー。UIエンジニアリングチームを率い、アジャイルプロセスを運営し、プロダクトロードマップの策定に関わりながら、ReactとTypeScriptでフルスタックの機能を開発しています。"
   },
   "nav": {
-    "trailGuide": "プロフィール",
+    "trailGuide": "リードの仕方",
     "trailLog": "経歴",
     "selectedWork": "選りすぐりの仕事",
-    "recommendations": "推薦",
-    "gear": "スキル",
-    "lodge": "役割",
-    "credentials": "資格",
+    "recommendations": "推薦の言葉",
+    "gear": "ツール",
     "contact": "お問い合わせ",
     "backToTop": "Zach Lamb – トップへ戻る",
     "openMenu": "メニューを開く",
@@ -30,6 +28,8 @@
       "デリバリーを運営しています。スプリントのリズム、レトロスペクティブ、そして400件のバックログを10のLinearプロジェクトに再編しました。",
       "次に何を作るかをプロダクトチームと決め、ReactとTypeScriptで実装します。"
     ],
+    "pauseTaglines": "キャッチコピーを一時停止",
+    "playTaglines": "キャッチコピーを再生",
     "getInTouch": "お問い合わせ",
     "learnMore": "経歴を見る",
     "resume": "履歴書",
@@ -38,7 +38,7 @@
     "mapLegend": "このページのセクション"
   },
   "about": {
-    "heading": "プロフィール",
+    "heading": "リードの仕方",
     "body": [
       "CircadenceでリードUIデベロッパーを務めています。日々の仕事は、UIチームを率い、アジャイルプロセスを運営し、次に何を作るかをプロダクトチームと一緒に決めることです。今も自分でコードを書き、新機能をReactのフロントエンドからAPIまで一貫して開発しています。"
     ],
@@ -90,20 +90,9 @@
   "sections": {
     "experience": "経歴",
     "projects": "選りすぐりの仕事",
-    "endorsements": "推薦",
-    "skills": "スキル",
-    "services": "役割",
-    "education": "資格"
-  },
-  "kickers": {
-    "about": "登山口",
-    "experience": "山行記録",
-    "projects": "展望台",
-    "endorsements": "道中の声",
-    "skills": "装備",
-    "services": "山小屋",
-    "education": "登頂記録",
-    "contact": "終点"
+    "endorsements": "推薦の言葉",
+    "skills": "ツールと資格",
+    "services": "役割"
   },
   "projects": {
     "intro": "ユーザーのこと、きちんと届けること、そしてAIが本当に役立つ場所について、私の考え方を示すプロジェクトをいくつか。"
@@ -119,10 +108,12 @@
     "viewFullHistory": "すべての経歴を表示",
     "hideHistory": "過去の経歴を非表示",
     "earlierRoles": "以前の経歴",
-    "tenureNote": "Sana BenefitsとStellarFiでの在籍は、いずれも全社的なレイオフにより終了しました。"
+    "tenureNote": "Sana BenefitsとStellarFiでの在籍は、いずれも全社的なレイオフにより終了しました。",
+    "details": "詳細"
   },
   "education": {
-    "certifications": "認定資格＆トレーニング"
+    "certifications": "認定資格＆トレーニング",
+    "degrees": "学歴"
   },
   "skills": {
     "intro": "実践で選ぶツールとプラクティス — 実戦で試され、本番対応済み。"
@@ -166,5 +157,14 @@
       "heading": "Privacy questions",
       "body": "For any privacy-related question, the fastest path is email:"
     }
+  },
+  "proof": {
+    "heading": "ビフォー・アフター",
+    "before": "件のバックログ項目",
+    "after": "件の Linear プロジェクト",
+    "caption": "Circadence ではバックログを 10 件の Linear プロジェクトに整理し、チーム初の安定したスプリントとレトロスペクティブのリズムを作りました。"
+  },
+  "interlude": {
+    "heading": "トレイルとしてのページ"
   }
 }

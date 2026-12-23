@@ -59,9 +59,8 @@ export default async function PrivacyPage({ params }: Props) {
 
   return (
     <Section surface="paper">
-      <SectionHeading as="h1" kicker={p.lastUpdated} className="mb-8">
-        {p.pageTitle}
-      </SectionHeading>
+      <SectionHeading as="h1">{p.pageTitle}</SectionHeading>
+      <p className="text-ink-soft mt-3 mb-8 text-sm">{p.lastUpdated}</p>
 
       {/* Language notice: served in English for every locale — see header comment above generateMetadata. */}
       <div
@@ -84,14 +83,14 @@ export default async function PrivacyPage({ params }: Props) {
 
       <div className="text-ink-soft max-w-3xl space-y-10 text-base leading-relaxed break-words">
         <section aria-labelledby="privacy-at-glance">
-          <h2 id="privacy-at-glance" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-at-glance" className="text-ink mb-3 text-2xl font-semibold">
             {p.atGlance.heading}
           </h2>
           <p>{p.atGlance.body}</p>
         </section>
 
         <section aria-labelledby="privacy-what">
-          <h2 id="privacy-what" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-what" className="text-ink mb-3 text-2xl font-semibold">
             {p.whatICollect.heading}
           </h2>
           <ul className="list-disc space-y-2 pl-6">
@@ -101,7 +100,7 @@ export default async function PrivacyPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="privacy-where">
-          <h2 id="privacy-where" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-where" className="text-ink mb-3 text-2xl font-semibold">
             {p.whereItGoes.heading}
           </h2>
           <p>
@@ -119,7 +118,7 @@ export default async function PrivacyPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="privacy-retention">
-          <h2 id="privacy-retention" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-retention" className="text-ink mb-3 text-2xl font-semibold">
             {p.retention.heading}
           </h2>
           <p>{p.retention.body}</p>
@@ -129,7 +128,7 @@ export default async function PrivacyPage({ params }: Props) {
             revisit if the site adds features that change the basis (e.g.
             marketing emails would shift to consent under Art. 6(1)(a)). */}
         <section aria-labelledby="privacy-lawful-basis">
-          <h2 id="privacy-lawful-basis" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-lawful-basis" className="text-ink mb-3 text-2xl font-semibold">
             Lawful basis
           </h2>
           <p>
@@ -147,7 +146,7 @@ export default async function PrivacyPage({ params }: Props) {
             any specific vendor, the right source is that vendor's own
             privacy/trust page (linked under "Third parties" below). */}
         <section aria-labelledby="privacy-transfers">
-          <h2 id="privacy-transfers" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-transfers" className="text-ink mb-3 text-2xl font-semibold">
             International transfers
           </h2>
           <p>
@@ -160,7 +159,7 @@ export default async function PrivacyPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="privacy-rights">
-          <h2 id="privacy-rights" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-rights" className="text-ink mb-3 text-2xl font-semibold">
             {p.rights.heading}
           </h2>
           <p>
@@ -201,7 +200,7 @@ export default async function PrivacyPage({ params }: Props) {
         {/* Children — added per privacy review. Many regimes (GDPR Art. 8 +
             US COPPA among others) expect a clear "not for under-16s" line. */}
         <section aria-labelledby="privacy-minors">
-          <h2 id="privacy-minors" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-minors" className="text-ink mb-3 text-2xl font-semibold">
             Children
           </h2>
           <p>
@@ -224,7 +223,7 @@ export default async function PrivacyPage({ params }: Props) {
             apply. The affirmative no-sell/no-share clause is added as a
             trust signal beyond what's strictly required. */}
         <section aria-labelledby="privacy-ccpa">
-          <h2 id="privacy-ccpa" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-ccpa" className="text-ink mb-3 text-2xl font-semibold">
             California (CCPA)
           </h2>
           <p>
@@ -236,7 +235,7 @@ export default async function PrivacyPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="privacy-cookies">
-          <h2 id="privacy-cookies" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-cookies" className="text-ink mb-3 text-2xl font-semibold">
             {p.cookies.heading}
           </h2>
           <p>{p.cookies.body}</p>
@@ -245,10 +244,7 @@ export default async function PrivacyPage({ params }: Props) {
         <section aria-labelledby="privacy-third-parties">
           {/* Sub-processors come from data/sub-processors.ts (single source of
               truth). To add a new processor to the disclosure, add it there. */}
-          <h2
-            id="privacy-third-parties"
-            className="text-ink mb-3 font-serif text-2xl font-semibold"
-          >
+          <h2 id="privacy-third-parties" className="text-ink mb-3 text-2xl font-semibold">
             {p.thirdParties.heading}
           </h2>
           <p className="mb-3">{p.thirdParties.intro}</p>
@@ -271,7 +267,7 @@ export default async function PrivacyPage({ params }: Props) {
         </section>
 
         <section aria-labelledby="privacy-contact">
-          <h2 id="privacy-contact" className="text-ink mb-3 font-serif text-2xl font-semibold">
+          <h2 id="privacy-contact" className="text-ink mb-3 text-2xl font-semibold">
             {p.contact.heading}
           </h2>
           <p>

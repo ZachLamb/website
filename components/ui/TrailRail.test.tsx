@@ -15,7 +15,7 @@ describe('TrailRail', () => {
     expect(links).toHaveLength(waypoints.length);
     expect(links[0]).toHaveTextContent('01');
     expect(links[0]).toHaveAttribute('href', '#about');
-    expect(links[0]).toHaveAttribute('title', 'About');
+    expect(links[0]).toHaveAttribute('title', 'How I lead');
   });
 
   it('is hidden over the hero', () => {

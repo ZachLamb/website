@@ -46,7 +46,7 @@ export function TrailRail() {
                 title={messages.nav[item.key]}
                 data-state={state}
                 className={cn(
-                  'flex h-7 w-7 items-center justify-center rounded-full border font-mono text-[10px] font-medium transition-colors duration-300',
+                  'flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-medium transition-colors duration-300',
                   state === 'here' &&
                     'border-blaze bg-blaze text-paper animate-[here-pulse_1.6s_ease-out_infinite]',
                   state === 'passed' && 'border-blaze bg-paper text-blaze',

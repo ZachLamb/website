@@ -4,79 +4,82 @@ import { useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Reveal } from '@/components/ui/Reveal';
 import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { experiences } from '@/data/experience';
-import { waypointNumber } from '@/lib/waypoints';
 import { cn } from '@/lib/utils';
 
 type Entry = (typeof experiences)[number];
 
-function TimelineEntry({ entry }: { entry: Entry }) {
+/**
+ * One row of the index: dates, role, company and the headline outcome. The
+ * rest of the bullets and the stack sit behind a native disclosure, so the
+ * whole history scans in one screen and opens without any script.
+ */
+function IndexRow({ entry, detailsLabel }: { entry: Entry; detailsLabel: string }) {
   // A freelance stint has no separate employer, so company === position;
   // printing both would just repeat the line.
   const showCompany = entry.company !== entry.position;
+  const [outcome, ...rest] = entry.description;
+  const hasDetails = rest.length > 0 || entry.techStack.length > 0;
 
   return (
-    <Reveal as="li" className="relative md:pl-12">
-      {/* Trail marker on the line (md and up, where the line is drawn).
-          Deliberately unnumbered: numbers on this page mean sections. */}
-      <span
-        aria-hidden="true"
-        data-trail-marker
-        className="border-blaze bg-paper absolute top-6 left-4 hidden h-3.5 w-3.5 -translate-x-1/2 rotate-45 border-2 md:block"
-      />
-
-      <Card as="article" className="p-5 sm:p-6" data-testid={`experience-card-${entry.id}`}>
-        <p className="text-ink-soft flex flex-wrap items-center gap-x-2 font-mono text-xs tracking-wider uppercase">
-          <span>{entry.startDate}</span>
-          <span aria-hidden="true" className="text-blaze">
-            →
-          </span>
-          <span className="sr-only">to</span>
-          <span>{entry.endDate}</span>
-        </p>
-        <h3 className="text-ink mt-2 font-serif text-2xl leading-tight font-semibold sm:text-3xl">
+    <li
+      className="grid grid-cols-1 gap-x-8 gap-y-2 py-6 sm:grid-cols-[10rem_minmax(0,1fr)]"
+      data-testid={`experience-card-${entry.id}`}
+    >
+      <p className="text-ink-soft text-sm tabular-nums sm:pt-1.5">
+        {entry.startDate}
+        <span aria-hidden="true"> – </span>
+        <span className="sr-only"> to </span>
+        {entry.endDate}
+      </p>
+      <article className="min-w-0">
+        <h3 className="text-ink text-xl leading-tight font-semibold sm:text-2xl">
           {entry.position}
         </h3>
-        {showCompany && <p className="text-blaze mt-1 text-base font-medium">{entry.company}</p>}
+        {showCompany && <p className="text-blaze mt-1 font-medium">{entry.company}</p>}
+        {outcome && <p className="text-ink mt-3 leading-relaxed">{outcome}</p>}
 
-        <ul className="text-ink-soft marker:text-blaze mt-4 list-outside list-disc space-y-2 pl-5 text-base leading-relaxed">
-          {entry.description.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-
-        {entry.techStack.length > 0 && (
-          <ul className="mt-5 flex flex-wrap gap-1.5">
-            {entry.techStack.map((tech) => (
-              <li key={tech}>
-                <Badge>{tech}</Badge>
-              </li>
-            ))}
-          </ul>
+        {hasDetails && (
+          <details className="group mt-2">
+            <summary className="text-blaze hover:text-ink focus-visible:ring-blaze -ml-2 inline-flex min-h-11 cursor-pointer touch-manipulation list-none items-center gap-1 rounded-sm px-2 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              {detailsLabel}
+              <ChevronDown
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
+              />
+            </summary>
+            {rest.length > 0 && (
+              <ul className="text-ink-soft marker:text-blaze mt-2 list-outside list-disc space-y-2 pl-5 leading-relaxed">
+                {rest.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+            {entry.techStack.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {entry.techStack.map((tech) => (
+                  <li key={tech}>
+                    <Badge>{tech}</Badge>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
         )}
-      </Card>
-    </Reveal>
+      </article>
+    </li>
   );
 }
 
-/**
- * One continuous dashed trail line behind a group of entries, drawn once
- * here rather than per entry so it has no breaks at the gaps between them.
- * md and up only: on a phone the 48px it needs is worth more as text width.
- */
-function Timeline({ children }: { children: React.ReactNode }) {
+function Index({ entries, detailsLabel }: { entries: Entry[]; detailsLabel: string }) {
   return (
-    <ol className="relative flex flex-col gap-4 sm:gap-5">
-      <li
-        aria-hidden="true"
-        role="presentation"
-        className="border-blaze/50 absolute inset-y-0 left-4 hidden -translate-x-1/2 border-l border-dashed md:block"
-      />
-      {children}
+    <ol className="divide-contour/40 border-contour/40 divide-y border-y">
+      {entries.map((entry) => (
+        <IndexRow key={entry.id} entry={entry} detailsLabel={detailsLabel} />
+      ))}
     </ol>
   );
 }
@@ -95,23 +98,13 @@ export function Experience() {
 
   return (
     <Section id="experience" surface="paper" after="meadow">
-      <SectionHeading
-        sectionId="experience"
-        number={waypointNumber('experience')}
-        kicker={messages.kickers.experience}
-      >
-        {messages.sections.experience}
-      </SectionHeading>
+      <SectionHeading sectionId="experience">{messages.sections.experience}</SectionHeading>
 
-      <div className="mt-8 md:mt-10">
-        <Timeline>
-          {featured.map((entry) => (
-            <TimelineEntry key={entry.id} entry={entry} />
-          ))}
-        </Timeline>
-      </div>
+      <Reveal className="mt-8 md:mt-10">
+        <Index entries={featured} detailsLabel={messages.experience.details} />
+      </Reveal>
 
-      <p className="text-ink-soft mt-4 text-sm italic md:pl-12">{messages.experience.tenureNote}</p>
+      <p className="text-ink-soft mt-4 text-sm italic">{messages.experience.tenureNote}</p>
 
       {older.length > 0 && (
         <div className="mt-8">
@@ -128,7 +121,7 @@ export function Experience() {
                   ? messages.experience.hideHistory
                   : messages.experience.viewFullHistory}
               </span>
-              <span className="text-ink-soft mt-0.5 block font-mono text-xs tracking-wider uppercase">
+              <span className="text-ink-soft mt-0.5 block text-sm">
                 {older.length} {messages.experience.earlierRoles} · {olderDateRange}
               </span>
             </span>
@@ -146,11 +139,7 @@ export function Experience() {
           <div id={historyId}>
             {showHistory && (
               <div className="mt-5">
-                <Timeline>
-                  {older.map((entry) => (
-                    <TimelineEntry key={entry.id} entry={entry} />
-                  ))}
-                </Timeline>
+                <Index entries={older} detailsLabel={messages.experience.details} />
               </div>
             )}
           </div>
