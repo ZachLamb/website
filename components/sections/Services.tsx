@@ -1,12 +1,10 @@
-'use client';
-
+import type { Messages } from '@/lib/i18n';
 import { Code, Repeat, Users, Compass } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
 import { Reveal } from '@/components/ui/Reveal';
-import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { services } from '@/data/services';
 import { waypointNumber } from '@/lib/waypoints';
 
@@ -17,9 +15,7 @@ const iconMap: Record<string, LucideIcon> = {
   compass: Compass,
 };
 
-export function Services() {
-  const { messages } = useLocaleContext();
-
+export function Services({ messages }: { messages: Messages }) {
   return (
     <Section id="services" surface="meadow" after="paper">
       <SectionHeading

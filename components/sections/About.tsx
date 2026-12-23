@@ -1,14 +1,11 @@
-'use client';
-
+import type { Messages } from '@/lib/i18n';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
 import { Reveal } from '@/components/ui/Reveal';
-import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { waypointNumber } from '@/lib/waypoints';
 
-export function About() {
-  const { messages } = useLocaleContext();
+export function About({ messages }: { messages: Messages }) {
   const statement = messages.about.body[0] ?? '';
 
   return (

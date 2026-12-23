@@ -1,5 +1,4 @@
-'use client';
-
+import type { Messages } from '@/lib/i18n';
 import { ExternalLink, FileText } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/BrandIcons';
 import { Section } from '@/components/ui/Section';
@@ -7,7 +6,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { publishedProjects } from '@/data/projects';
 import type { Project } from '@/data/projects';
 import { waypointNumber } from '@/lib/waypoints';
@@ -82,9 +80,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-export function Projects() {
-  const { messages } = useLocaleContext();
-
+export function Projects({ messages }: { messages: Messages }) {
   // Don't render the section at all when nothing is published. Avoids
   // shipping placeholder copy or an empty "intro + grid of nothing."
   // lib/waypoints.ts reads the same hasPublishedProjects flag, so the nav

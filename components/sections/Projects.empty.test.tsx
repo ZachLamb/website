@@ -8,12 +8,12 @@ vi.mock('@/data/projects', () => ({
   hasPublishedProjects: false,
 }));
 
-import { renderWithLocale } from '@/lib/test-utils';
+import { renderWithLocale, enMessages } from '@/lib/test-utils';
 import { Projects } from './Projects';
 
 describe('Projects (empty)', () => {
   it('renders nothing when no projects are published', () => {
-    const { container } = renderWithLocale(<Projects />);
+    const { container } = renderWithLocale(<Projects messages={enMessages} />);
     expect(container.firstChild).toBeNull();
   });
 });

@@ -1,11 +1,9 @@
-'use client';
-
+import type { Locale, Messages } from '@/lib/i18n';
 import { Button } from '@/components/ui/Button';
 import { PosterScene } from '@/components/ui/PosterScene';
 import { TaglineCycler } from '@/components/ui/TaglineCycler';
 import { socialLinks } from '@/data/social';
 import { siteConfig } from '@/data/site';
-import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { socialIconMap } from '@/lib/icons';
 
 /** Stagger for the entrance. It is a CSS animation (`animate-rise`), so it
@@ -18,8 +16,7 @@ const rise = (i: number) => ({ style: { animationDelay: `${0.05 + i * 0.08}s` } 
  * in tall poster capitals across the sky, and a caption band along the
  * bottom edge.
  */
-export function Hero() {
-  const { locale, messages } = useLocaleContext();
+export function Hero({ locale, messages }: { locale: Locale; messages: Messages }) {
   const basePath = `/${locale}`;
 
   return (

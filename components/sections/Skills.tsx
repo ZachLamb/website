@@ -1,9 +1,7 @@
-'use client';
-
+import type { Messages } from '@/lib/i18n';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
-import { useLocaleContext } from '@/components/providers/LocaleProvider';
 import { skillCategories } from '@/data/skills';
 import { waypointNumber } from '@/lib/waypoints';
 import { cn } from '@/lib/utils';
@@ -27,9 +25,7 @@ const legend: { tier: Tier; label: string }[] = [
   { tier: 'emerging', label: '≤1y' },
 ];
 
-export function Skills() {
-  const { messages } = useLocaleContext();
-
+export function Skills({ messages }: { messages: Messages }) {
   return (
     <Section id="skills" surface="night" after="meadow">
       <SectionHeading
