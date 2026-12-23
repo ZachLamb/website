@@ -12,7 +12,7 @@ describe('Endorsements', () => {
 
   it('renders link to LinkedIn recommendations', () => {
     renderWithLocale(<Endorsements />);
-    const link = screen.getByText(/View all recommendations on LinkedIn/i);
+    const link = screen.getByText(/View all recommendations on LinkedIn/i).closest('a');
     expect(link).toBeInTheDocument();
     expect(link).toHaveAttribute('href', expect.stringContaining('linkedin.com'));
     expect(link).toHaveAttribute('target', '_blank');

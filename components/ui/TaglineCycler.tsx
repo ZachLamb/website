@@ -88,7 +88,7 @@ export function TaglineCycler({
       onBlur={() => setHeld(false)}
     >
       <div
-        className={cn('grid', className)}
+        className={cn('grid min-w-0', className)}
         role="region"
         aria-roledescription="rotating tagline"
         aria-live={stopped ? 'polite' : 'off'}

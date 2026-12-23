@@ -62,6 +62,9 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-paper);
   color: var(--color-ink);
+  /* A word longer than its column breaks instead of running past the edge,
+     which matters at 320px with large text (WCAG 1.4.10 Reflow). */
+  overflow-wrap: break-word;
   /* clip, not hidden: `hidden` turns the body into a scroll container on
      some engines, which breaks position:sticky and gives a second scrollbar. */
   overflow-x: clip;

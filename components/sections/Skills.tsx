@@ -60,7 +60,7 @@ export function Skills() {
         {skillCategories.map((category, i) => (
           <Reveal key={category.id} delay={i * 0.05}>
             <h3 className="text-blaze-bright flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
-              {category.name}
+              <span className="min-w-0 break-words">{category.name}</span>
               <span aria-hidden="true" className="bg-paper/20 h-px flex-1" />
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">

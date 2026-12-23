@@ -101,7 +101,7 @@ export function Education() {
 
       <Reveal className="mt-10">
         <h3 className="text-blaze flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
-          {messages.education.certifications}
+          <span className="min-w-0 break-words">{messages.education.certifications}</span>
           <span aria-hidden="true" className="bg-contour/40 h-px flex-1" />
         </h3>
         <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">

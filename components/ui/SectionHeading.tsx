@@ -63,7 +63,9 @@ export function SectionHeading({
       <Tag
         id={sectionId ? `${sectionId}-heading` : undefined}
         className={cn(
-          'font-display mt-2 text-6xl leading-[0.88] font-black tracking-tight text-balance break-words uppercase sm:text-7xl lg:text-8xl',
+          // The size follows the column width on phones so the longest single
+          // word ("Recommendations", "Raccomandazioni") never splits mid-word.
+          'font-display mt-2 text-[clamp(2.25rem,13vw-0.375rem,3.75rem)] leading-[0.88] font-black tracking-tight text-balance break-words uppercase sm:text-7xl lg:text-8xl',
           onNight ? 'text-paper' : 'text-ink',
         )}
       >

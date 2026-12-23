@@ -97,7 +97,7 @@ export function Hero() {
               className="text-cream/90 max-w-2xl text-sm break-words sm:text-base"
               controlClassName="text-cream/80 hover:text-mustard focus-visible:ring-mustard focus-visible:ring-offset-pine focus-visible:ring-offset-2"
             />
-            <div className="-ml-3 flex shrink-0 items-center md:ml-0">
+            <div className="-ml-3 flex flex-wrap items-center md:ml-0">
               {siteConfig.links.resume && (
                 <a
                   href={siteConfig.links.resume}

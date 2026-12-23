@@ -107,7 +107,7 @@ export function Endorsements() {
           className="text-blaze hover:text-ink focus-visible:ring-blaze inline-flex min-h-11 items-center gap-2 rounded-sm font-medium underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <LinkedinIcon className="h-5 w-5 shrink-0" />
-          {messages.endorsements.viewAllOnLinkedIn}
+          <span className="min-w-0 wrap-anywhere">{messages.endorsements.viewAllOnLinkedIn}</span>
         </a>
       </p>
     </Section>
