@@ -30,6 +30,8 @@
       "我主持交付流程：冲刺节奏、回顾会议，以及将 400 条待办事项重组为十个 Linear 项目。",
       "我与产品团队一起确定接下来做什么，然后用 React 和 TypeScript 把它做出来。"
     ],
+    "pauseTaglines": "暂停标语",
+    "playTaglines": "播放标语",
     "getInTouch": "联系我",
     "learnMore": "查看我的经历",
     "resume": "简历",

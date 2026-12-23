@@ -30,6 +30,8 @@
       "Dirijo la entrega: cadencia de sprints, retrospectivas y un backlog de 400 elementos reconstruido en diez proyectos de Linear.",
       "Trabajo con producto en lo que se construye a continuación y luego lo desarrollo en React y TypeScript."
     ],
+    "pauseTaglines": "Pausar frases",
+    "playTaglines": "Reproducir frases",
     "getInTouch": "Contactar",
     "learnMore": "Ver mi experiencia",
     "resume": "Currículum",
