@@ -18,6 +18,13 @@ describe('Contact', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
   });
 
+  it('turns off spellcheck and auto-capitalisation on the email field', () => {
+    renderWithLocale(<Contact />);
+    const email = screen.getByLabelText('Email');
+    expect(email).toHaveAttribute('spellcheck', 'false');
+    expect(email).toHaveAttribute('autocapitalize', 'none');
+  });
+
   it('renders message field', () => {
     renderWithLocale(<Contact />);
     expect(screen.getByLabelText('Message')).toBeInTheDocument();

@@ -185,6 +185,8 @@ export function Contact() {
                     type="email"
                     autoComplete="email"
                     inputMode="email"
+                    spellCheck={false}
+                    autoCapitalize="none"
                     required
                     maxLength={320}
                     placeholder={messages.contact.emailPlaceholder}
