@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/react';
 import { siteConfig } from '@/data/site';
 import { socialLinks } from '@/data/social';
@@ -56,6 +56,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!isValidLocale(locale)) {
+    // The proxy skips paths with a dot, so requests for files like
+    // /favicon.ico or /llms.txt land here with the filename as the locale.
+    // Those are missing files, not mistyped locales: answer 404 instead of
+    // redirecting them to the home page.
+    if (locale.includes('.')) notFound();
     redirect('/');
   }
   const messages = getMessages(locale as Locale);
