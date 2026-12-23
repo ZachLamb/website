@@ -7,7 +7,7 @@ import { socialIconMap } from '@/lib/icons';
 import { useLocaleContext } from '@/components/providers/LocaleProvider';
 
 const linkClasses =
-  'text-stone hover:text-blaze-bright focus-visible:ring-blaze-bright flex min-h-11 items-center rounded-sm font-mono text-xs tracking-[0.16em] uppercase transition-colors focus-visible:ring-2 focus-visible:outline-none';
+  'text-stone hover:text-blaze-bright focus-visible:ring-blaze-bright flex min-h-11 items-center rounded-sm text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none';
 
 /**
  * `year` comes from the server render. Computing it here would run again in
@@ -27,7 +27,7 @@ export function Footer({ year }: { year: number }) {
     <footer className="bg-night topo-night text-paper border-paper/15 border-t">
       <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="text-paper flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase">
+          <p className="text-paper flex items-center gap-3 text-xs">
             <span aria-hidden="true" className="bg-blaze-bright h-2 w-2 shrink-0 rotate-45" />
             {messages.footer.endOfTrail}
           </p>

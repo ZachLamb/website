@@ -9,9 +9,7 @@
  * reserved for the route and for whatever the reader is meant to act on.
  */
 @theme {
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-display: 'Big Shoulders', 'Arial Narrow', 'Helvetica Neue', Impact, sans-serif;
 
   /* Screen-print palette: a handful of flat inks, as on a park poster. */

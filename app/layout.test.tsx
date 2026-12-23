@@ -9,8 +9,6 @@ vi.mock('next/headers', () => ({
 
 vi.mock('@/lib/fonts', () => ({
   inter: { variable: '--font-inter' },
-  cormorantGaramond: { variable: '--font-cormorant' },
-  plexMono: { variable: '--font-plex-mono' },
   bigShoulders: { variable: '--font-display' },
 }));
 
