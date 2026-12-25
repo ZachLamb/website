@@ -77,5 +77,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Browser tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
 # Deployment is handled by Vercel (auto-deploys on push to main, preview deploys on PRs).
 # Set RESEND_API_KEY in Vercel project settings > Environment Variables.
