@@ -136,7 +136,9 @@ for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
     await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
     const show = (opacity: string) =>
       page.evaluate((value) => {
-        for (const e of document.querySelectorAll<HTMLElement>('.wrap')) e.style.opacity = value;
+        // The words, but not the shade behind them.
+        const words = '.wrap:not(:has(.shade)), :is(.patch, .role) > :not(.shade)';
+        for (const e of document.querySelectorAll<HTMLElement>(words)) e.style.opacity = value;
       }, opacity);
     for (const id of SCENES) {
       await page.locator(id).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));

@@ -45,10 +45,21 @@
   html {
     --ink: #0b1a38;
     --glow: #a9dcf2;
+    /* The dither: how wide one tile is, and how far the ramp runs. Finer on phones. */
+    --dot: 16px;
+    --ramp: 80px;
+    --shade: 88%;
     background: var(--color-ink);
     color-scheme: dark;
     scroll-padding-top: 5rem;
     -webkit-tap-highlight-color: rgb(255 255 255 / 0.2);
+  }
+  @media (min-width: 64rem) {
+    html {
+      --dot: 32px;
+      --ramp: 160px;
+      --shade: 91%;
+    }
   }
   @media (pointer: fine) {
     html {
@@ -116,11 +127,11 @@
 
   /* The painting is open between the scenes' words, and beside them on wide screens. */
   .scene {
-    padding-block: 34svh;
+    padding-block: 30svh;
   }
   .veil {
     position: relative;
-    padding-block: 10rem;
+    padding-block: var(--ramp);
   }
   /*
    * Shade that breaks up into pixels where it meets the painting, the way pictures with few colours
@@ -131,14 +142,14 @@
     inset: 0;
     z-index: -1;
     mask:
-      url('../assets/dither-down.png') top / 32px 160px repeat-x,
-      linear-gradient(#000 0 0) center / 100% calc(100% - 320px) no-repeat,
-      url('../assets/dither-up.png') bottom / 32px 160px repeat-x;
+      url('../assets/dither-down.png') top / var(--dot) var(--ramp) repeat-x,
+      linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--ramp)) no-repeat,
+      url('../assets/dither-up.png') bottom / var(--dot) var(--ramp) repeat-x;
   }
   .shade::before {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--ink) 91%, transparent);
+    background: color-mix(in srgb, var(--ink) var(--shade), transparent);
     content: '';
   }
   @media (min-width: 64rem) {
@@ -179,13 +190,13 @@
     /* One column, so no ramps where the two meet. */
     .veil-upper .shade {
       mask:
-        url('../assets/dither-down.png') top / 32px 160px repeat-x,
-        linear-gradient(#000 0 0) bottom / 100% calc(100% - 160px) no-repeat;
+        url('../assets/dither-down.png') top / var(--dot) var(--ramp) repeat-x,
+        linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--ramp)) no-repeat;
     }
     .veil-lower .shade {
       mask:
-        linear-gradient(#000 0 0) top / 100% calc(100% - 160px) no-repeat,
-        url('../assets/dither-up.png') bottom / 32px 160px repeat-x;
+        linear-gradient(#000 0 0) top / 100% calc(100% - var(--ramp)) no-repeat,
+        url('../assets/dither-up.png') bottom / var(--dot) var(--ramp) repeat-x;
     }
   }
 
@@ -269,18 +280,17 @@
   }
 }
 
-/* The header is the scene's own ink, and lets go of the painting in pixels. */
+/* The header is the scene's own ink. */
 .sky {
   background: var(--sky, var(--color-ink));
   transition: background-color 0.8s;
 }
-.sky::after {
+.scene-top::before {
   position: absolute;
-  inset: 100% 0 auto;
+  inset: 0 0 auto;
   height: 24px;
-  background: inherit;
-  mask: url('../assets/dither-up.png') top / 32px 24px repeat-x;
-  pointer-events: none;
+  background: var(--ink);
+  mask: url('../assets/dither-up.png') top / var(--dot) 24px repeat-x;
   content: '';
 }
 
@@ -302,6 +312,7 @@
   --shore: calc((var(--high) - var(--picture)) * 0.1 + var(--picture) * 0.63);
   --letters: min(25.4vw, 18.2rem);
 
+  position: relative;
   min-height: calc(100svh - 4rem);
   padding-top: calc(var(--shore) - var(--letters) * 0.778);
 }
@@ -427,10 +438,10 @@
 }
 .opening-words {
   position: relative;
-  padding-block: 1.75rem 10rem;
+  padding-block: 1.75rem var(--ramp);
 }
 .opening-words .shade {
-  top: -6rem;
+  top: calc(var(--ramp) * -0.6);
 }
 .opening-words .shade::before {
   background: color-mix(in srgb, var(--ink) 80%, transparent);
@@ -476,7 +487,16 @@ input[type='range']:hover::-webkit-slider-thumb {
   display: flex;
   height: calc(100svh - 4rem);
   align-items: end;
-  padding-block: 8rem 10rem;
+}
+.stage-words {
+  position: relative;
+  width: 100%;
+  padding-block: calc(var(--ramp) * 0.9) calc(var(--ramp) * 0.8);
+}
+@media (min-width: 64rem) {
+  .stage-words {
+    position: static;
+  }
 }
 .stage canvas {
   position: absolute;
@@ -487,17 +507,6 @@ input[type='range']:hover::-webkit-slider-thumb {
 }
 .stage .wrap {
   position: relative;
-}
-.stage .shade {
-  top: 17%;
-}
-.stage .shade::before {
-  background: color-mix(in srgb, var(--ink) 84%, transparent);
-}
-@media (min-width: 64rem) {
-  .stage .shade {
-    top: 0;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene-proof {
@@ -669,4 +678,69 @@ input[type='range']:hover::-webkit-slider-thumb {
   a:hover {
     text-decoration-thickness: 3px;
   }
+}
+
+@media (max-width: 63.99rem) {
+  /* Each job has its own patch of shade, so the painting and its seasons show between them. */
+  .scene-experience .veil > .shade {
+    display: none;
+  }
+  .scene-experience :is(.patch, li.role) {
+    position: relative;
+    padding-block: var(--ramp);
+  }
+  .scene-experience ol {
+    gap: 16svh;
+    margin-top: 0;
+  }
+  /* The heading is too short for shade of its own, so the first job's reaches up behind it. */
+  .scene-experience .patch:first-child {
+    padding-bottom: 0;
+  }
+  .scene-experience .patch:first-child > .shade,
+  .scene-experience details .shade {
+    display: none;
+  }
+  .scene-experience .wrap ol:not(details ol) > li.role:first-child {
+    padding-top: 2.5rem;
+  }
+  .scene-experience .wrap ol:not(details ol) > li.role:first-child > .shade {
+    top: calc(-3.5rem - var(--ramp));
+  }
+  .scene-experience details li.role {
+    padding-block: 0;
+  }
+  .scene-experience details ol {
+    gap: 3.5rem;
+    margin-top: 2rem;
+  }
+}
+/* On touch screens, a row to swipe, with the next one showing. Others can't always scroll it with the keyboard. */
+@media (max-width: 63.99rem) and (pointer: coarse) {
+  .swipe {
+    display: grid;
+    grid-auto-columns: min(82%, 24rem);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 1.75rem;
+    margin-inline: -1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0 1.25rem 1rem;
+    scroll-padding-inline: 1.25rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--glow) transparent;
+  }
+  .swipe > * {
+    margin-top: 0;
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 64rem) {
+  .scene-experience :is(.patch, li.role) > .shade {
+    display: none;
+  }
+}
+.scene-experience :is(.patch, li.role) > .shade {
+  inset-inline: calc(50% - 50vw);
 }

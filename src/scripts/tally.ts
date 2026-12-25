@@ -36,7 +36,7 @@ function draw(): void {
   const size = Math.round(step * 0.78);
   const gap = step * (across + 0.8);
   const left = width - margin - gap * STACKS + step * 0.8;
-  const floor = height * (wide ? 0.62 : 0.22);
+  const floor = height * (wide ? 0.62 : 0.24);
 
   context.clearRect(0, 0, width, height);
   for (let i = 0; i < ITEMS; i++) {

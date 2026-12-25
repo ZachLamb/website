@@ -11,12 +11,25 @@ type Props = {
   view?: string;
   /** Where the look starts, for a scene that keeps moving all the way through. */
   from?: string;
+  /** The same two for the upright painting. */
+  viewUpright?: string;
+  fromUpright?: string;
   /** Season at the start and the end. */
   seasons?: string;
   /** Which side the words are on; the painting has the other. */
   side?: 'left' | 'right' | 'all';
 };
-const { id, place, hour, view, from, seasons, side = 'left' } = Astro.props;
+const {
+  id,
+  place,
+  hour,
+  view,
+  from,
+  viewUpright,
+  fromUpright,
+  seasons,
+  side = 'left',
+} = Astro.props;
 ---
 
 <section
@@ -26,6 +39,8 @@ const { id, place, hour, view, from, seasons, side = 'left' } = Astro.props;
   data-hour={hour}
   data-view={view}
   data-from={from}
+  data-view-upright={viewUpright}
+  data-from-upright={fromUpright}
   data-seasons={seasons}
 >
   <div id={id} class:list={['veil', `veil-${side}`]}>

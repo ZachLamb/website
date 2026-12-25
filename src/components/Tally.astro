@@ -12,23 +12,26 @@ const { proof } = Astro.props.t;
   data-place="columbine-lake"
   data-hour="16.5"
   data-view="0.62 0.8 0.6"
+  data-view-upright="0.6 0.45 0.85"
 >
   <div id="proof" class="stage veil-left">
     <canvas data-tally aria-hidden="true"></canvas>
-    <div class="shade" aria-hidden="true"></div>
-    <div class="wrap">
-      <h2 class="max-w-[33rem] lg:text-[5.25rem]">{proof.heading}</h2>
-      <div class="mt-6 grid grid-cols-[auto_minmax(0,max-content)] items-start justify-start gap-x-8 sm:gap-x-14">
-        <p>
-          <strong class="figure text-[clamp(6rem,15vw,13rem)]">409</strong>
-          <span class="mt-4 block text-xl">{proof.before}</span>
-        </p>
-        <p>
-          <strong class="figure text-[clamp(6rem,15vw,13rem)] text-(--glow)">10</strong>
-          <span class="mt-4 block text-xl">{proof.after}</span>
-        </p>
+    <div class="stage-words">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="max-w-[33rem] lg:text-[5.25rem]">{proof.heading}</h2>
+        <div class="mt-6 grid grid-cols-[auto_minmax(0,max-content)] items-start justify-start gap-x-8 sm:gap-x-14">
+          <p>
+            <strong class="figure text-[clamp(6rem,15vw,13rem)]">409</strong>
+            <span class="mt-4 block text-xl">{proof.before}</span>
+          </p>
+          <p>
+            <strong class="figure text-[clamp(6rem,15vw,13rem)] text-(--glow)">10</strong>
+            <span class="mt-4 block text-xl">{proof.after}</span>
+          </p>
+        </div>
+        <p class="mt-7 max-w-[38rem] text-lg">{proof.caption}</p>
       </div>
-      <p class="mt-7 max-w-[38rem] text-lg">{proof.caption}</p>
     </div>
   </div>
 </section>

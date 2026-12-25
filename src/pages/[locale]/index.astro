@@ -58,7 +58,13 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   </section>
 
   {/* Down into the water. */}
-  <Scene id="about" place="columbine-lake" hour={11} view="0.4 0.86 0.42">
+  <Scene
+    id="about"
+    place="columbine-lake"
+    hour={11}
+    view="0.4 0.86 0.42"
+    viewUpright="0.62 0.6 0.62"
+  >
     <h2>{t.about.heading}</h2>
     {t.about.body.map((text) => (
       <p class="mt-8 text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug">{text}</p>
@@ -92,30 +98,41 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     hour={16}
     from="0.66 0.5 0.62"
     view="0.95 0.62 0.62"
+    fromUpright="0.3 0.4 0.72"
+    viewUpright="0.7 0.44 0.72"
     seasons="3 -0.6"
   >
     <Experience {t} />
   </Scene>
 
-  <Scene id="endorsements" place="fitz-roy" hour={18.7} view="0.35 0.32 0.72" side="right">
+  <Scene
+    id="endorsements"
+    place="fitz-roy"
+    hour={18.7}
+    view="0.35 0.32 0.72"
+    viewUpright="0.6 0.4 0.72"
+    side="right"
+  >
     <h2>{t.sections.endorsements}</h2>
     <p class="mt-5 text-lg text-mist-dim">{t.endorsements.intro}</p>
-    {endorsements.map(({ quote, author, role, context }, i) => (
-      <figure class="mt-12">
-        <blockquote
-          lang="en"
-          class:list={[
-            i === 0 ? 'text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug' : 'text-lg',
-          ]}
-        >
-          “{quote}”
-        </blockquote>
-        <figcaption class="mt-4">
-          <strong class="font-semibold text-(--glow)">{author}</strong>, {role}
-          <span class="block text-mist-dim">{context}</span>
-        </figcaption>
-      </figure>
-    ))}
+    <div class="swipe mt-12 grid gap-12">
+      {endorsements.map(({ quote, author, role, context }, i) => (
+        <figure>
+          <blockquote
+            lang="en"
+            class:list={[
+              i === 0 ? 'text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug' : 'text-lg',
+            ]}
+          >
+            “{quote}”
+          </blockquote>
+          <figcaption class="mt-4">
+            <strong class="font-semibold text-(--glow)">{author}</strong>, {role}
+            <span class="block text-mist-dim">{context}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
     <p class="mt-10">
       <a
         class="link inline-flex min-h-11 items-center"
@@ -130,10 +147,17 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   </Scene>
 
   {/* Down to the lake as the light goes. */}
-  <Scene id="skills" place="fitz-roy" hour={20.4} view="0.68 0.8 0.5" side="all">
+  <Scene
+    id="skills"
+    place="fitz-roy"
+    hour={20.4}
+    view="0.68 0.8 0.5"
+    viewUpright="0.65 0.7 0.7"
+    side="all"
+  >
     <h2>{t.sections.skills}</h2>
     <p class="mt-5 max-w-[40rem] text-lg text-mist-dim">{t.skills.intro}</p>
-    <div class="mt-12 grid gap-x-16 gap-y-14 md:grid-cols-2">
+    <div class="swipe mt-12 grid gap-x-16 gap-y-14 md:grid-cols-2">
       {skillCategories.map(({ name, skills }) => (
         <div>
           <h3 lang="en" class="text-xl font-semibold">
@@ -196,7 +220,14 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   </Scene>
 
   {/* And up again, to the stars. */}
-  <Scene id="contact" place="fitz-roy" hour={22.5} view="0.3 0.2 0.66" side="right">
+  <Scene
+    id="contact"
+    place="fitz-roy"
+    hour={22.5}
+    view="0.3 0.2 0.66"
+    viewUpright="0.6 0.36 0.72"
+    side="right"
+  >
     <Contact {t} />
   </Scene>
 </Base>

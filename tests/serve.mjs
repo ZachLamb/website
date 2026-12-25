@@ -31,7 +31,10 @@ createServer(async (req, res) => {
     .find((name) => existsSync(name) && statSync(name).isFile());
   if (file) {
     const type = TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream';
-    const policy = routes.find((route) => route.src === pathname)?.headers ?? {};
+    const policy = { ...routes.find((route) => route.src === pathname)?.headers };
+    // Safari would look for this server's pictures over https, which it doesn't have.
+    const csp = 'content-security-policy';
+    policy[csp] &&= policy[csp].replace('upgrade-insecure-requests;', '');
     const text = /text|xml/.test(type);
     res.writeHead(200, {
       'content-type': type,

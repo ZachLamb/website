@@ -74,11 +74,15 @@ function viewOf(words: string | undefined): Pick<Look, 'x' | 'y' | 'across'> {
 /** Where the painting should be for this point in the page: scrolling is what makes the day go by. */
 function target(): Look {
   const { scene, index, part } = spot;
-  const { place, hour, view, from, seasons } = scene.dataset;
+  const { place, hour, seasons } = scene.dataset;
   const before = scenes[index - 1]?.dataset;
+  const tall = upright.matches;
+  const view = (tall && scene.dataset.viewUpright) || scene.dataset.view;
+  const from = (tall && scene.dataset.fromUpright) || scene.dataset.from;
+  const viewBefore = (tall && before?.viewUpright) || before?.view;
   // A scene with a start of its own moves all the way through. Others settle, so they can be read.
   const way = from ? part : smooth(clamp(part / 0.45));
-  const start = viewOf(from ?? (before?.place === place ? before?.view : view));
+  const start = viewOf(from ?? (before?.place === place ? viewBefore : view));
   const end = viewOf(view);
   const [first = SEASON, second = first] = seasons?.split(' ').map(Number) ?? [];
   return {
