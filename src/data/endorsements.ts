@@ -21,7 +21,7 @@ export const endorsements: Endorsement[] = [
   {
     id: '2',
     quote:
-      "Zach is one of the most thorough and communicative developers I've worked with. He's able to call out when things are in jeopardy and is very invested in the culture of the company. He's a great developer who is always willing to dig in and do the research as well as support his team. He has a background in project management and that comes through with how thorough he is in his documentation and how organized he is when he tackles projects.",
+      'Zach is one of the most thorough and communicative developers I’ve worked with. He’s able to call out when things are in jeopardy and is very invested in the culture of the company. He’s a great developer who is always willing to dig in and do the research as well as support his team. He has a background in project management and that comes through with how thorough he is in his documentation and how organized he is when he tackles projects.',
     author: 'Katherine Liu',
     role: 'Sr. Software Engineering Manager at Purple',
     context: 'Katherine managed Zach directly.',
@@ -29,7 +29,7 @@ export const endorsements: Endorsement[] = [
   {
     id: '3',
     quote:
-      "Zach and I worked together on the Promotions pod at Purple. During this time, Zach was a Developer on the team. I greatly appreciated Zach's ability to vocalize and lead communication for the development team. This unique skill allowed us to mitigate and tackle perceived risk and issues early on. As a Project Manager, I appreciated the level of importance Zach placed on process and culture, and I was thankful for Zach's help in driving both forward with the team.",
+      'Zach and I worked together on the Promotions pod at Purple. During this time, Zach was a Developer on the team. I greatly appreciated Zach’s ability to vocalize and lead communication for the development team. This unique skill allowed us to mitigate and tackle perceived risk and issues early on. As a Project Manager, I appreciated the level of importance Zach placed on process and culture, and I was thankful for Zach’s help in driving both forward with the team.',
     author: 'Lia Young',
     role: 'PMP, Certified Scrum Master® — Adobe Sr. Program Manager',
     context: 'Worked with Zach on the same team.',

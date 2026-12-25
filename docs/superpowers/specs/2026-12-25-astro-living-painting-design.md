@@ -1,5 +1,14 @@
 # zachlamb.io on Astro, with a living painting
 
+> **Changed the same day, at Zach's request, to be more immersive.** This replaces what is said below about layout, colours and when the place changes:
+>
+> - There is no paper. The painting fills the window behind every section, and the words sit in shade that breaks up in a Bayer dither where it meets the painting.
+> - Scrolling is one day's walk: morning at Columbine Lake, down into its water, the Enchantments while the seasons turn back through the jobs, Fitz Roy at sunset, then stars. The place, hour, season and camera come from `data-` attributes on each scene; `src/painting/painting.ts` moves between them.
+> - The name stands on the shoreline and is reflected in it.
+> - Color Cycle has the live palette, the time of day, and a switch that shows only the colours that cycle.
+> - 409 pixels gather into ten even stacks. The split is for the picture; the real one isn't known.
+> - Pause is in the header, because the painting now moves behind every section.
+
 Date: 2026-12-25. Status: approved by Zach, then revised after design, simplicity and interface reviews; the revision is waiting for approval.
 
 ## Intent

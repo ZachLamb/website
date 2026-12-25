@@ -21,7 +21,7 @@ for (const viewport of SIZES) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
           viewport.width,
         );
-        for (const part of ['h1', 'h1 + p', '#top a[href="#contact"]']) {
+        for (const part of ['h1', '[data-words] p >> nth=0', '#top a[href="#contact"]']) {
           const box = (await page.locator(part).boundingBox())!;
           expect(box.y).toBeGreaterThanOrEqual(64);
           expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
@@ -117,50 +117,74 @@ test('loads under its content policy, with little script before the painting', a
   expect(problems).toEqual([]);
 });
 
-for (const viewport of [LAPTOP, PHONE]) {
-  for (const place of ['columbine-lake', 'enchantments', 'fitz-roy']) {
-    test(`the opening words are legible over ${place} at ${viewport.width} px`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport);
-      await page.goto('/en');
-      await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
-      await page.locator(`[data-choose=${place}]`).click();
-      await expect(painting(page)).toHaveAttribute('data-state', 'moving');
-      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-      await page.waitForTimeout(900);
-      const words = page.locator('h1, [data-words] > p, [data-words] a.link');
-      const boxes = await words.evaluateAll((all) =>
-        all.map((word) => {
+const SCENES = [
+  '#top',
+  '#about',
+  '#projects',
+  '.veil-lower',
+  '#proof',
+  '#experience',
+  '#endorsements',
+  '#skills',
+  '#contact',
+];
+for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
+  test(`every scene's words are legible at ${viewport.width} px`, async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize(viewport);
+    await page.goto('/en');
+    await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+    const show = (opacity: string) =>
+      page.evaluate((value) => {
+        for (const e of document.querySelectorAll<HTMLElement>('.wrap')) e.style.opacity = value;
+      }, opacity);
+    for (const id of SCENES) {
+      await page.locator(id).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+      await page.waitForTimeout(1800); // The light and the place settle.
+      const words = await page.locator(id).evaluate((scene) =>
+        [...scene.querySelectorAll('h1, h2, h3, p, dt, dd, li, label, a.link')].flatMap((word) => {
           const text = document.createRange();
           text.selectNodeContents(word);
           const { x, y, width, height } = text.getBoundingClientRect();
-          return { x, y, width, height };
+          const style = getComputedStyle(word);
+          // Under the header, off the screen, or only for screen readers.
+          if (y < 92 || y + height > innerHeight || width < 8 || height < 8) return [];
+          return {
+            clip: { x, y, width, height },
+            color: style.color.match(/[\d.]+/g)!.map(Number),
+            needs: parseFloat(style.fontSize) >= 24 ? 3 : 4.5,
+            text: word.textContent!.trim().slice(0, 40),
+          };
         }),
       );
-      await page.locator('[data-words]').evaluate((all) => (all.style.opacity = '0'));
-      for (const clip of boxes) {
-        const picture = await page.screenshot({ clip });
-        const legible = await page.evaluate(async (base64) => {
+      expect(words.length, id).toBeGreaterThan(0);
+      await show('0');
+      const picture = (await page.screenshot()).toString('base64');
+      await show('');
+      const results = await page.evaluate(
+        async ([base64, all]) => {
           const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
           const bitmap = await createImageBitmap(new Blob([bytes]));
           const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
           context.drawImage(bitmap, 0, 0);
-          const { data } = context.getImageData(0, 0, bitmap.width, bitmap.height);
           const linear = (v: number) =>
             v <= 10 ? v / 3294.6 : Math.pow((v / 255 + 0.055) / 1.055, 2.4);
-          let good = 0;
-          for (let i = 0; i < data.length; i += 4) {
-            const light =
-              0.2126 * linear(data[i]!) +
-              0.7152 * linear(data[i + 1]!) +
-              0.0722 * linear(data[i + 2]!);
-            if (1.05 / (light + 0.05) >= 4.5) good++;
-          }
-          return good / (data.length / 4);
-        }, picture.toString('base64'));
-        expect.soft(legible, JSON.stringify(clip)).toBeGreaterThanOrEqual(0.95);
-      }
-    });
-  }
+          const light = (r: number, g: number, b: number) =>
+            0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b) + 0.05;
+          return all.map(({ clip, color, needs, text }) => {
+            const ink = light(color[0]!, color[1]!, color[2]!);
+            const { data } = context.getImageData(clip.x, clip.y, clip.width, clip.height);
+            let good = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              if (ink / light(data[i]!, data[i + 1]!, data[i + 2]!) >= needs) good++;
+            }
+            return { text, good: good / (data.length / 4) };
+          });
+        },
+        [picture, words] as const,
+      );
+      for (const { text, good } of results)
+        expect.soft(good, `${id}: ${text}`).toBeGreaterThanOrEqual(0.95);
+    }
+  });
 }

@@ -30,7 +30,7 @@
   "about": {
     "heading": "How I lead",
     "body": [
-      "I'm the Lead UI Developer at Circadence. Day to day, that means leading the UI team, running our agile process, and helping product decide what we build next. I still write code too, taking new features from the React front end through to the API."
+      "I’m the Lead UI Developer at Circadence. Day to day, that means leading the UI team, running our agile process, and helping product decide what we build next. I still write code too, taking new features from the React front end through to the API."
     ],
     "stats": [
       {
@@ -50,7 +50,7 @@
         "label": "Backlog Items to Projects"
       }
     ],
-    "personalNote": "When I'm not at my desk, I'm teaching yoga, hiking Colorado's trails, or trying to settle the Oreo debate once and for all."
+    "personalNote": "When I’m not at my desk, I’m teaching yoga, hiking Colorado’s trails, or trying to settle the Oreo debate once and for all."
   },
   "footer": {
     "backToTop": "Back to top",
@@ -66,7 +66,7 @@
     "message": "Message",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@example.com",
-    "messagePlaceholder": "What's on your mind?",
+    "messagePlaceholder": "What’s on your mind?",
     "send": "Send Message",
     "sending": "Sending…",
     "successSub": "Your message is on its way.",
@@ -100,7 +100,7 @@
     "degrees": "Education"
   },
   "skills": {
-    "intro": "The tools I've actually shipped with, not the ones I've just read about."
+    "intro": "The tools I’ve actually shipped with, not the ones I’ve just read about."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -109,7 +109,7 @@
     "draftBanner": "If anything here is unclear or you have questions about how I handle your information, please email you@zachlamb.io.",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
     },
     "whatICollect": {
       "heading": "What I collect",
@@ -135,7 +135,7 @@
     "thirdParties": {
       "heading": "Third parties",
       "intro": "This site relies on the following services that may process your information on my behalf:",
-      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+      "note": "Each has its own privacy policy, linked above. I don’t share your information with anyone else."
     },
     "contact": {
       "heading": "Privacy questions",
@@ -156,6 +156,9 @@
       "columbine-lake": "San Juan National Forest in Colorado",
       "enchantments": "Cascade Mountains near Leavenworth, Washington",
       "fitz-roy": "Los Glaciares National Park in Patagonia, Argentina"
-    }
+    },
+    "hour": "Time of day",
+    "only": "Show only the colors that move",
+    "palette": "The palette right now"
   }
 }

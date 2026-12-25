@@ -109,7 +109,7 @@
     "draftBanner": "This policy is a draft pending review. If anything here is unclear or you have questions, please email you@zachlamb.io.",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
     },
     "whatICollect": {
       "heading": "What I collect",
@@ -135,7 +135,7 @@
     "thirdParties": {
       "heading": "Third parties",
       "intro": "This site relies on the following services that may process your information on my behalf:",
-      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+      "note": "Each has its own privacy policy, linked above. I don’t share your information with anyone else."
     },
     "contact": {
       "heading": "Privacy questions",
@@ -156,6 +156,9 @@
       "columbine-lake": "Bosque Nacional San Juan, en Colorado",
       "enchantments": "Cordillera de las Cascadas, cerca de Leavenworth, Washington",
       "fitz-roy": "Parque Nacional Los Glaciares, en la Patagonia argentina"
-    }
+    },
+    "hour": "Hora del día",
+    "only": "Mostrar solo los colores que se mueven",
+    "palette": "La paleta en este momento"
   }
 }

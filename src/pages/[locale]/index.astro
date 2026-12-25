@@ -4,7 +4,8 @@ import Painting from '@/components/Painting.astro';
 import Work from '@/components/Work.astro';
 import Experience from '@/components/Experience.astro';
 import Contact from '@/components/Contact.astro';
-import PauseButton from '@/components/PauseButton.astro';
+import Scene from '@/components/Scene.astro';
+import Tally from '@/components/Tally.astro';
 import { certifications, education } from '@/data/education';
 import { endorsements } from '@/data/endorsements';
 import { services } from '@/data/services';
@@ -18,194 +19,184 @@ const t = getMessages(locale);
 // The last figure, 409 to 10, has a section of its own.
 const stats = t.about.stats.slice(0, -1);
 const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitDisplay: 'long' });
-const [lead, ...others] = endorsements;
 ---
 
-<Base {locale} title={`${t.site.name} | ${t.site.title}`} description={t.site.description}>
+<Base {locale} title={`${t.site.name} | ${t.site.title}`} description={t.site.description} pausable>
   <Painting />
 
-  {/* The painting shows through every section with an hour, at that time of day. */}
-  <section
-    id="top"
-    data-hour="10"
-    class="flex min-h-[calc(100svh-4rem)] flex-col justify-end text-white"
-  >
-    <div class="shade pt-24 pb-8 sm:pb-12">
-      <div class="wrap" data-words>
-        <h1
-          class="-ml-[0.035em] font-place text-[clamp(4.75rem,17vw,13rem)] leading-[0.75] tracking-normal"
-          translate="no"
-        >
-          {t.hero.title}
-        </h1>
-        <p class="mt-5 text-2xl font-semibold sm:mt-7 sm:text-3xl">{t.hero.subtitle}</p>
-        <p class="mt-2 max-w-[36rem] text-lg leading-snug sm:text-xl">{t.hero.lede}</p>
-        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+  {/* One day's walk through three places. Each scene says where it is and what time; painting.ts goes there. */}
+  <section id="top" class="scene-top" data-scene data-place="columbine-lake" data-hour="7.5">
+    <div class="wrap">
+      <h1 class="name" translate="no">
+        {t.hero.title}
+      </h1>
+      <div class="reflection" aria-hidden="true" translate="no">
+        {Array.from({ length: 15 }, () => (
+          <span>
+            <span>{t.hero.title}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+    <div class="opening-words">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-5" data-words>
+        <div>
+          <p class="text-2xl font-semibold sm:text-3xl">{t.hero.subtitle}</p>
+          <p class="mt-1.5 max-w-[36rem] text-lg leading-snug sm:text-xl">{t.hero.lede}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a class="button" href="#contact">
             {t.hero.getInTouch}
           </a>
-          <a class="link link-light flex min-h-11 items-center" href="#experience">
+          <a class="link flex min-h-11 items-center" href="#experience">
             {t.hero.learnMore}
           </a>
-          <span class="ml-auto">
-            <PauseButton {t} />
-          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="about" class="paper">
-    <div class="wrap">
-      <h2>{t.about.heading}</h2>
-      {t.about.body.map((text) => (
-        <p class="mt-8 max-w-[52rem] text-[clamp(1.375rem,1rem+1.5vw,2rem)] leading-[1.38]">
-          {text}
-        </p>
+  {/* Down into the water. */}
+  <Scene id="about" place="columbine-lake" hour={11} view="0.4 0.86 0.42">
+    <h2>{t.about.heading}</h2>
+    {t.about.body.map((text) => (
+      <p class="mt-8 text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug">{text}</p>
+    ))}
+    <dl class="mt-12 grid gap-8" lang="en">
+      {services.map(({ title, description }) => (
+        <div>
+          <dt class="text-xl font-semibold">{title}</dt>
+          <dd class="mt-1 text-mist-dim">{description}</dd>
+        </div>
       ))}
-      <dl class="mt-14 grid gap-x-12 gap-y-9 sm:grid-cols-2" lang="en">
-        {services.map(({ title, description }) => (
-          <div class="max-w-[32rem]">
-            <dt class="text-xl font-semibold">{title}</dt>
-            <dd class="mt-1.5 text-stone">{description}</dd>
-          </div>
-        ))}
-      </dl>
-      <dl class="mt-14 flex flex-wrap gap-x-14 gap-y-6">
-        {stats.map(({ value, label }) => (
-          <div class="flex flex-col-reverse">
-            <dt class="text-stone">{label}</dt>
-            <dd class="text-4xl font-semibold tracking-tight">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="mt-14 max-w-[40rem] text-lg">{t.about.personalNote}</p>
-    </div>
-  </section>
+    </dl>
+    <dl class="mt-12 flex flex-wrap gap-x-12 gap-y-6">
+      {stats.map(({ value, label }) => (
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-mist-dim">{label}</dt>
+          <dd class="font-place text-6xl leading-[0.8]">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-12">{t.about.personalNote}</p>
+  </Scene>
 
   <Work {t} />
+  <Tally {t} />
 
-  <section id="proof" class="relative bg-deep py-[clamp(4rem,9vw,7.5rem)] text-white">
-    <div class="wrap">
-      <h2>{t.proof.heading}</h2>
-      <div class="mt-10 grid items-end gap-x-12 gap-y-6 sm:grid-cols-[auto_1fr]">
-        <p>
-          <strong class="block text-[clamp(6rem,24vw,19rem)] leading-[0.78] font-[750] tracking-[-0.05em]">
-            409
-          </strong>
-          <span class="mt-5 block text-xl">{t.proof.before}</span>
-        </p>
-        <p>
-          <strong class="block text-[clamp(3rem,8vw,6rem)] leading-[0.78] font-[750] tracking-[-0.04em]">
-            10
-          </strong>
-          <span class="mt-5 block text-xl">{t.proof.after}</span>
-        </p>
-      </div>
-      <p class="mt-12 max-w-[42rem] text-lg">{t.proof.caption}</p>
-    </div>
-  </section>
+  {/* The further back in time, the further round the year: autumn, summer, spring, winter. */}
+  <Scene
+    id="experience"
+    place="enchantments"
+    hour={16}
+    from="0.66 0.5 0.62"
+    view="0.95 0.62 0.62"
+    seasons="3 -0.6"
+  >
+    <Experience {t} />
+  </Scene>
 
-  <Experience {t} />
-
-  <section id="endorsements" class="paper">
-    <div class="wrap">
-      <h2>{t.sections.endorsements}</h2>
-      <p class="mt-4 max-w-[40rem] text-lg text-stone">{t.endorsements.intro}</p>
+  <Scene id="endorsements" place="fitz-roy" hour={18.7} view="0.35 0.32 0.72" side="right">
+    <h2>{t.sections.endorsements}</h2>
+    <p class="mt-5 text-lg text-mist-dim">{t.endorsements.intro}</p>
+    {endorsements.map(({ quote, author, role, context }, i) => (
       <figure class="mt-12">
         <blockquote
           lang="en"
-          class="max-w-[60rem] text-[clamp(1.375rem,1rem+1.6vw,2.125rem)] leading-[1.35]"
+          class:list={[
+            i === 0 ? 'text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug' : 'text-lg',
+          ]}
         >
-          “{lead!.quote}”
+          “{quote}”
         </blockquote>
-        <figcaption class="mt-6">
-          <strong class="font-semibold">{lead!.author}</strong>, {lead!.role}
-          <span class="block text-stone">{lead!.context}</span>
+        <figcaption class="mt-4">
+          <strong class="font-semibold text-(--glow)">{author}</strong>, {role}
+          <span class="block text-mist-dim">{context}</span>
         </figcaption>
       </figure>
-      <div class="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
-        {others.map(({ quote, author, role, context }) => (
-          <figure>
-            <blockquote lang="en" class="text-lg">
-              “{quote}”
-            </blockquote>
-            <figcaption class="mt-5">
-              <strong class="font-semibold">{author}</strong>, {role}
-              <span class="block text-stone">{context}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <p class="mt-12">
-        <a
-          class="link inline-flex min-h-11 items-center"
-          href="https://www.linkedin.com/in/lambzachary/"
-          target="_blank"
-          rel="noopener"
-          aria-label={t.endorsements.viewAllOnLinkedInAria}
-        >
-          {t.endorsements.viewAllOnLinkedIn}
-        </a>
-      </p>
-    </div>
-  </section>
+    ))}
+    <p class="mt-10">
+      <a
+        class="link inline-flex min-h-11 items-center"
+        href="https://www.linkedin.com/in/lambzachary/"
+        target="_blank"
+        rel="noopener"
+        aria-label={t.endorsements.viewAllOnLinkedInAria}
+      >
+        {t.endorsements.viewAllOnLinkedIn}
+      </a>
+    </p>
+  </Scene>
 
-  <section id="skills" class="paper">
-    <div class="wrap">
-      <h2>{t.sections.skills}</h2>
-      <p class="mt-4 max-w-[40rem] text-lg text-stone">{t.skills.intro}</p>
-      <div class="mt-12 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {skillCategories.map(({ name, skills }) => (
-          <div>
-            <h3 lang="en" class="text-xl font-semibold">
+  {/* Down to the lake as the light goes. */}
+  <Scene id="skills" place="fitz-roy" hour={20.4} view="0.68 0.8 0.5" side="all">
+    <h2>{t.sections.skills}</h2>
+    <p class="mt-5 max-w-[40rem] text-lg text-mist-dim">{t.skills.intro}</p>
+    <div class="mt-12 grid gap-x-16 gap-y-14 md:grid-cols-2">
+      {skillCategories.map(({ name, skills }) => (
+        <div>
+          <h3 lang="en" class="text-xl font-semibold">
+            {name}
+          </h3>
+          <dl class="mt-4 grid gap-1">
+            {[...skills]
+              .sort((a, b) => b.years - a.years)
+              .map((skill) => (
+                <div class="flex items-center gap-4">
+                  <dt lang="en" class="mr-auto">
+                    {skill.name}
+                  </dt>
+                  <dd class="years">
+                    <span aria-hidden="true">
+                      {Array.from({ length: skill.years }, () => (
+                        <i />
+                      ))}
+                    </span>
+                    <span class="w-20 text-right text-mist-dim tabular-nums">
+                      {years.format(skill.years)}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+    <div class="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
+      <div>
+        <h3 class="text-xl font-semibold">{t.education.degrees}</h3>
+        <ul lang="en" class="mt-4 grid gap-4">
+          {education.map(({ institution, degree, field, startYear, endYear }) => (
+            <li>
+              {degree}
+              {field && `, ${field}`}
+              <span class="block text-mist-dim tabular-nums">
+                {institution}, {startYear}–{endYear}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold">{t.education.certifications}</h3>
+        <ul lang="en" class="mt-4 grid gap-4">
+          {certifications.map(({ name, issuer, issuedDate }) => (
+            <li>
               {name}
-            </h3>
-            <dl class="mt-4 grid gap-1.5">
-              {[...skills]
-                .sort((a, b) => b.years - a.years)
-                .map((skill) => (
-                  <div class="flex items-baseline justify-between gap-4">
-                    <dt lang="en">{skill.name}</dt>
-                    <dd class="shrink-0 text-stone tabular-nums">{years.format(skill.years)}</dd>
-                  </div>
-                ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-      <div class="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
-        <div>
-          <h3 class="text-xl font-semibold">{t.education.degrees}</h3>
-          <ul lang="en" class="mt-4 grid gap-4">
-            {education.map(({ institution, degree, field, startYear, endYear }) => (
-              <li>
-                {degree}
-                {field && `, ${field}`}
-                <span class="block text-stone tabular-nums">
-                  {institution}, {startYear}–{endYear}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-xl font-semibold">{t.education.certifications}</h3>
-          <ul lang="en" class="mt-4 grid gap-4">
-            {certifications.map(({ name, issuer, issuedDate }) => (
-              <li>
-                {name}
-                <span class="block text-stone">
-                  {issuer}
-                  {issuedDate && `, ${issuedDate}`}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+              <span class="block text-mist-dim">
+                {issuer}
+                {issuedDate && `, ${issuedDate}`}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
-  </section>
+  </Scene>
 
-  <Contact {t} />
+  {/* And up again, to the stars. */}
+  <Scene id="contact" place="fitz-roy" hour={22.5} view="0.3 0.2 0.66" side="right">
+    <Contact {t} />
+  </Scene>
 </Base>

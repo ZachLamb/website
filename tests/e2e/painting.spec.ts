@@ -100,8 +100,8 @@ test.describe('moves', () => {
   const submits = 'window.submits';
 
   test('until paused, and again when played', async ({ page }) => {
-    await page.locator('#top').getByRole('button', place('Pause')).click();
-    const play = page.locator('#top').getByRole('button', place('Play'));
+    await page.getByRole('button', place('Pause')).click();
+    const play = page.getByRole('button', place('Play'));
     await expect(play).toBeVisible();
     await page.waitForTimeout(200);
     const before = await page.evaluate(submits);
@@ -111,14 +111,40 @@ test.describe('moves', () => {
     await expect.poll(() => page.evaluate(submits)).toBeGreaterThan(before as number);
   });
 
-  test('only while it can be seen', async ({ page }) => {
-    await page
-      .locator('#skills')
-      .evaluate((section) => section.scrollIntoView({ behavior: 'instant' }));
-    await page.waitForTimeout(300);
-    const before = await page.evaluate(submits);
+  test('from place to place as the page scrolls, and back', async ({ page }) => {
+    const walk = [
+      ['about', 'columbine-lake'],
+      ['experience', 'enchantments'],
+      ['contact', 'fitz-roy'],
+      ['experience', 'enchantments'],
+      ['about', 'columbine-lake'],
+    ];
+    for (const [id, there] of walk) {
+      await page.locator(`#${id}`).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+      await expect(painting(page)).toHaveAttribute('data-place', there!);
+    }
+  });
+
+  test('with the time of day, and can show only the colors that cycle', async ({ page }) => {
+    await page.getByRole('button', place('Pause')).click();
+    const clock = page.getByRole('slider', { name: 'Time of day' });
+    await clock.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
-    expect(await page.evaluate(submits)).toBe(before);
+    const noon = await page.screenshot();
+    await clock.fill('22');
+    await expect(clock).toHaveAttribute('aria-valuetext', '10:00 PM');
+    await page.waitForTimeout(400);
+    const night = await page.screenshot();
+    expect(noon.equals(night)).toBe(false);
+    const only = page.getByRole('button', { name: 'Show only the colors that move' });
+    await only.click();
+    await expect(only).toHaveAttribute('aria-pressed', 'true');
+    const box = { clip: { x: 1100, y: 200, width: 300, height: 200 } }; // Beside the controls.
+    await page.waitForTimeout(400);
+    const gray = await page.screenshot(box);
+    await only.click();
+    await page.waitForTimeout(400);
+    expect(gray.equals(await page.screenshot(box))).toBe(false);
   });
 
   test('to the last place chosen, when an earlier one arrives late', async ({ page }) => {
@@ -128,11 +154,11 @@ test.describe('moves', () => {
       await held;
       await route.continue();
     });
-    await page.getByRole('button', place('Pause')).last().click();
+    await page.getByRole('button', place('Pause')).click();
     await page.getByRole('button', place('The Enchantments')).click();
     await page.getByRole('button', place('Fitz Roy')).click();
-    await expect(painting(page)).toHaveAttribute('data-state', 'moving');
-    await page.waitForTimeout(800); // The fade.
+    await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
+    await page.waitForTimeout(800);
     const fitzRoy = await page.screenshot();
     const late = page.waitForResponse('**/enchantments/wide.cycz');
     release();
@@ -144,8 +170,8 @@ test.describe('moves', () => {
       'aria-pressed',
       'true',
     );
-    await expect(page.locator('#projects [role=status]')).toContainText('Los Glaciares');
-    await expect(page.locator('#projects [role=status]')).not.toContainText('Cascade', {
+    await expect(page.locator('.scene-projects [role=status]')).toContainText('Los Glaciares');
+    await expect(page.locator('.scene-projects [role=status]')).not.toContainText('Cascade', {
       useInnerText: true,
     });
   });
@@ -155,24 +181,23 @@ test.describe('moves', () => {
     await expect(painting(page)).toHaveAttribute('data-state', 'still');
   });
 
-  test('not at all once a picture fails to load, until another place is chosen', async ({
-    page,
-  }) => {
-    await page.route('**/enchantments/wide.cycz', (route) => route.abort());
-    const warned = page.waitForEvent('console', (m) => m.text().includes('stays still'));
+  test('where it is when a picture fails to load, until another is chosen', async ({ page }) => {
+    let asked = 0;
+    await page.route('**/enchantments/wide.cycz', (route) => {
+      asked++;
+      return route.abort();
+    });
     await page.getByRole('button', place('The Enchantments')).click();
-    await warned;
-    await page.waitForTimeout(200);
-    const before = await page.evaluate(submits);
-    await page.waitForTimeout(400);
-    expect(await page.evaluate(submits)).toBe(before);
+    await page.waitForTimeout(1000);
+    expect(asked).toBe(1);
+    await expect(painting(page)).toHaveAttribute('data-place', 'columbine-lake');
     await page.getByRole('button', place('Fitz Roy')).click();
-    await expect(painting(page)).toHaveAttribute('data-state', 'moving');
+    await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
   });
 
   test('to the upright picture on a narrow window, in the same place', async ({ page }) => {
     await page.getByRole('button', place('Fitz Roy')).click();
-    await expect(painting(page)).toHaveAttribute('data-state', 'moving');
+    await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
     const upright = page.waitForResponse('**/fitz-roy/upright.cycz');
     await page.setViewportSize(PHONE);
     await upright;

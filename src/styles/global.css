@@ -1,56 +1,103 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #101c30;
-  --color-ink-raised: #1a2a44;
-  --color-mist: #e9f0f3;
-  --color-mist-dim: #b9c8d3;
-  --color-deep: #0b5c7d;
-  --color-stone: #44546a;
+  --color-ink: #0a1630;
+  --color-mist-dim: #c3d2de;
   --font-sans: var(--font-figtree);
   --font-place: var(--font-jersey);
 }
 
+/* Each scene brings its own ink and light, both taken from the painting at that hour. */
+.scene-top {
+  --ink: #0b1a38;
+  --glow: #a9dcf2;
+}
+.scene-about {
+  --ink: #06243f;
+  --glow: #7fe0e6;
+}
+.scene-projects {
+  --ink: #0a2440;
+  --glow: #8fdcf0;
+}
+.scene-proof {
+  --ink: #1d1f45;
+  --glow: #ffc98a;
+}
+.scene-experience {
+  --ink: #14231d;
+  --glow: #ecc85a;
+}
+.scene-endorsements {
+  --ink: #2c1526;
+  --glow: #ffa27e;
+}
+.scene-skills {
+  --ink: #171435;
+  --glow: #c3b4ff;
+}
+.scene-contact {
+  --ink: #070f24;
+  --glow: #a8c8ff;
+}
+
 @layer base {
   html {
+    --ink: #0b1a38;
+    --glow: #a9dcf2;
     background: var(--color-ink);
-    color-scheme: light;
-    scroll-padding-top: 4rem;
-    -webkit-tap-highlight-color: rgb(11 92 125 / 0.25);
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: rgb(255 255 255 / 0.2);
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
   }
   body {
-    color: var(--color-ink);
+    overflow-x: clip;
+    color: #fff;
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
     overflow-wrap: break-word;
   }
   :is(h1, h2, h3) {
-    line-height: 1.12;
+    line-height: 1.05;
     text-wrap: balance;
   }
   h2 {
-    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    color: var(--glow);
+    font-family: var(--font-place), var(--font-sans);
+    font-size: clamp(3.25rem, 2rem + 5vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.85;
+  }
+  /* The pixel letters are Latin only. */
+  :is(:lang(ja), :lang(zh)) h2 {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
   }
   p {
     text-wrap: pretty;
   }
   a,
   button,
-  summary {
+  summary,
+  input {
     touch-action: manipulation;
   }
   button,
   summary {
     cursor: pointer;
   }
-  /* Two rings, so one of them shows on water, paper and ink alike. */
+  /* Two rings, so one of them shows on snow and on night water alike. */
   :focus-visible {
-    outline: 3px solid var(--color-ink);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 7px #fff;
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 9px #000;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -66,92 +113,421 @@
     margin-inline: auto;
     padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
   }
-  .paper {
+
+  /* The painting is open between the scenes' words, and beside them on wide screens. */
+  .scene {
+    padding-block: 34svh;
+  }
+  .veil {
     position: relative;
-    background: var(--color-mist);
-    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+    padding-block: 10rem;
   }
-  /* Two sections of paper in a row read as one sheet. */
-  .paper + .paper {
-    padding-top: 0;
-    scroll-margin-top: 2.5rem;
+  /*
+   * Shade that breaks up into pixels where it meets the painting, the way pictures with few colours
+   * faded in the 1990s. The ramps are 4-pixel dots in a Bayer pattern, drawn at twice their size.
+   */
+  .shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask:
+      url('../assets/dither-down.png') top / 32px 160px repeat-x,
+      linear-gradient(#000 0 0) center / 100% calc(100% - 320px) no-repeat,
+      url('../assets/dither-up.png') bottom / 32px 160px repeat-x;
   }
-  /* Words over the painting: below the view on phones, a column beside it on wide screens. */
-  .view {
-    padding-top: 60svh;
-    color: #fff;
-  }
-  .panel {
-    background: var(--color-ink);
-    padding: 2.75rem max(1.25rem, env(safe-area-inset-right)) 3rem
-      max(1.25rem, env(safe-area-inset-left));
+  .shade::before {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--ink) 91%, transparent);
+    content: '';
   }
   @media (min-width: 64rem) {
-    .view {
-      --edge: max(1.25rem, (100vw - 72rem) / 2 + 1.25rem);
-      display: grid;
-      min-height: calc(100svh - 4rem);
-      padding-top: 0;
+    .veil-left .words,
+    .veil-right .words {
+      max-width: 33rem;
     }
-    .panel {
-      width: calc(var(--edge) + 33rem);
-      padding: 3.5rem 3rem 3.5rem var(--edge);
-      align-content: center;
+    .veil-right .words {
+      margin-left: auto;
     }
-    .panel-right {
-      justify-self: end;
-      padding: 3.5rem var(--edge) 3.5rem 3rem;
+    .veil-left .shade::before,
+    .veil-right .shade::before {
+      right: auto;
+      /* As far as the words go, then the ramp. */
+      width: calc(max(0px, 50vw - 36rem) + 36.5rem + 160px);
+      mask:
+        linear-gradient(#000 0 0) left / calc(100% - 159px) 100% no-repeat,
+        url('../assets/dither-across.png') right / 160px 32px repeat-y;
+    }
+    .veil-right .shade::before {
+      right: 0;
+      left: auto;
+      transform: scaleX(-1);
     }
   }
+
+  .veil-upper {
+    margin-bottom: 44svh;
+  }
+  @media (min-width: 64rem) {
+    .veil-upper {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .veil-lower {
+      padding-top: 1.5rem;
+    }
+    /* One column, so no ramps where the two meet. */
+    .veil-upper .shade {
+      mask:
+        url('../assets/dither-down.png') top / 32px 160px repeat-x,
+        linear-gradient(#000 0 0) bottom / 100% calc(100% - 160px) no-repeat;
+    }
+    .veil-lower .shade {
+      mask:
+        linear-gradient(#000 0 0) top / 100% calc(100% - 160px) no-repeat,
+        url('../assets/dither-up.png') bottom / 32px 160px repeat-x;
+    }
+  }
+
   .link {
-    color: var(--color-deep);
+    color: #fff;
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-thickness 0.15s;
+    text-underline-offset: 0.25em;
   }
   .link:hover {
+    color: var(--glow);
     text-decoration-thickness: 3px;
   }
-  .link-light {
-    color: #fff;
-  }
+  /* Corners one big pixel deep, like a button in a game of the time. */
   .button {
+    --face: #fff;
     display: inline-flex;
-    min-height: 3rem;
+    min-height: 2.75rem;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    background: #fff;
-    padding: 0.5rem 1.375rem;
-    color: var(--color-ink);
+    margin: 4px;
+    background: var(--face);
+    box-shadow:
+      0 -4px var(--face),
+      0 4px var(--face),
+      -4px 0 var(--face),
+      4px 0 var(--face);
+    padding: 0.375rem 1.25rem;
+    color: #0a1630;
     font-weight: 650;
-    transition: background-color 0.15s;
   }
   .button:hover {
-    background: #cfe6ef;
+    --face: var(--glow);
   }
   .button:active {
-    background: #a9d3e2;
+    transform: translateY(2px);
+  }
+  .button:focus-visible {
+    outline-offset: 7px;
   }
   .button[aria-disabled='true'] {
     cursor: progress;
     opacity: 0.7;
   }
-  .button[hidden] {
-    display: none;
-  }
   .button-quiet {
-    border: 1px solid rgb(255 255 255 / 0.55);
-    background: rgb(16 28 48 / 0.82);
+    --face: #31486a;
     color: #fff;
   }
   .button-quiet:hover {
-    background: var(--color-ink-raised);
+    --face: #436090;
   }
-  .button-quiet:active {
-    background: #2a3f61;
+  .button-quiet[aria-pressed='true'] {
+    --face: var(--glow);
+    color: #0a1630;
   }
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.375rem;
+    border: 2px solid #8ea3bd;
+    border-radius: 0;
+    background: #050b1a;
+    padding: 0.75rem 0.875rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .field::placeholder {
+    color: #9fb0c4;
+    opacity: 1;
+  }
+  .field:hover {
+    border-color: #fff;
+  }
+  .figure {
+    display: block;
+    font-family: var(--font-place), var(--font-sans);
+    font-weight: 400;
+    line-height: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The header is the scene's own ink, and lets go of the painting in pixels. */
+.sky {
+  background: var(--sky, var(--color-ink));
+  transition: background-color 0.8s;
+}
+.sky::after {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  background: inherit;
+  mask: url('../assets/dither-up.png') top / 32px 24px repeat-x;
+  pointer-events: none;
+  content: '';
+}
+
+.pause:hover {
+  color: var(--glow);
+}
+.pause:not([data-paused]) .is-play,
+.pause[data-paused] .is-pause {
+  display: none;
+}
+
+/*
+ * The opening. The name stands on the water, whatever the window's shape: this is the same sum
+ * `object-fit: cover` does for the picture, followed down to the shoreline.
+ */
+.scene-top {
+  --high: calc(100lvh - 4rem);
+  --picture: max(var(--high), 100vw * 616 / 1100);
+  --shore: calc((var(--high) - var(--picture)) * 0.1 + var(--picture) * 0.63);
+  --letters: min(25.4vw, 18.2rem);
+
+  min-height: calc(100svh - 4rem);
+  padding-top: calc(var(--shore) - var(--letters) * 0.778);
+}
+@media (max-aspect-ratio: 1/1) {
+  .scene-top {
+    --picture: max(var(--high), 100vw * 800 / 600);
+    --shore: calc(var(--picture) * 0.497);
+    --letters: min(23.4vw, 18.2rem);
+  }
+}
+.name {
+  margin-left: -0.037em;
+  font-family: var(--font-place);
+  font-size: var(--letters);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  /* One of the letters' own pixels. */
+  text-shadow: 0.037em 0.037em 0 var(--ink);
+}
+/* Fifteen rows of pixels, the height of the capitals, from the shoreline down. */
+.reflection {
+  position: relative;
+  height: calc(var(--letters) * 0.3);
+  margin-top: calc(var(--letters) * -0.222);
+  margin-left: calc(var(--letters) * -0.037);
+  color: #cdeffa;
+  font-family: var(--font-place);
+  font-size: var(--letters);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  mask: linear-gradient(#000, rgb(0 0 0 / 0.15));
+}
+.reflection > span {
+  display: block;
+  height: calc(0.3em / 15);
+  overflow: hidden;
+  opacity: 0.6;
+}
+.reflection > span > span {
+  display: block;
+}
+@keyframes ripple {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(0.037em);
+  }
+  75% {
+    transform: translateX(-0.037em);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reflection > span > span {
+    animation: ripple 2.4s steps(1) infinite paused;
+  }
+  [data-moving] .reflection > span > span {
+    animation-play-state: running;
+  }
+}
+.reflection > span:nth-child(1) > span {
+  margin-top: -0.749em;
+  animation-delay: -0s;
+}
+.reflection > span:nth-child(2) > span {
+  margin-top: -0.712em;
+  animation-delay: -0.31s;
+}
+.reflection > span:nth-child(3) > span {
+  margin-top: -0.675em;
+  animation-delay: -0.62s;
+}
+.reflection > span:nth-child(4) > span {
+  margin-top: -0.638em;
+  animation-delay: -0.93s;
+}
+.reflection > span:nth-child(5) > span {
+  margin-top: -0.601em;
+  animation-delay: -1.24s;
+}
+.reflection > span:nth-child(6) > span {
+  margin-top: -0.564em;
+  animation-delay: -1.55s;
+}
+.reflection > span:nth-child(7) > span {
+  margin-top: -0.527em;
+  animation-delay: -1.86s;
+}
+.reflection > span:nth-child(8) > span {
+  margin-top: -0.49em;
+  animation-delay: -2.17s;
+}
+.reflection > span:nth-child(9) > span {
+  margin-top: -0.453em;
+  animation-delay: -2.48s;
+}
+.reflection > span:nth-child(10) > span {
+  margin-top: -0.416em;
+  animation-delay: -2.79s;
+}
+.reflection > span:nth-child(11) > span {
+  margin-top: -0.379em;
+  animation-delay: -3.1s;
+}
+.reflection > span:nth-child(12) > span {
+  margin-top: -0.342em;
+  animation-delay: -3.41s;
+}
+.reflection > span:nth-child(13) > span {
+  margin-top: -0.305em;
+  animation-delay: -3.72s;
+}
+.reflection > span:nth-child(14) > span {
+  margin-top: -0.267em;
+  animation-delay: -4.03s;
+}
+.reflection > span:nth-child(15) > span {
+  margin-top: -0.23em;
+  animation-delay: -4.34s;
+}
+.opening-words {
+  position: relative;
+  padding-block: 1.75rem 10rem;
+}
+.opening-words .shade {
+  top: -6rem;
+}
+.opening-words .shade::before {
+  background: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+/* The painting's palette, one swatch for each colour. */
+[data-palette] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 32 / 5;
+  image-rendering: pixelated;
+}
+input[type='range'] {
+  height: 2.75rem;
+  appearance: none;
+  background: linear-gradient(#8ea3bd 0 0) center / 100% 4px no-repeat;
+  cursor: grab;
+}
+input[type='range']::-webkit-slider-thumb {
+  width: 20px;
+  height: 28px;
+  appearance: none;
+  background: #fff;
+}
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+input[type='range']:hover::-webkit-slider-thumb {
+  background: var(--glow);
+}
+
+/* 409 pixels gather while this stays in view. */
+.scene-proof {
+  height: 260svh;
+}
+.stage {
+  position: sticky;
+  top: 4rem;
+  display: flex;
+  height: calc(100svh - 4rem);
+  align-items: end;
+  padding-block: 8rem 10rem;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* Under the shade, so no pixel lands on a word. */
+  width: 100%;
+  height: 100%;
+}
+.stage .wrap {
+  position: relative;
+}
+.stage .shade {
+  top: 17%;
+}
+.stage .shade::before {
+  background: color-mix(in srgb, var(--ink) 84%, transparent);
+}
+@media (min-width: 64rem) {
+  .stage .shade {
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-proof {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: calc(100svh - 4rem);
+  }
+}
+
+.scene-contact {
+  padding-bottom: 0;
+}
+
+/* One pixel for each year. */
+.years {
+  display: flex;
+  align-items: center;
+}
+.years > span:first-child {
+  display: flex;
+  gap: 3px;
+}
+.years i {
+  width: clamp(6px, 2vw, 10px);
+  height: 14px;
+  background: var(--glow);
 }
 
 /* The painting. The still and the canvas share one box and one crop, so the change between them doesn't show. */
@@ -229,31 +605,6 @@
   }
 }
 
-/* Shade behind the words, fading out to the right so the water keeps its colour. */
-.shade {
-  position: relative;
-  isolation: isolate;
-
-  &::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      to right,
-      rgb(6 20 40 / 0.86) 25%,
-      rgb(6 20 40 / 0.6) 55%,
-      transparent 90%
-    );
-    mask-image: linear-gradient(to top, #000 70%, transparent);
-    content: '';
-  }
-}
-@media (max-width: 48rem) {
-  .shade::before {
-    background: rgb(6 20 40 / 0.74);
-  }
-}
-
 .menu {
   position: fixed;
   inset: 4rem 0 auto auto;
@@ -262,7 +613,7 @@
   min-width: 14rem;
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--color-ink);
+  background: var(--sky, var(--color-ink));
   padding: 0.5rem 0 1rem;
   padding-right: env(safe-area-inset-right);
   color: #fff;
@@ -274,17 +625,19 @@
   padding-inline: 1.25rem;
 }
 .menu a:hover {
-  background: var(--color-ink-raised);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .policy {
-  background: var(--color-mist);
+  background: var(--color-ink);
   padding-block: clamp(3rem, 8vw, 6rem);
 
   h1 {
-    font-size: clamp(2.25rem, 6vw, 3.75rem);
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-family: var(--font-place);
+    font-size: clamp(3.25rem, 8vw, 6rem);
+    font-weight: 400;
+    line-height: 0.85;
   }
   > * {
     width: min(100% - 2.5rem, 44rem);
@@ -295,7 +648,8 @@
   }
   h2 {
     margin-bottom: 0.75rem;
-    font-size: 1.5rem;
+    font-size: 2.25rem;
+    line-height: 1;
   }
   p + p,
   div {
@@ -308,7 +662,7 @@
     padding-left: 1.25rem;
   }
   a {
-    color: var(--color-deep);
+    color: #fff;
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }

@@ -109,7 +109,7 @@
     "draftBanner": "This policy is a draft pending review. If anything here is unclear or you have questions, please email you@zachlamb.io.",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
     },
     "whatICollect": {
       "heading": "What I collect",
@@ -135,7 +135,7 @@
     "thirdParties": {
       "heading": "Third parties",
       "intro": "This site relies on the following services that may process your information on my behalf:",
-      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+      "note": "Each has its own privacy policy, linked above. I don’t share your information with anyone else."
     },
     "contact": {
       "heading": "Privacy questions",
@@ -156,6 +156,9 @@
       "columbine-lake": "科罗拉多州圣胡安国家森林",
       "enchantments": "华盛顿州莱文沃思附近的喀斯喀特山脉",
       "fitz-roy": "阿根廷巴塔哥尼亚冰川国家公园"
-    }
+    },
+    "hour": "一天中的时间",
+    "only": "只显示流动的颜色",
+    "palette": "此刻的调色板"
   }
 }

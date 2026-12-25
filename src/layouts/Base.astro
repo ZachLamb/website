@@ -14,8 +14,17 @@ type Props = {
   /** The page's own part of the address after the language; empty for the home page. */
   page?: '' | 'privacy';
   noindex?: boolean;
+  /** Whether the page has the moving painting. */
+  pausable?: boolean;
 };
-const { title, description, locale = defaultLocale, page = '', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  locale = defaultLocale,
+  page = '',
+  noindex = false,
+  pausable = false,
+} = Astro.props;
 const t = getMessages(locale);
 
 const pathIn = (loc: Locale) => (page ? `/${loc}/${page}` : `/${loc}`);
@@ -51,7 +60,7 @@ const person = toJsonLd({
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#101c30" />
+    <meta name="theme-color" content="#0a1630" />
     <link rel="icon" href="/icon.png" />
     {noindex ? (
       <meta name="robots" content="noindex" />
@@ -88,11 +97,11 @@ const person = toJsonLd({
     >
       {t.common.skipToContent}
     </a>
-    <header class="sticky top-0 z-10 bg-ink text-white">
-      <div class="wrap flex h-16 items-center gap-6">
+    <header class="sky sticky top-0 z-10">
+      <div class="wrap flex h-16 items-center gap-1.5 sm:gap-6">
         <a
           href={home || '#top'}
-          class="mr-auto flex min-h-11 items-center text-lg font-semibold"
+          class="mr-auto flex min-h-11 items-center text-lg font-semibold whitespace-nowrap"
           translate="no"
         >
           {t.site.name}
@@ -107,6 +116,23 @@ const person = toJsonLd({
             </a>
           ))}
         </nav>
+        {/* The painting moves behind every section, so this stays in reach. Hidden while nothing moves. */}
+        {pausable && (
+          <button
+            type="button"
+            data-needs-engine
+            hidden
+            data-pause={t.painting.pause}
+            data-play={t.painting.play}
+            aria-label={t.painting.pause}
+            class="pause size-11 shrink-0"
+          >
+            <svg viewBox="0 0 24 24" class="mx-auto size-6" fill="currentColor" aria-hidden="true">
+              <path class="is-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" />
+              <path class="is-play" d="M7 4h4v3h3v3h4v4h-4v3h-3v3H7z" />
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           popovertarget="languages"
@@ -159,7 +185,7 @@ const person = toJsonLd({
       <slot />
     </main>
 
-    <footer class="relative bg-ink text-white">
+    <footer class="relative">
       <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <p class="mr-auto py-2">
           &copy; {new Date().getFullYear()}&nbsp;<span translate="no">{t.site.name}</span>

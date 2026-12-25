@@ -17,7 +17,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Sep 2025',
     endDate: 'Present',
     description: [
-      "Lead the UI engineering team behind RangeGPT, an AI platform that simulates real cyberattacks on live hardware, setting frontend direction and reviewing the team's work",
+      'Lead the UI engineering team behind RangeGPT, an AI platform that simulates real cyberattacks on live hardware, setting frontend direction and reviewing the team’s work',
       'Run the agile process: consolidated 409 backlog items into 10 structured Linear projects and established the first reliable sprint cadence and retros',
       'Work with product on strategy and roadmap, and act as primary technical counterpart for the NTT Data Japan enterprise partnership across two software teams and a hardware team',
       'Build full-stack features in React and TypeScript, including LLM-powered tools that speed up threat analysis and incident response for cybersecurity professionals',

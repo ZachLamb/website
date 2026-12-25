@@ -30,7 +30,7 @@
   "about": {
     "heading": "Come guido",
     "body": [
-      "Sono Lead UI Developer in Circadence. Nel quotidiano significa guidare il team UI, gestire il nostro processo agile e aiutare il prodotto a decidere cosa costruire dopo. Continuo anche a scrivere codice, portando le nuove funzionalità dal frontend React fino all'API."
+      "Sono Lead UI Developer in Circadence. Nel quotidiano significa guidare il team UI, gestire il nostro processo agile e aiutare il prodotto a decidere cosa costruire dopo. Continuo anche a scrivere codice, portando le nuove funzionalità dal frontend React fino all’API."
     ],
     "stats": [
       {
@@ -109,7 +109,7 @@
     "draftBanner": "This policy is a draft pending review. If anything here is unclear or you have questions, please email you@zachlamb.io.",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
     },
     "whatICollect": {
       "heading": "What I collect",
@@ -135,7 +135,7 @@
     "thirdParties": {
       "heading": "Third parties",
       "intro": "This site relies on the following services that may process your information on my behalf:",
-      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+      "note": "Each has its own privacy policy, linked above. I don’t share your information with anyone else."
     },
     "contact": {
       "heading": "Privacy questions",
@@ -156,6 +156,9 @@
       "columbine-lake": "San Juan National Forest, in Colorado",
       "enchantments": "Catena delle Cascate, vicino a Leavenworth, Washington",
       "fitz-roy": "Parco nazionale Los Glaciares, nella Patagonia argentina"
-    }
+    },
+    "hour": "Ora del giorno",
+    "only": "Mostra solo i colori che si muovono",
+    "palette": "La tavolozza in questo momento"
   }
 }

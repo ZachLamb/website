@@ -6,6 +6,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { gzipSync } from 'node:zlib';
 
+const PORT = Number(process.env.PORT ?? 3000);
 const out = path.resolve('.vercel/output');
 const { routes } = JSON.parse(readFileSync(`${out}/config.json`, 'utf8'));
 const { default: app } = await import(`${out}/_functions/entry.mjs`);
@@ -48,4 +49,4 @@ createServer(async (req, res) => {
   const response = await app.fetch(request);
   res.writeHead(response.status, Object.fromEntries(response.headers));
   res.end(Buffer.from(await response.arrayBuffer()));
-}).listen(3000, () => console.log('http://localhost:3000'));
+}).listen(PORT, () => console.log(`http://localhost:${PORT}`));

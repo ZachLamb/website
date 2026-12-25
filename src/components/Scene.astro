@@ -1,0 +1,39 @@
+---
+import type { PlaceId } from '@/painting/places';
+
+/** One stop on the day's walk. The painting behind the page travels to it; see painting.ts. */
+type Props = {
+  id: string;
+  place: PlaceId;
+  /** Hour of the day, 0 to 24. */
+  hour: number;
+  /** Where to look: the middle, across and down, then how much of the width to show, all from 0 to 1. */
+  view?: string;
+  /** Where the look starts, for a scene that keeps moving all the way through. */
+  from?: string;
+  /** Season at the start and the end. */
+  seasons?: string;
+  /** Which side the words are on; the painting has the other. */
+  side?: 'left' | 'right' | 'all';
+};
+const { id, place, hour, view, from, seasons, side = 'left' } = Astro.props;
+---
+
+<section
+  class:list={['scene', `scene-${id}`]}
+  data-scene
+  data-place={place}
+  data-hour={hour}
+  data-view={view}
+  data-from={from}
+  data-seasons={seasons}
+>
+  <div id={id} class:list={['veil', `veil-${side}`]}>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="words">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

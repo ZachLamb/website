@@ -1,10 +1,16 @@
 import type { Engine } from './engine/cycle_web.js';
 import { places, type PlaceId, type Shape } from './places';
 
-/** The engine's number for "as painted". */
+/** The engine's number for "as painted". There are six, and after the last comes the first. */
 const SEASON = 3;
-/** The hour of the first opening, where the light starts. */
-const MORNING = 10;
+const SEASONS = 6;
+/** The size of the paintings, in their own pixels. */
+const SIZES: Record<Shape, [number, number]> = { wide: [1100, 616], upright: [600, 800] };
+/** Seconds for a place to break up into big pixels, and for the next to come out of them. */
+const LEAVE = 0.35;
+const ARRIVE = 1.1;
+
+type Look = { x: number; y: number; across: number; hour: number; season: number };
 
 function find<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -12,58 +18,144 @@ function find<T extends Element>(selector: string): T {
   return element;
 }
 
+const root = document.documentElement;
 const layer = find<HTMLElement>('[data-painting]');
 const canvas = find<HTMLCanvasElement>('[data-painting] canvas');
-const openings = [...document.querySelectorAll<HTMLElement>('[data-hour]')];
-const pauses = [...document.querySelectorAll<HTMLButtonElement>('[data-pause]')];
-const choices = [...document.querySelectorAll<HTMLButtonElement>('[data-choose]')];
+const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
+const pause = find<HTMLButtonElement>('[data-pause]');
 const upright = matchMedia('(max-aspect-ratio: 1/1)');
 const stillness = matchMedia('(prefers-reduced-motion: reduce)');
+
+const studio = find<HTMLElement>('.scene-projects');
+const choices = [...document.querySelectorAll<HTMLButtonElement>('[data-choose]')];
+const clock = find<HTMLInputElement>('[data-clock]');
+const clockTime = find<HTMLElement>('[data-clock-time]');
+const only = find<HTMLButtonElement>('[data-only]');
+const palette = find<HTMLCanvasElement>('[data-palette]');
 
 let engine: Engine | undefined;
 let playing = true;
 let seconds = 0;
-let light = MORNING;
 let last = 0;
 let frame = 0;
-/** Counts requests for a picture, so that only the latest one is shown. */
-let request = 0;
-/** How much of the window each opening fills, in pixels. */
-const showing = new Map<Element, number>();
+/** The place and shape on the canvas, such as "fitz-roy/wide". */
+let drawn = '';
+/** From 0, in big pixels, to 1, as painted. */
+let arrived = 0;
+let gray = 0;
+/** The whole painting, as cropped to this window. */
+let whole: Look;
+let shown: Look | undefined;
 
-const placeOf = (id: PlaceId) => places.find((place) => place.id === id)!;
+const shape = (): Shape => (upright.matches ? 'upright' : 'wide');
+const clamp = (value: number) => Math.min(Math.max(value, 0), 1);
+const mix = (from: number, to: number, part: number) => from + (to - from) * part;
+const smooth = (part: number) => part * part * (3 - 2 * part);
 
-/** The hour of the opening that fills most of the window, or undefined while paper covers the painting. */
-function hourShowing(): number | undefined {
-  const [most] = openings
-    .filter((opening) => showing.get(opening))
-    .sort((a, b) => showing.get(b)! - showing.get(a)!);
-  return most && Number(most.dataset.hour);
+type Spot = { scene: HTMLElement; index: number; part: number };
+let spot = here();
+/** The scene in the middle of the window, and how far through it that is. Measured once a frame. */
+function here(): Spot {
+  const middle = innerHeight / 2;
+  let index = scenes.findIndex((scene) => scene.getBoundingClientRect().bottom > middle);
+  if (index < 0) index = scenes.length - 1;
+  const { top, height } = scenes[index]!.getBoundingClientRect();
+  return { scene: scenes[index]!, index, part: clamp((middle - top) / height) };
 }
 
-function setState(state: 'still' | 'moving'): void {
-  layer.dataset.state = state;
-  for (const pause of pauses) pause.hidden = state === 'still';
+/** Turns "0.35 0.85 0.45" into the painting's own pixels. No view means all of it. */
+function viewOf(words: string | undefined): Pick<Look, 'x' | 'y' | 'across'> {
+  if (!words) return whole;
+  const [x = 0.5, y = 0.5, across = 1] = words.split(' ').map(Number);
+  const [width, height] = SIZES[shape()];
+  return { x: x * width, y: y * height, across: across * whole.across };
+}
+
+/** Where the painting should be for this point in the page: scrolling is what makes the day go by. */
+function target(): Look {
+  const { scene, index, part } = spot;
+  const { place, hour, view, from, seasons } = scene.dataset;
+  const before = scenes[index - 1]?.dataset;
+  // A scene with a start of its own moves all the way through. Others settle, so they can be read.
+  const way = from ? part : smooth(clamp(part / 0.45));
+  const start = viewOf(from ?? (before?.place === place ? before?.view : view));
+  const end = viewOf(view);
+  const [first = SEASON, second = first] = seasons?.split(' ').map(Number) ?? [];
+  return {
+    x: mix(start.x, end.x, way),
+    y: mix(start.y, end.y, way),
+    across: mix(start.across, end.across, way),
+    hour: mix(Number(before?.hour ?? hour), Number(hour), way),
+    season: mix(first, second, part),
+  };
 }
 
 function draw(now: number): void {
   frame = 0;
-  const hour = hourShowing();
-  if (!engine || layer.dataset.state === 'still' || hour === undefined || document.hidden) return;
-  // Capped, so the water doesn't jump after a pause in frames.
+  if (!engine || document.hidden || layer.dataset.state === 'still') return;
+  spot = here();
+  const goal = target();
+  // Capped, so nothing jumps after a pause in frames.
   const step = Math.min(now - last, 100) / 1000;
+  const from = shown ?? goal;
+  const settled = Math.abs(goal.x - from.x) + Math.abs(goal.across - from.across) < 0.5;
+  // The water changes a few times a second. Half the frames are enough for it, and kind to batteries.
+  if (playing && settled && arrived === 1 && step < 0.03) return wake();
   last = now;
+
+  const wanted = `${spot.scene.dataset.place}/${shape()}`;
+  const leaving = wanted !== drawn && files.get(wanted)?.scene;
   if (playing) {
     seconds += step;
-    light += (hour - light) * (1 - Math.exp(-1.5 * step));
-  } else light = hour;
-  engine.draw(seconds, light, SEASON, 1);
+    const part = 1 - Math.exp(-5 * step);
+    for (const key of ['x', 'y', 'across', 'hour', 'season'] as const) {
+      from[key] = mix(from[key], goal[key], part);
+    }
+    shown = { ...from };
+    arrived = clamp(arrived + (leaving ? -step / LEAVE : step / ARRIVE));
+    gray = mix(gray, only.ariaPressed === 'true' && spot.scene === studio ? 1 : 0, part);
+  } else {
+    shown = goal;
+    arrived = leaving ? 0 : 1;
+    gray = only.ariaPressed === 'true' && spot.scene === studio ? 1 : 0;
+  }
+  if (leaving && arrived === 0) {
+    show(wanted, leaving);
+    shown = target();
+    if (!playing) arrived = 1;
+  } else if (wanted !== drawn && !files.has(wanted)) void fetchScene(wanted).then(wake, warn);
+
+  paint(shown);
   if (playing) wake();
 }
 
-/** Asks for one more frame, which asks for the next while the painting is playing and in view. */
+function paint({ x, y, across, hour, season }: Look): void {
+  if (!engine) return;
+  engine.look_at(x, y, across);
+  engine.set_gray(gray);
+  engine.draw(seconds, hour, ((season % SEASONS) + SEASONS) % SEASONS, arrived);
+  if (spot.scene === studio) paintPalette(engine.paints(seconds, hour, SEASON));
+}
+
+const swatches = palette.getContext('2d')!;
+const swatchData = swatches.createImageData(palette.width, palette.height);
+/** The painting's 256 colours at this moment, one pixel each. */
+function paintPalette(paints: Uint8Array): void {
+  swatchData.data.set(paints.subarray(0, swatchData.data.length));
+  swatches.putImageData(swatchData, 0, 0);
+}
+
+/** Asks for one more frame, which asks for the next while the painting is playing. */
 function wake(): void {
   frame ||= requestAnimationFrame(draw);
+}
+
+function setState(state: 'still' | 'moving'): void {
+  layer.dataset.state = state;
+  root.toggleAttribute('data-moving', state === 'moving' && playing);
+  for (const tool of document.querySelectorAll<HTMLElement>('[data-needs-engine]')) {
+    tool.hidden = state === 'still';
+  }
 }
 
 function fit(): void {
@@ -73,53 +165,88 @@ function fit(): void {
   canvas.height = Math.round(canvas.clientHeight * scale);
 }
 
+function measure(): void {
+  const [x = 0, y = 0, across = 0] = engine!.look_at_all();
+  whole = { x, y, across, hour: 0, season: SEASON };
+}
+
 /** The part of the picture to keep, from the same CSS that places the still. */
-function focus(): [number, number] {
+function focus(id: string): [number, number] {
+  layer.dataset.place = id;
   const [across = 50, down = 50] = getComputedStyle(canvas)
     .objectPosition.split(' ')
     .map((part) => parseFloat(part));
   return [across / 100, down / 100];
 }
 
-async function loadScene(id: PlaceId): Promise<Uint8Array> {
-  const shape: Shape = upright.matches ? 'upright' : 'wide';
-  const response = await fetch(`/places/${id}/${shape}.cycz`, { priority: 'low' });
-  if (!response.ok || !response.body) throw new Error(`${id} did not load: ${response.status}`);
-  const scene = response.body.pipeThrough(new DecompressionStream('gzip'));
-  return new Uint8Array(await new Response(scene).arrayBuffer());
+type File = { scene?: Uint8Array; arriving: Promise<Uint8Array> };
+const files = new Map<string, File>();
+
+/** Fetches a scene once. One that failed is asked for again the next time it is wanted. */
+function fetchScene(name: string): Promise<Uint8Array> {
+  const known = files.get(name);
+  if (known) return known.arriving;
+  const arriving = (async () => {
+    const response = await fetch(`/places/${name}.cycz`, { priority: 'low' });
+    if (!response.ok || !response.body) throw new Error(`${name} did not load: ${response.status}`);
+    const scene = response.body.pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(scene).arrayBuffer());
+  })();
+  const file: File = { arriving };
+  files.set(name, file);
+  arriving.then(
+    (scene) => (file.scene = scene),
+    // Not at once, or a lost connection would be asked sixty times a second.
+    () => setTimeout(() => files.delete(name), 5000),
+  );
+  return arriving;
 }
+
+const optionsFor = (name: string) => {
+  const { id, effectsOff, effectsOn } = places.find((place) => name.startsWith(place.id))!;
+  return [...focus(id), effectsOff, effectsOn] as const;
+};
+
+function show(name: string, scene: Uint8Array): void {
+  engine!.set_scene(scene, ...optionsFor(name));
+  drawn = name;
+  measure();
+}
+
+const warn = (error: unknown) => console.warn('The painting stays where it is for now:', error);
 
 /** Leaves the still in view for good. It is a complete picture, so visitors are not told. */
 function giveUp(error: unknown): void {
   console.warn('The painting stays still:', error);
   engine = undefined;
   setState('still');
+  travel();
 }
 
-/** Changes the place: at once in words and as a still, then moving once its picture has arrived. */
-export async function showPlace(id: PlaceId): Promise<void> {
-  const mine = ++request;
-  layer.dataset.place = id;
-  for (const choice of choices) {
-    choice.setAttribute('aria-pressed', String(choice.dataset.choose === id));
+/** What changes with the scene in words, colour and stills. The engine sees to the painting itself. */
+function travel(): void {
+  const { scene, index } = spot;
+  root.style.setProperty('--sky', getComputedStyle(scene).getPropertyValue('--ink'));
+  if (!engine) {
+    layer.dataset.place = scene.dataset.place;
+    layer.dataset.light = Number(scene.dataset.hour) >= 20 ? 'night' : 'day';
+    return;
   }
+  // The next place, before it is needed.
+  const next = scenes.slice(index).find(({ dataset }) => dataset.place !== scene.dataset.place);
+  if (next && next === scenes[index + 1])
+    void fetchScene(`${next.dataset.place}/${shape()}`).catch(warn);
+}
+
+/** Changes the place in the Color Cycle section. The rest of the walk goes on as before. */
+export function showPlace(id: PlaceId): void {
+  studio.dataset.place = id;
+  for (const choice of choices) choice.ariaPressed = String(choice.dataset.choose === id);
   for (const words of document.querySelectorAll<HTMLElement>('[data-about]')) {
     words.hidden = words.dataset.about !== id;
   }
-  if (!engine) return;
-  setState('still');
-  try {
-    const scene = await loadScene(id);
-    if (mine !== request || !engine) return;
-    const { effectsOff, effectsOn } = placeOf(id);
-    engine.set_scene(scene, ...focus(), effectsOff, effectsOn);
-    engine.draw(seconds, light, SEASON, 1);
-    setState('moving');
-    wake();
-  } catch (error) {
-    // A newer choice may be on its way, and one missing picture is no reason to stop the rest.
-    if (mine === request) console.warn('The painting stays still for now:', error);
-  }
+  travel();
+  wake();
 }
 
 async function start(): Promise<void> {
@@ -134,21 +261,16 @@ async function start(): Promise<void> {
     import('./engine/cycle_web_bg.wasm?url'),
   ]);
   await init({ module_or_path: fetch(wasm) });
-  // The place or the shape can change while the first picture is on its way.
-  let mine: number;
-  let scene: Uint8Array;
-  let id: PlaceId;
-  do {
-    mine = request;
-    id = layer.dataset.place as PlaceId;
-    scene = await loadScene(id);
-  } while (mine !== request);
+  const name = `${spot.scene.dataset.place}/${shape()}`;
+  const scene = await fetchScene(name);
 
   fit();
-  const { effectsOff, effectsOn } = placeOf(id);
-  const started = await Engine.create(canvas, scene, ...focus(), effectsOff, effectsOn);
+  const started = await Engine.create(canvas, scene, ...optionsFor(name));
   if (stillness.matches) return; // Asked for while it was loading.
   engine = started;
+  drawn = name;
+  arrived = 1; // The still is already there, so it fades in instead.
+  measure();
 
   // Phones drop the graphics chip's work when a page is in the background. The still takes over.
   // shortcut: it stays still until the page is opened again; start the engine afresh if people notice.
@@ -159,45 +281,65 @@ async function start(): Promise<void> {
     if (!engine) return;
     fit();
     engine.resize(canvas.width, canvas.height);
-    engine.draw(seconds, light, SEASON, 1); // A new size wipes the canvas.
+    measure();
+    shown = target();
+    paint(shown); // A new size wipes the canvas.
+    wake();
   }).observe(canvas);
 
-  if (mine !== request) return showPlace(layer.dataset.place as PlaceId);
-  started.draw(seconds, light, SEASON, 1);
   setState('moving');
+  travel();
   wake();
 }
 
-const watcher = new IntersectionObserver(
-  (entries) => {
-    for (const { target, isIntersecting, intersectionRect } of entries) {
-      showing.set(target, isIntersecting ? intersectionRect.height : 0);
-    }
-    const hour = hourShowing();
-    if (hour !== undefined) layer.dataset.light = hour >= 21 ? 'night' : 'day';
+let place = -1;
+addEventListener(
+  'scroll',
+  () => {
+    spot = here();
+    if (spot.index !== place) travel();
+    place = spot.index;
     wake();
   },
-  { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
+  { passive: true },
 );
-for (const opening of openings) watcher.observe(opening);
 
 for (const choice of choices) {
-  choice.addEventListener('click', () => void showPlace(choice.dataset.choose as PlaceId));
+  choice.addEventListener('click', () => showPlace(choice.dataset.choose as PlaceId));
 }
-for (const pause of pauses) {
-  pause.addEventListener('click', () => {
-    playing = !playing;
-    for (const { dataset, firstElementChild } of pauses) {
-      firstElementChild!.textContent = (playing ? dataset.pause : dataset.play)!;
-    }
-    wake();
-  });
+
+const time = new Intl.DateTimeFormat(root.lang, {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: 'UTC',
+});
+function tellTime(): void {
+  const words = time.format(Number(clock.value) * 3_600_000);
+  clockTime.textContent = words;
+  clock.ariaValueText = words;
 }
-upright.addEventListener('change', () => void showPlace(layer.dataset.place as PlaceId));
+tellTime();
+clock.addEventListener('input', () => {
+  studio.dataset.hour = clock.value;
+  tellTime();
+  wake();
+});
+only.addEventListener('click', () => {
+  only.ariaPressed = String(only.ariaPressed !== 'true');
+  wake();
+});
+pause.addEventListener('click', () => {
+  playing = !playing;
+  pause.ariaLabel = (playing ? pause.dataset.pause : pause.dataset.play)!;
+  pause.toggleAttribute('data-paused', !playing);
+  root.toggleAttribute('data-moving', playing);
+  wake();
+});
 document.addEventListener('visibilitychange', wake);
 stillness.addEventListener('change', () => {
   if (stillness.matches) giveUp('the visitor asked for less motion');
 });
+travel();
 
 // After everything the page needs, so the words never wait for it.
 const begin = () => void start().catch(giveUp);
