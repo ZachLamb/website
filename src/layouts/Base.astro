@@ -214,9 +214,11 @@ const person = toJsonLd({
         if (event.target instanceof HTMLAnchorElement) menu.hidePopover();
       });
       // Remembered for the next visit to "/", which sends people to their language.
+      // Safari refuses a secure cookie over http, even from this computer.
+      const secure = location.protocol === 'https:' ? '; secure' : '';
       for (const link of document.querySelectorAll<HTMLElement>('[data-language]')) {
         link.addEventListener('click', () => {
-          document.cookie = `NEXT_LOCALE=${link.dataset.language}; path=/; max-age=31536000; samesite=lax; secure`;
+          document.cookie = `NEXT_LOCALE=${link.dataset.language}; path=/; max-age=31536000; samesite=lax${secure}`;
         });
       }
     </script>

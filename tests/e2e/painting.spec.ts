@@ -176,6 +176,25 @@ test.describe('moves', () => {
     });
   });
 
+  test('to the next place while paused, once its picture arrives', async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/fitz-roy/wide.cycz', async (route) => {
+      await held;
+      await route.continue();
+    });
+    const go = (id: string) =>
+      page.locator(id).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+    await go('#experience'); // Asks for the next place ahead of time.
+    await expect(painting(page)).toHaveAttribute('data-place', 'enchantments');
+    await page.getByRole('button', place('Pause')).click();
+    await go('#contact');
+    await page.waitForTimeout(500);
+    await expect(painting(page)).toHaveAttribute('data-place', 'enchantments');
+    release();
+    await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
+  });
+
   test('back to the still when the graphics chip drops its work', async ({ page }) => {
     await page.evaluate('window.device.destroy()');
     await expect(painting(page)).toHaveAttribute('data-state', 'still');

@@ -59,14 +59,29 @@ test('has one h1 and skips no heading level', async ({ page }) => {
   }
 });
 
-test('the menu closes with Escape and gives focus back', async ({ page }) => {
+test('a link to a section from another page stays there once the painting moves', async ({
+  page,
+}) => {
+  await page.setViewportSize(LAPTOP);
+  await page.goto('/en#experience');
+  await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+  // The page glides there, so wait for it to arrive.
+  await expect
+    .poll(() =>
+      page.locator('#experience').evaluate((e) => Math.abs(e.getBoundingClientRect().top)),
+    )
+    .toBeLessThan(100);
+});
+
+test('the menu closes with Escape and gives focus back', async ({ page, browserName }) => {
   await page.setViewportSize(PHONE);
   await page.goto('/en');
   const menu = page.getByRole('button', { name: /menu/i });
   await menu.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#menu')).toBeVisible();
-  await page.keyboard.press('Tab');
+  // Safari's Tab passes links by, unless Option is held or a setting is changed.
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(page.locator('#menu a').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('#menu')).toBeHidden();
@@ -173,9 +188,15 @@ for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
             v <= 10 ? v / 3294.6 : Math.pow((v / 255 + 0.055) / 1.055, 2.4);
           const light = (r: number, g: number, b: number) =>
             0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b) + 0.05;
+          const scale = bitmap.width / innerWidth;
           return all.map(({ clip, color, needs, text }) => {
             const ink = light(color[0]!, color[1]!, color[2]!);
-            const { data } = context.getImageData(clip.x, clip.y, clip.width, clip.height);
+            const { data } = context.getImageData(
+              clip.x * scale,
+              clip.y * scale,
+              clip.width * scale,
+              clip.height * scale,
+            );
             let good = 0;
             for (let i = 0; i < data.length; i += 4) {
               if (ink / light(data[i]!, data[i + 1]!, data[i + 2]!) >= needs) good++;

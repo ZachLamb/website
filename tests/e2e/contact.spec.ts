@@ -35,6 +35,21 @@ test("shows the server's reason and keeps what was typed", async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
 });
 
+test('asks for a whole email address before sending', async ({ page }) => {
+  let sent = false;
+  await page.route('/api/contact', (route) => {
+    sent = true;
+    return route.fulfill({ json: { success: true } });
+  });
+  await page.getByLabel('Email').fill('ada@example');
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.getByLabel('Email')).toBeFocused();
+  expect(sent).toBe(false);
+  await page.getByLabel('Email').fill('ada@example.com');
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.getByText('Message sent')).toBeFocused();
+});
+
 test('says what to do when the connection drops', async ({ page }) => {
   await page.getByRole('button', { name: 'Send Message' }).click();
   await expect(page.getByRole('button', { name: 'Send Message' })).toBeFocused();

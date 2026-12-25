@@ -24,6 +24,13 @@ const TYPES = {
   pdf: 'application/pdf',
 };
 
+/** Safari would look for this server's files over https, which it doesn't have. */
+const overHttp = (headers) => {
+  const csp = 'content-security-policy';
+  if (!headers[csp]) return headers;
+  return { ...headers, [csp]: headers[csp].replace(/upgrade-insecure-requests;?/, '') };
+};
+
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   const file = [pathname, `${pathname}/index.html`]
@@ -31,14 +38,11 @@ createServer(async (req, res) => {
     .find((name) => existsSync(name) && statSync(name).isFile());
   if (file) {
     const type = TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream';
-    const policy = { ...routes.find((route) => route.src === pathname)?.headers };
-    // Safari would look for this server's pictures over https, which it doesn't have.
-    const csp = 'content-security-policy';
-    policy[csp] &&= policy[csp].replace('upgrade-insecure-requests;', '');
+    const policy = routes.find((route) => route.src === pathname)?.headers ?? {};
     const text = /text|xml/.test(type);
     res.writeHead(200, {
       'content-type': type,
-      ...policy,
+      ...overHttp(policy),
       ...(text && { 'content-encoding': 'gzip' }),
     });
     res.end(text ? gzipSync(readFileSync(file)) : readFileSync(file));
@@ -50,6 +54,6 @@ createServer(async (req, res) => {
     ...(req.method === 'POST' && { body: Readable.toWeb(req), duplex: 'half' }),
   });
   const response = await app.fetch(request);
-  res.writeHead(response.status, Object.fromEntries(response.headers));
+  res.writeHead(response.status, overHttp(Object.fromEntries(response.headers)));
   res.end(Buffer.from(await response.arrayBuffer()));
 }).listen(PORT, () => console.log(`http://localhost:${PORT}`));

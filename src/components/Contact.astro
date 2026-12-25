@@ -31,6 +31,7 @@ const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'you@zachlamb.io'
         class="field"
         name="email"
         type="email"
+        pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
         autocomplete="email"
         spellcheck="false"
         required

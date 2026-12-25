@@ -22,6 +22,7 @@ const root = document.documentElement;
 const layer = find<HTMLElement>('[data-painting]');
 const canvas = find<HTMLCanvasElement>('[data-painting] canvas');
 const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
+const tools = document.querySelectorAll<HTMLElement>('[data-needs-engine]');
 const pause = find<HTMLButtonElement>('[data-pause]');
 const upright = matchMedia('(max-aspect-ratio: 1/1)');
 const stillness = matchMedia('(prefers-reduced-motion: reduce)');
@@ -127,7 +128,7 @@ function draw(now: number): void {
     show(wanted, leaving);
     shown = target();
     if (!playing) arrived = 1;
-  } else if (wanted !== drawn && !files.has(wanted)) void fetchScene(wanted).then(wake, warn);
+  } else if (wanted !== drawn && !files.has(wanted)) void fetchScene(wanted).catch(warn);
 
   paint(shown);
   if (playing) wake();
@@ -157,8 +158,9 @@ function wake(): void {
 function setState(state: 'still' | 'moving'): void {
   layer.dataset.state = state;
   root.toggleAttribute('data-moving', state === 'moving' && playing);
-  for (const tool of document.querySelectorAll<HTMLElement>('[data-needs-engine]')) {
+  for (const tool of tools) {
     tool.hidden = state === 'still';
+    tool.style.visibility = '';
   }
 }
 
@@ -199,7 +201,10 @@ function fetchScene(name: string): Promise<Uint8Array> {
   const file: File = { arriving };
   files.set(name, file);
   arriving.then(
-    (scene) => (file.scene = scene),
+    (scene) => {
+      file.scene = scene;
+      wake(); // While paused, nothing else would draw it.
+    },
     // Not at once, or a lost connection would be asked sixty times a second.
     () => setTimeout(() => files.delete(name), 5000),
   );
@@ -253,12 +258,14 @@ export function showPlace(id: PlaceId): void {
   wake();
 }
 
+const { gpu, connection } = navigator as {
+  gpu?: { requestAdapter(): Promise<object | null> };
+  connection?: { saveData?: boolean };
+};
+const mayMove = !!gpu && !stillness.matches && !connection?.saveData;
+
 async function start(): Promise<void> {
-  const { gpu, connection } = navigator as {
-    gpu?: { requestAdapter(): Promise<object | null> };
-    connection?: { saveData?: boolean };
-  };
-  if (stillness.matches || connection?.saveData || !(await gpu?.requestAdapter())) return;
+  if (!mayMove || !(await gpu!.requestAdapter())) return setState('still');
 
   const [{ default: init, Engine }, { default: wasm }] = await Promise.all([
     import('./engine/cycle_web.js'),
@@ -344,6 +351,13 @@ stillness.addEventListener('change', () => {
   if (stillness.matches) giveUp('the visitor asked for less motion');
 });
 travel();
+if (mayMove) {
+  // Their room is kept from the start, or a link to a section below them would land in the wrong place.
+  for (const tool of tools) {
+    tool.hidden = false;
+    tool.style.visibility = 'hidden';
+  }
+}
 
 // After everything the page needs, so the words never wait for it.
 const begin = () => void start().catch(giveUp);
