@@ -1,0 +1,161 @@
+{
+  "common": {
+    "skipToContent": "跳到主内容",
+    "newTab": "在新标签页中打开"
+  },
+  "site": {
+    "name": "Zach Lamb",
+    "title": "UI 开发负责人",
+    "description": "Circadence 的 UI 开发负责人。我带领 UI 工程团队，主持团队的敏捷流程，参与制定产品路线图，并使用 React 和 TypeScript 交付全栈功能。"
+  },
+  "nav": {
+    "trailGuide": "我的领导方式",
+    "trailLog": "经历",
+    "selectedWork": "精选作品",
+    "recommendations": "推荐语",
+    "gear": "工具",
+    "contact": "联系",
+    "backToTop": "Zach Lamb – 返回顶部",
+    "openMenu": "打开菜单",
+    "selectLanguage": "选择语言"
+  },
+  "hero": {
+    "title": "Zach Lamb",
+    "subtitle": "UI 开发负责人",
+    "lede": "我带领 UI 工程团队，主持团队的敏捷流程，同时仍在亲手交付全栈功能。",
+    "getInTouch": "联系我",
+    "learnMore": "查看我的经历",
+    "mapLegend": "本页章节"
+  },
+  "about": {
+    "heading": "我的领导方式",
+    "body": [
+      "我是 Circadence 的 UI 开发负责人。日常工作包括带领 UI 团队、主持我们的敏捷流程，并协助产品团队决定接下来做什么。我也仍在写代码，把新功能从 React 前端一路做到 API。"
+    ],
+    "stats": [
+      {
+        "value": "10+",
+        "label": "年开发经验"
+      },
+      {
+        "value": "5",
+        "label": "个行业"
+      },
+      {
+        "value": "CSM",
+        "label": "认证 ScrumMaster"
+      },
+      {
+        "value": "409→10",
+        "label": "待办事项整理为项目"
+      }
+    ],
+    "personalNote": "不在办公桌前时，我会教瑜伽、徒步科罗拉多的步道，或者试图一劳永逸地解决奥利奥之争。"
+  },
+  "footer": {
+    "backToTop": "返回顶部",
+    "resume": "简历",
+    "viewResume": "查看简历（在新标签页中打开）",
+    "privacy": "Privacy"
+  },
+  "contact": {
+    "heading": "联系我",
+    "intro": "有职位、项目，或者关于带领前端团队的问题？给我留言，我通常会在一天内回复。",
+    "name": "姓名",
+    "email": "邮箱",
+    "message": "留言",
+    "namePlaceholder": "你的名字",
+    "emailPlaceholder": "you@example.cn",
+    "messagePlaceholder": "想说什么？",
+    "send": "发送",
+    "sending": "发送中…",
+    "successSub": "您的消息已在路上。",
+    "sendAnother": "再发一条",
+    "orReachOut": "或直接联系我",
+    "fallbackError": "出错了，请重试。",
+    "messageSent": "已发送！"
+  },
+  "sections": {
+    "experience": "经历",
+    "projects": "精选作品",
+    "endorsements": "推荐语",
+    "skills": "工具与资质"
+  },
+  "projects": {
+    "text": "这些是我自己拍的照片，重新绘制成会动的画。画面本身从不改变，水会流动是因为颜色在变化，就像上世纪九十年代的游戏那样。画面由 Rust 编写的引擎在你的显卡上绘制。",
+    "visit": "查看全部九个地点",
+    "how": "制作过程"
+  },
+  "endorsements": {
+    "intro": "上司和同事对与我共事的评价。",
+    "viewAllOnLinkedIn": "在 LinkedIn 上查看全部推荐",
+    "viewAllOnLinkedInAria": "在 LinkedIn 上查看全部推荐（在新标签页中打开）"
+  },
+  "experience": {
+    "viewFullHistory": "查看完整经历",
+    "tenureNote": "我在 Sana Benefits 和 StellarFi 的任职均因公司范围的裁员而结束。"
+  },
+  "education": {
+    "certifications": "认证与培训",
+    "degrees": "教育背景"
+  },
+  "skills": {
+    "intro": "我常用的工具和实践 —— 经实战验证，可用于生产环境。"
+  },
+  "privacy": {
+    "pageTitle": "Privacy Policy",
+    "pageDescription": "How I handle information you share with this site — contact form data, analytics, and your rights under EU/UK privacy law.",
+    "lastUpdated": "Last updated: 23 April 2026",
+    "draftBanner": "This policy is a draft pending review. If anything here is unclear or you have questions, please email you@zachlamb.io.",
+    "atGlance": {
+      "heading": "At a glance",
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+    },
+    "whatICollect": {
+      "heading": "What I collect",
+      "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
+    },
+    "whereItGoes": {
+      "heading": "Where it goes",
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+    },
+    "retention": {
+      "heading": "How long I keep it",
+      "body": "Contact-form emails stay in my inbox indefinitely unless you ask me to delete them. Vercel Analytics retains aggregate data per its own retention policy."
+    },
+    "rights": {
+      "heading": "Your rights (EU/UK)",
+      "body": "If you are in the EU, UK, or another jurisdiction with equivalent privacy laws, you have the right to request access to the information I hold about you, to ask for corrections or deletion, to request portability, to object to processing, and to withdraw consent. I aim to respond within 30 days. To exercise any of these rights, use the contact form or email me directly at"
+    },
+    "cookies": {
+      "heading": "Cookies",
+      "body": "I set a single functional cookie — NEXT_LOCALE — to remember your language preference. I do not set tracking, advertising, or third-party analytics cookies."
+    },
+    "thirdParties": {
+      "heading": "Third parties",
+      "intro": "This site relies on the following services that may process your information on my behalf:",
+      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+    },
+    "contact": {
+      "heading": "Privacy questions",
+      "body": "For any privacy-related question, the fastest path is email:"
+    }
+  },
+  "proof": {
+    "heading": "前后对比",
+    "before": "个待办事项",
+    "after": "个 Linear 结构化项目",
+    "caption": "在 Circadence，我把待办事项整合为十个 Linear 项目，并为团队建立了第一个稳定的冲刺节奏和回顾会。"
+  },
+  "painting": {
+    "pause": "暂停",
+    "play": "播放",
+    "choose": "选择地点",
+    "where": {
+      "columbine-lake": "科罗拉多州圣胡安国家森林",
+      "enchantments": "华盛顿州莱文沃思附近的喀斯喀特山脉",
+      "fitz-roy": "阿根廷巴塔哥尼亚冰川国家公园"
+    }
+  }
+}

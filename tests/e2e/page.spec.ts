@@ -1,0 +1,166 @@
+import { gzipSync } from 'node:zlib';
+import { expect, LAPTOP, painting, PHONE, test } from './helpers';
+
+const LOCALES = ['en', 'es', 'de', 'it', 'ja', 'zh'];
+const SIZES = [
+  { width: 320, height: 640 },
+  PHONE,
+  { width: 768, height: 1024 },
+  LAPTOP,
+  { width: 1920, height: 1080 },
+];
+
+for (const viewport of SIZES) {
+  test.describe(`at ${viewport.width} px`, () => {
+    test.use({ viewport, contextOptions: { reducedMotion: 'reduce' } });
+
+    for (const locale of LOCALES) {
+      test(`${locale} fits, and opens with the name, role and first step`, async ({ page }) => {
+        await page.goto(`/${locale}`);
+        await page.locator('details').evaluate((d: HTMLDetailsElement) => (d.open = true));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+          viewport.width,
+        );
+        for (const part of ['h1', 'h1 + p', '#top a[href="#contact"]']) {
+          const box = (await page.locator(part).boundingBox())!;
+          expect(box.y).toBeGreaterThanOrEqual(64);
+          expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+        }
+      });
+    }
+
+    test('header links land clear of the header', async ({ page }) => {
+      await page.goto('/en');
+      const menu = page.getByRole('button', { name: /menu/i });
+      for (const id of ['about', 'projects', 'experience', 'endorsements', 'skills', 'contact']) {
+        if (await menu.isVisible()) await menu.click();
+        await page.locator(`header a[href="#${id}"]:visible`).click();
+        await expect
+          .poll(async () => Math.round((await page.locator(`#${id}`).boundingBox())!.y))
+          .toBeLessThanOrEqual(viewport.height / 4);
+        const heading = (await page.locator(`#${id} h2`).boundingBox())!;
+        expect(heading.y).toBeGreaterThanOrEqual(80);
+      }
+    });
+  });
+}
+
+test('has one h1 and skips no heading level', async ({ page }) => {
+  for (const path of ['/en', '/en/privacy']) {
+    await page.goto(path);
+    const levels = await page
+      .locator('h1,h2,h3,h4,h5,h6')
+      .evaluateAll((all) => all.map((heading) => Number(heading.tagName[1])));
+    expect(levels.filter((level) => level === 1)).toHaveLength(1);
+    levels.reduce((before, level) => {
+      expect(level).toBeLessThanOrEqual(before + 1);
+      return level;
+    }, 0);
+  }
+});
+
+test('the menu closes with Escape and gives focus back', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/en');
+  const menu = page.getByRole('button', { name: /menu/i });
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#menu')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#menu a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#menu')).toBeHidden();
+  await expect(menu).toBeFocused();
+});
+
+test('choosing a language is remembered', async ({ page, context }) => {
+  await page.goto('/en');
+  await page.getByRole('button', { name: 'English' }).click();
+  await page.locator('#languages').getByRole('link', { name: 'Deutsch' }).click();
+  await expect(page).toHaveURL(/\/de$/);
+  expect(await context.cookies()).toContainEqual(
+    expect.objectContaining({ name: 'NEXT_LOCALE', value: 'de' }),
+  );
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/de$/);
+});
+
+test('a missing page says so, and leads home', async ({ page }) => {
+  for (const path of ['/en/nope', '/resume.html']) {
+    const response = await page.goto(path);
+    expect(response!.status()).toBe(404);
+    expect(response!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page doesn’t exist');
+  }
+  await page.getByRole('link', { name: 'Go to the home page' }).click();
+  await expect(page).toHaveURL(/\/en$/);
+});
+
+test('loads under its content policy, with little script before the painting', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  page.on('pageerror', (error) => problems.push(error.message));
+  let bytes = 0;
+  const counted: Promise<void>[] = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() !== 'script' || /cycle_web/.test(response.url())) return;
+    counted.push(response.body().then((body) => void (bytes += gzipSync(body).length)));
+  });
+  const response = await page.goto('/en');
+  expect(response!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+  await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+  await Promise.all(counted);
+  const inline = await page
+    .locator('script:not([src]):not([type="application/ld+json"])')
+    .evaluateAll((all) => all.map((script) => script.textContent).join(''));
+  expect(bytes + gzipSync(inline).length).toBeLessThan(30_000);
+  expect(problems).toEqual([]);
+});
+
+for (const viewport of [LAPTOP, PHONE]) {
+  for (const place of ['columbine-lake', 'enchantments', 'fitz-roy']) {
+    test(`the opening words are legible over ${place} at ${viewport.width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/en');
+      await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+      await page.locator(`[data-choose=${place}]`).click();
+      await expect(painting(page)).toHaveAttribute('data-state', 'moving');
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await page.waitForTimeout(900);
+      const words = page.locator('h1, [data-words] > p, [data-words] a.link');
+      const boxes = await words.evaluateAll((all) =>
+        all.map((word) => {
+          const text = document.createRange();
+          text.selectNodeContents(word);
+          const { x, y, width, height } = text.getBoundingClientRect();
+          return { x, y, width, height };
+        }),
+      );
+      await page.locator('[data-words]').evaluate((all) => (all.style.opacity = '0'));
+      for (const clip of boxes) {
+        const picture = await page.screenshot({ clip });
+        const legible = await page.evaluate(async (base64) => {
+          const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+          const bitmap = await createImageBitmap(new Blob([bytes]));
+          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
+          context.drawImage(bitmap, 0, 0);
+          const { data } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+          const linear = (v: number) =>
+            v <= 10 ? v / 3294.6 : Math.pow((v / 255 + 0.055) / 1.055, 2.4);
+          let good = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            const light =
+              0.2126 * linear(data[i]!) +
+              0.7152 * linear(data[i + 1]!) +
+              0.0722 * linear(data[i + 2]!);
+            if (1.05 / (light + 0.05) >= 4.5) good++;
+          }
+          return good / (data.length / 4);
+        }, picture.toString('base64'));
+        expect.soft(legible, JSON.stringify(clip)).toBeGreaterThanOrEqual(0.95);
+      }
+    });
+  }
+}

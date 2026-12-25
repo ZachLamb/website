@@ -1,0 +1,198 @@
+---
+import '@/styles/global.css';
+import { Font } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
+import { siteConfig } from '@/data/site';
+import { socialLinks } from '@/data/social';
+import { defaultLocale, getMessages, localeNames, locales, type Locale } from '@/lib/i18n';
+import { toJsonLd } from '@/lib/json-ld';
+
+type Props = {
+  title: string;
+  description: string;
+  locale?: Locale;
+  /** The page's own part of the address after the language; empty for the home page. */
+  page?: '' | 'privacy';
+  noindex?: boolean;
+};
+const { title, description, locale = defaultLocale, page = '', noindex = false } = Astro.props;
+const t = getMessages(locale);
+
+const pathIn = (loc: Locale) => (page ? `/${loc}/${page}` : `/${loc}`);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+// The policy is the same English text at every address.
+const canonical = absolute(pathIn(page === 'privacy' ? defaultLocale : locale));
+const home = page || noindex ? `/${locale}` : '';
+
+const sections = [
+  ['about', t.nav.trailGuide],
+  ['projects', t.nav.selectedWork],
+  ['experience', t.nav.trailLog],
+  ['endorsements', t.nav.recommendations],
+  ['skills', t.nav.gear],
+  ['contact', t.nav.contact],
+] as const;
+
+const person = toJsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t.site.name,
+  url: siteConfig.url,
+  jobTitle: t.site.title,
+  description: t.site.description,
+  sameAs: socialLinks.map((link) => link.url),
+});
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101c30" />
+    <link rel="icon" href="/icon.png" />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {locales.map((loc) => (
+          <link rel="alternate" hreflang={loc} href={absolute(pathIn(loc))} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={absolute(pathIn(defaultLocale))} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:image" content={absolute('/og.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Zach Lamb, Lead UI Developer, over a painting of Columbine Lake"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-figtree" preload />
+    <Font cssVariable="--font-jersey" preload />
+    <script is:inline type="application/ld+json" set:html={person} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="button sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-20"
+    >
+      {t.common.skipToContent}
+    </a>
+    <header class="sticky top-0 z-10 bg-ink text-white">
+      <div class="wrap flex h-16 items-center gap-6">
+        <a
+          href={home || '#top'}
+          class="mr-auto flex min-h-11 items-center text-lg font-semibold"
+          translate="no"
+        >
+          {t.site.name}
+        </a>
+        <nav aria-label={t.hero.mapLegend} class="hidden gap-6 lg:flex">
+          {sections.map(([id, label]) => (
+            <a
+              href={`${home}#${id}`}
+              class="flex min-h-11 items-center underline-offset-8 hover:underline"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          popovertarget="languages"
+          class="flex min-h-11 items-center gap-2 underline-offset-8 hover:underline"
+        >
+          <span class="sr-only">{t.nav.selectLanguage}:</span>
+          {localeNames[locale]}
+        </button>
+        <button
+          type="button"
+          popovertarget="menu"
+          aria-label={t.nav.openMenu}
+          class="-mr-2 flex size-11 items-center justify-center lg:hidden"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="size-6"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M3 7h18M3 12h18M3 17h18"></path>
+          </svg>
+        </button>
+      </div>
+      <ul id="languages" popover class="menu">
+        {locales.map((loc) => (
+          <li>
+            <a
+              href={pathIn(loc)}
+              hreflang={loc}
+              lang={loc}
+              data-language={loc}
+              aria-current={loc === locale ? 'true' : undefined}
+              class="aria-current:font-bold"
+            >
+              {localeNames[loc]}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <nav id="menu" popover class="menu" aria-label={t.hero.mapLegend}>
+        {sections.map(([id, label]) => (
+          <a href={`${home}#${id}`}>{label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="relative bg-ink text-white">
+      <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <p class="mr-auto py-2">
+          &copy; {new Date().getFullYear()}&nbsp;<span translate="no">{t.site.name}</span>
+        </p>
+        <a class="flex min-h-11 items-center hover:underline" href={home || '#top'}>
+          {t.footer.backToTop}
+        </a>
+        <a
+          class="flex min-h-11 items-center hover:underline"
+          href={siteConfig.links.resume}
+          target="_blank"
+          rel="noopener"
+          aria-label={t.footer.viewResume}
+        >
+          {t.footer.resume}
+        </a>
+        <a class="flex min-h-11 items-center hover:underline" href={`/${locale}/privacy`}>
+          {t.footer.privacy}
+        </a>
+      </div>
+    </footer>
+    <Analytics />
+    <script>
+      const menu = document.querySelector<HTMLElement>('#menu');
+      menu?.addEventListener('click', (event) => {
+        if (event.target instanceof HTMLAnchorElement) menu.hidePopover();
+      });
+      // Remembered for the next visit to "/", which sends people to their language.
+      for (const link of document.querySelectorAll<HTMLElement>('[data-language]')) {
+        link.addEventListener('click', () => {
+          document.cookie = `NEXT_LOCALE=${link.dataset.language}; path=/; max-age=31536000; samesite=lax; secure`;
+        });
+      }
+    </script>
+  </body>
+</html>

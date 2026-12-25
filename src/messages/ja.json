@@ -1,0 +1,161 @@
+{
+  "common": {
+    "skipToContent": "メインコンテンツへスキップ",
+    "newTab": "新しいタブで開く"
+  },
+  "site": {
+    "name": "Zach Lamb",
+    "title": "リードUIデベロッパー",
+    "description": "CircadenceのリードUIデベロッパー。UIエンジニアリングチームを率い、アジャイルプロセスを運営し、プロダクトロードマップの策定に関わりながら、ReactとTypeScriptでフルスタックの機能を開発しています。"
+  },
+  "nav": {
+    "trailGuide": "リードの仕方",
+    "trailLog": "経歴",
+    "selectedWork": "選りすぐりの仕事",
+    "recommendations": "推薦の言葉",
+    "gear": "ツール",
+    "contact": "お問い合わせ",
+    "backToTop": "Zach Lamb – トップへ戻る",
+    "openMenu": "メニューを開く",
+    "selectLanguage": "言語を選択"
+  },
+  "hero": {
+    "title": "Zach Lamb",
+    "subtitle": "リードUIデベロッパー",
+    "lede": "UIエンジニアリングチームを率い、アジャイルプロセスを運営しながら、自らもフルスタックの機能開発を続けています。",
+    "getInTouch": "お問い合わせ",
+    "learnMore": "経歴を見る",
+    "mapLegend": "このページのセクション"
+  },
+  "about": {
+    "heading": "リードの仕方",
+    "body": [
+      "CircadenceでリードUIデベロッパーを務めています。日々の仕事は、UIチームを率い、アジャイルプロセスを運営し、次に何を作るかをプロダクトチームと一緒に決めることです。今も自分でコードを書き、新機能をReactのフロントエンドからAPIまで一貫して開発しています。"
+    ],
+    "stats": [
+      {
+        "value": "10年+",
+        "label": "開発経験"
+      },
+      {
+        "value": "5",
+        "label": "業界"
+      },
+      {
+        "value": "CSM",
+        "label": "認定スクラムマスター"
+      },
+      {
+        "value": "409→10",
+        "label": "バックログ項目をプロジェクトに整理"
+      }
+    ],
+    "personalNote": "デスクを離れているときは、ヨガを教えたり、コロラドのトレイルをハイキングしたり、オレオ論争に決着をつけようとしています。"
+  },
+  "footer": {
+    "backToTop": "トップへ戻る",
+    "resume": "履歴書",
+    "viewResume": "履歴書を見る（新しいタブで開く）",
+    "privacy": "Privacy"
+  },
+  "contact": {
+    "heading": "お問い合わせ",
+    "intro": "採用のご相談、プロジェクトのご依頼、フロントエンドチームの運営についてのご質問など、お気軽にメッセージをお送りください。通常1日以内に返信します。",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "message": "メッセージ",
+    "namePlaceholder": "お名前",
+    "emailPlaceholder": "you@example.jp",
+    "messagePlaceholder": "ご用件は？",
+    "send": "送信",
+    "sending": "送信中…",
+    "successSub": "メッセージは送信されました。",
+    "sendAnother": "もう一度送る",
+    "orReachOut": "または直接ご連絡ください",
+    "fallbackError": "問題が発生しました。もう一度お試しください。",
+    "messageSent": "送信しました！"
+  },
+  "sections": {
+    "experience": "経歴",
+    "projects": "選りすぐりの仕事",
+    "endorsements": "推薦の言葉",
+    "skills": "ツールと資格"
+  },
+  "projects": {
+    "text": "自分で撮った写真を、動く絵として描き直しました。絵そのものは変わりません。1990年代のゲームと同じように、色が移り変わることで水が動いて見えます。描画しているのは、Rustで書いたエンジンです。",
+    "visit": "9つの場所をすべて見る",
+    "how": "制作の過程"
+  },
+  "endorsements": {
+    "intro": "上司や同僚が、私との仕事について語ってくれたこと。",
+    "viewAllOnLinkedIn": "LinkedInで全ての推薦を見る",
+    "viewAllOnLinkedInAria": "LinkedInで全ての推薦を見る（新しいタブで開く）"
+  },
+  "experience": {
+    "viewFullHistory": "すべての経歴を表示",
+    "tenureNote": "Sana BenefitsとStellarFiでの在籍は、いずれも全社的なレイオフにより終了しました。"
+  },
+  "education": {
+    "certifications": "認定資格＆トレーニング",
+    "degrees": "学歴"
+  },
+  "skills": {
+    "intro": "実践で選ぶツールとプラクティス — 実戦で試され、本番対応済み。"
+  },
+  "privacy": {
+    "pageTitle": "Privacy Policy",
+    "pageDescription": "How I handle information you share with this site — contact form data, analytics, and your rights under EU/UK privacy law.",
+    "lastUpdated": "Last updated: 23 April 2026",
+    "draftBanner": "This policy is a draft pending review. If anything here is unclear or you have questions, please email you@zachlamb.io.",
+    "atGlance": {
+      "heading": "At a glance",
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+    },
+    "whatICollect": {
+      "heading": "What I collect",
+      "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
+    },
+    "whereItGoes": {
+      "heading": "Where it goes",
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+    },
+    "retention": {
+      "heading": "How long I keep it",
+      "body": "Contact-form emails stay in my inbox indefinitely unless you ask me to delete them. Vercel Analytics retains aggregate data per its own retention policy."
+    },
+    "rights": {
+      "heading": "Your rights (EU/UK)",
+      "body": "If you are in the EU, UK, or another jurisdiction with equivalent privacy laws, you have the right to request access to the information I hold about you, to ask for corrections or deletion, to request portability, to object to processing, and to withdraw consent. I aim to respond within 30 days. To exercise any of these rights, use the contact form or email me directly at"
+    },
+    "cookies": {
+      "heading": "Cookies",
+      "body": "I set a single functional cookie — NEXT_LOCALE — to remember your language preference. I do not set tracking, advertising, or third-party analytics cookies."
+    },
+    "thirdParties": {
+      "heading": "Third parties",
+      "intro": "This site relies on the following services that may process your information on my behalf:",
+      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+    },
+    "contact": {
+      "heading": "Privacy questions",
+      "body": "For any privacy-related question, the fastest path is email:"
+    }
+  },
+  "proof": {
+    "heading": "ビフォー・アフター",
+    "before": "件のバックログ項目",
+    "after": "件の Linear プロジェクト",
+    "caption": "Circadence ではバックログを 10 件の Linear プロジェクトに整理し、チーム初の安定したスプリントとレトロスペクティブのリズムを作りました。"
+  },
+  "painting": {
+    "pause": "一時停止",
+    "play": "再生",
+    "choose": "場所を選ぶ",
+    "where": {
+      "columbine-lake": "コロラド州、サンフアン国有林",
+      "enchantments": "ワシントン州レブンワース近郊、カスケード山脈",
+      "fitz-roy": "アルゼンチン・パタゴニア、ロス・グラシアレス国立公園"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+---
+import { siteConfig } from '@/data/site';
+import { socialLinks } from '@/data/social';
+import type { Messages } from '@/lib/i18n';
+
+type Props = { t: Messages };
+const { t } = Astro.props;
+const c = t.contact;
+const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'you@zachlamb.io';
+const field =
+  'mt-1.5 block w-full rounded-[4px] border border-[#7f93a8] bg-white px-3.5 py-3 text-base text-ink placeholder:text-[#5d6b7e]';
+---
+
+<section id="contact" data-hour="22" class="view">
+  <div class="panel panel-right">
+    <h2>{c.heading}</h2>
+    <p class="mt-4 max-w-[34rem] text-lg">{c.intro}</p>
+    {/* The form needs its script, which shows it. Without one, the email link below is the way. */}
+    <div data-contact data-sending={c.sending} data-failed={c.fallbackError} hidden class="mt-8">
+      <form class="grid gap-5">
+        <label class="font-semibold">
+          {c.name}
+          <input
+            class={field}
+            name="name"
+            autocomplete="name"
+            required
+            maxlength="200"
+            placeholder={c.namePlaceholder}
+          />
+        </label>
+        <label class="font-semibold">
+          {c.email}
+          <input
+            class={field}
+            name="email"
+            type="email"
+            autocomplete="email"
+            spellcheck="false"
+            required
+            maxlength="320"
+            placeholder={c.emailPlaceholder}
+          />
+        </label>
+        <label class="font-semibold">
+          {c.message}
+          <textarea
+            class={field}
+            name="message"
+            rows="5"
+            required
+            maxlength="5000"
+            placeholder={c.messagePlaceholder}
+          ></textarea>
+        </label>
+        <button class="button justify-self-start">{c.send}</button>
+        <p role="status" class="min-h-7 text-lg"></p>
+      </form>
+      <div data-sent hidden>
+        <p class="text-3xl font-semibold" tabindex="-1">
+          {c.messageSent}
+        </p>
+        <p class="mt-2 text-lg">{c.successSub}</p>
+        <button type="button" class="button mt-6">
+          {c.sendAnother}
+        </button>
+      </div>
+    </div>
+    <h3 class="mt-8 font-semibold">{c.orReachOut}</h3>
+    <ul class="mt-1 flex flex-wrap gap-x-7">
+      <li>
+        <a
+          class="link link-light inline-flex min-h-11 items-center break-all"
+          href={`mailto:${email}`}
+        >
+          {email}
+        </a>
+      </li>
+      {socialLinks.map(({ platform, url }) => (
+        <li>
+          <a
+            class="link link-light inline-flex min-h-11 items-center"
+            href={url}
+            target="_blank"
+            rel="noopener"
+          >
+            {platform}
+            <span class="sr-only">&nbsp;({t.common.newTab})</span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          class="link link-light inline-flex min-h-11 items-center"
+          href={siteConfig.links.resume}
+          target="_blank"
+          rel="noopener"
+          aria-label={t.footer.viewResume}
+        >
+          {t.footer.resume}
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/contact';
+</script>

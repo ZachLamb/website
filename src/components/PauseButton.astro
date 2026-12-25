@@ -1,0 +1,11 @@
+---
+import type { Messages } from '@/lib/i18n';
+
+type Props = { t: Messages };
+const { pause, play } = Astro.props.t.painting;
+---
+
+{/* Hidden until something moves; painting.ts shows it. */}
+<button type="button" class="button button-quiet" data-pause={pause} data-play={play} hidden>
+  <span>{pause}</span>
+</button>

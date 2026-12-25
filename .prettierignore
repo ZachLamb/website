@@ -1,4 +1,11 @@
-.cache
-package.json
 package-lock.json
 public
+src/painting/engine
+dist
+.astro
+.vercel
+.superpowers
+.claude
+test-results
+playwright-report
+docs

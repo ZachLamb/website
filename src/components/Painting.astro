@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { places } from '@/painting/places';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/places/*.jpg', {
+  eager: true,
+});
+const still = (id: string, shape: string, light: string) =>
+  getImage({
+    src: files[`/src/assets/places/${id}-${shape}-${light}.jpg`]!.default,
+    format: 'webp',
+  });
+
+const stills = await Promise.all(
+  places.flatMap(({ id }, place) =>
+    ['day', 'night'].map(async (light) => ({
+      id,
+      light,
+      wide: await still(id, 'wide', light),
+      upright: await still(id, 'upright', light),
+      first: place === 0 && light === 'day',
+    })),
+  ),
+);
+---
+
+{/* The same picture is described in words beside the buttons that choose it. */}
+<div
+  class="painting"
+  data-painting
+  data-state="still"
+  data-place={places[0]!.id}
+  aria-hidden="true"
+>
+  {stills.map(({ id, light, wide, upright, first }) => (
+    <picture data-still={id} data-light={light}>
+      <source media="(max-aspect-ratio: 1/1)" srcset={upright.src} width="600" height="800" />
+      <img
+        src={wide.src}
+        alt=""
+        width="1100"
+        height="616"
+        decoding="async"
+        loading={first ? 'eager' : 'lazy'}
+        fetchpriority={first ? 'high' : undefined}
+      />
+    </picture>
+  ))}
+  <canvas></canvas>
+</div>
+
+<script>
+  import '@/painting/painting';
+</script>

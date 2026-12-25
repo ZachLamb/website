@@ -1,0 +1,22 @@
+---
+import type { ExperienceEntry } from '@/data/experience';
+
+type Props = { role: ExperienceEntry };
+const { company, position, startDate, endDate, description, techStack } = Astro.props.role;
+---
+
+<li class="grid gap-x-12 gap-y-2 md:grid-cols-[12rem_minmax(0,1fr)]">
+  <p class="pt-1 text-stone tabular-nums">
+    {startDate} – {endDate}
+  </p>
+  <div class="max-w-[44rem]">
+    <h3 class="text-2xl font-semibold">{company}</h3>
+    {position !== company && <p class="mt-0.5 text-lg">{position}</p>}
+    <ul class="mt-4 grid list-disc gap-2 pl-5 marker:text-deep">
+      {description.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    {techStack.length > 0 && <p class="mt-4 text-stone">{techStack.join(', ')}</p>}
+  </div>
+</li>

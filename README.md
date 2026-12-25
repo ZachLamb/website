@@ -1,6 +1,8 @@
 # zachlamb.io
 
-Personal portfolio website built with [Next.js](https://nextjs.org/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), and [Framer Motion](https://www.framer.com/motion/).
+Zach Lamb's personal site, built with [Astro](https://astro.build/), [TypeScript](https://www.typescriptlang.org/) and [Tailwind CSS](https://tailwindcss.com/). The pages are plain HTML in six languages.
+
+The painting behind the page comes from [Color Cycle](https://places.snacks-account.workers.dev). It starts as a still picture, and moves in browsers with WebGPU once the page has loaded. Its compiled engine and scenes are copies; see `src/painting/engine/SOURCE.md`.
 
 ## Development
 
@@ -9,19 +11,19 @@ npm install
 npm run dev
 ```
 
-The site runs at `http://localhost:3000`.
+The site runs at `http://localhost:3000`. Copy `.env.example` to `.env.local` to try the contact form.
 
 ## Scripts
 
-| Command             | Description              |
-| ------------------- | ------------------------ |
-| `npm run dev`       | Start development server |
-| `npm run build`     | Production build         |
-| `npm run start`     | Serve production build   |
-| `npm run lint`      | Run ESLint               |
-| `npm run format`    | Format with Prettier     |
-| `npm run typecheck` | TypeScript type checking |
-| `npm test`          | Run tests with Vitest    |
+| Command             | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| `npm run dev`       | Start the development server                     |
+| `npm run build`     | Production build, in Vercel's format             |
+| `npm run lint`      | Run ESLint                                       |
+| `npm run format`    | Format with Prettier                             |
+| `npm run typecheck` | Check types                                      |
+| `npm test`          | Run unit tests with Vitest                       |
+| `npm run test:e2e`  | Run browser tests on the last build (Playwright) |
 
 ## Deployment
 

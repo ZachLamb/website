@@ -1,0 +1,161 @@
+{
+  "common": {
+    "skipToContent": "Zum Inhalt springen",
+    "newTab": "öffnet in neuem Tab"
+  },
+  "site": {
+    "name": "Zach Lamb",
+    "title": "Lead UI Developer",
+    "description": "Lead UI Developer bei Circadence. Ich leite das UI-Engineering-Team, steuere unseren agilen Prozess, gestalte die Produkt-Roadmap mit und liefere Full-Stack-Features in React und TypeScript."
+  },
+  "nav": {
+    "trailGuide": "Wie ich führe",
+    "trailLog": "Erfahrung",
+    "selectedWork": "Ausgewählte Arbeiten",
+    "recommendations": "Stimmen",
+    "gear": "Werkzeuge",
+    "contact": "Kontakt",
+    "backToTop": "Zach Lamb – nach oben",
+    "openMenu": "Menü öffnen",
+    "selectLanguage": "Sprache wählen"
+  },
+  "hero": {
+    "title": "Zach Lamb",
+    "subtitle": "Lead UI Developer",
+    "lede": "Ich leite ein UI-Engineering-Team, steuere dessen agilen Prozess und entwickle weiterhin selbst Full-Stack-Features.",
+    "getInTouch": "Kontakt aufnehmen",
+    "learnMore": "Meine Erfahrung ansehen",
+    "mapLegend": "Abschnitte dieser Seite"
+  },
+  "about": {
+    "heading": "Wie ich führe",
+    "body": [
+      "Ich bin Lead UI Developer bei Circadence. Im Alltag heißt das: das UI-Team leiten, unseren agilen Prozess steuern und gemeinsam mit dem Produktteam entscheiden, was wir als Nächstes bauen. Ich programmiere auch weiterhin selbst und bringe neue Features vom React-Frontend bis zur API."
+    ],
+    "stats": [
+      {
+        "value": "10+",
+        "label": "Jahre Erfahrung"
+      },
+      {
+        "value": "5",
+        "label": "Branchen"
+      },
+      {
+        "value": "CSM",
+        "label": "Certified ScrumMaster"
+      },
+      {
+        "value": "409→10",
+        "label": "Backlog-Einträge zu Projekten"
+      }
+    ],
+    "personalNote": "Wenn ich nicht am Schreibtisch sitze, unterrichte ich Yoga, wandere auf Colorados Trails oder versuche, die Oreo-Debatte ein für alle Mal zu klären."
+  },
+  "footer": {
+    "backToTop": "Nach oben",
+    "resume": "Lebenslauf",
+    "viewResume": "Lebenslauf ansehen (öffnet in neuem Tab)",
+    "privacy": "Privacy"
+  },
+  "contact": {
+    "heading": "Kontakt aufnehmen",
+    "intro": "Eine Stelle, ein Projekt oder eine Frage zur Leitung von Frontend-Teams? Schreib mir eine Nachricht. Ich antworte in der Regel innerhalb eines Tages.",
+    "name": "Name",
+    "email": "E-Mail",
+    "message": "Nachricht",
+    "namePlaceholder": "Dein Name",
+    "emailPlaceholder": "du@beispiel.de",
+    "messagePlaceholder": "Was liegt dir auf dem Herzen?",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet…",
+    "successSub": "Deine Nachricht ist unterwegs.",
+    "sendAnother": "Noch eine senden",
+    "orReachOut": "Oder schreib mir direkt",
+    "fallbackError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "messageSent": "Nachricht gesendet!"
+  },
+  "sections": {
+    "experience": "Erfahrung",
+    "projects": "Ausgewählte Arbeiten",
+    "endorsements": "Stimmen",
+    "skills": "Werkzeuge und Nachweise"
+  },
+  "projects": {
+    "text": "Das sind meine eigenen Fotos, neu gemalt als lebende Bilder. Das Bild selbst ändert sich nie; das Wasser bewegt sich, weil sich seine Farben ändern, wie in Spielen der 1990er. Eine in Rust geschriebene Engine zeichnet es auf deinem Grafikchip.",
+    "visit": "Alle neun Orte ansehen",
+    "how": "So ist es entstanden"
+  },
+  "endorsements": {
+    "intro": "Was Vorgesetzte und Teammitglieder über die Zusammenarbeit mit mir gesagt haben.",
+    "viewAllOnLinkedIn": "Alle Empfehlungen auf LinkedIn ansehen",
+    "viewAllOnLinkedInAria": "Alle Empfehlungen auf LinkedIn ansehen (öffnet in neuem Tab)"
+  },
+  "experience": {
+    "viewFullHistory": "Vollständigen Werdegang anzeigen",
+    "tenureNote": "Meine Zeit bei Sana Benefits und StellarFi endete jeweils durch unternehmensweite Entlassungen."
+  },
+  "education": {
+    "certifications": "Zertifizierungen & Weiterbildung",
+    "degrees": "Ausbildung"
+  },
+  "skills": {
+    "intro": "Die Werkzeuge und Praktiken, auf die ich setze — wegerprobt und produktionsreif."
+  },
+  "privacy": {
+    "pageTitle": "Privacy Policy",
+    "pageDescription": "How I handle information you share with this site — contact form data, analytics, and your rights under EU/UK privacy law.",
+    "lastUpdated": "Last updated: 23 April 2026",
+    "draftBanner": "This policy is a draft pending review. If anything here is unclear or you have questions, please email you@zachlamb.io.",
+    "atGlance": {
+      "heading": "At a glance",
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+    },
+    "whatICollect": {
+      "heading": "What I collect",
+      "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
+    },
+    "whereItGoes": {
+      "heading": "Where it goes",
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+    },
+    "retention": {
+      "heading": "How long I keep it",
+      "body": "Contact-form emails stay in my inbox indefinitely unless you ask me to delete them. Vercel Analytics retains aggregate data per its own retention policy."
+    },
+    "rights": {
+      "heading": "Your rights (EU/UK)",
+      "body": "If you are in the EU, UK, or another jurisdiction with equivalent privacy laws, you have the right to request access to the information I hold about you, to ask for corrections or deletion, to request portability, to object to processing, and to withdraw consent. I aim to respond within 30 days. To exercise any of these rights, use the contact form or email me directly at"
+    },
+    "cookies": {
+      "heading": "Cookies",
+      "body": "I set a single functional cookie — NEXT_LOCALE — to remember your language preference. I do not set tracking, advertising, or third-party analytics cookies."
+    },
+    "thirdParties": {
+      "heading": "Third parties",
+      "intro": "This site relies on the following services that may process your information on my behalf:",
+      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+    },
+    "contact": {
+      "heading": "Privacy questions",
+      "body": "For any privacy-related question, the fastest path is email:"
+    }
+  },
+  "proof": {
+    "heading": "Vorher und nachher",
+    "before": "Backlog-Einträge",
+    "after": "strukturierte Projekte in Linear",
+    "caption": "Bei Circadence habe ich das Backlog in zehn Linear-Projekte überführt und den ersten verlässlichen Sprint-Rhythmus mit Retros im Team etabliert."
+  },
+  "painting": {
+    "pause": "Anhalten",
+    "play": "Abspielen",
+    "choose": "Ort wählen",
+    "where": {
+      "columbine-lake": "San Juan National Forest in Colorado",
+      "enchantments": "Kaskadengebirge bei Leavenworth, Washington",
+      "fitz-roy": "Nationalpark Los Glaciares in Patagonien, Argentinien"
+    }
+  }
+}

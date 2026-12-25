@@ -33,7 +33,7 @@ fi
 
 mapfile -t LINT_FILES < <(
   printf '%s\n' "${CHANGED_FILES}" \
-    | rg '^(app|components|data|hooks|lib)/.*\.(ts|tsx|js|jsx)$' || true
+    | rg '^(src|tests)/.*\.(ts|mjs|astro)$' || true
 )
 
 if ((${#LINT_FILES[@]} > 0)); then
@@ -45,7 +45,7 @@ fi
 
 mapfile -t DIRECT_TEST_FILES < <(
   printf '%s\n' "${CHANGED_FILES}" \
-    | rg '\.test\.(ts|tsx|js|jsx)$' || true
+    | rg '\.test\.ts$' || true
 )
 
 if ((${#DIRECT_TEST_FILES[@]} > 0)); then
@@ -57,8 +57,8 @@ fi
 
 mapfile -t SOURCE_FILES < <(
   printf '%s\n' "${CHANGED_FILES}" \
-    | rg '\.(ts|tsx|js|jsx)$' \
-    | rg -v '\.test\.(ts|tsx|js|jsx)$' || true
+    | rg '^src/.*\.ts$' \
+    | rg -v '\.test\.ts$' || true
 )
 
 if ((${#SOURCE_FILES[@]} > 0)); then
@@ -68,12 +68,12 @@ else
   echo "No changed source files found for related tests."
 fi
 
-# Typecheck the whole project when any .ts/.tsx file changed. Cheap (tsc is
+# Typecheck the whole project when any .ts/.astro file changed. Cheap (tsc is
 # already incremental via tsbuildinfo) and catches cross-file type breakage
 # that vitest related can't see.
 mapfile -t TS_FILES < <(
   printf '%s\n' "${CHANGED_FILES}" \
-    | rg '\.(ts|tsx)$' || true
+    | rg '\.(ts|astro)$' || true
 )
 
 if ((${#TS_FILES[@]} > 0)); then

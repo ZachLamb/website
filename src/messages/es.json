@@ -1,0 +1,161 @@
+{
+  "common": {
+    "skipToContent": "Saltar al contenido",
+    "newTab": "se abre en nueva pestaña"
+  },
+  "site": {
+    "name": "Zach Lamb",
+    "title": "Lead UI Developer",
+    "description": "Lead UI Developer en Circadence. Lidero el equipo de ingeniería de UI, dirijo nuestro proceso ágil, ayudo a definir el roadmap de producto y entrego funcionalidades full-stack en React y TypeScript."
+  },
+  "nav": {
+    "trailGuide": "Cómo lidero",
+    "trailLog": "Experiencia",
+    "selectedWork": "Trabajos Destacados",
+    "recommendations": "Lo que dicen",
+    "gear": "Herramientas",
+    "contact": "Contacto",
+    "backToTop": "Zach Lamb – volver arriba",
+    "openMenu": "Abrir menú",
+    "selectLanguage": "Seleccionar idioma"
+  },
+  "hero": {
+    "title": "Zach Lamb",
+    "subtitle": "Lead UI Developer",
+    "lede": "Lidero un equipo de ingeniería de UI, dirijo su proceso ágil y sigo entregando funcionalidades full-stack.",
+    "getInTouch": "Contactar",
+    "learnMore": "Ver mi experiencia",
+    "mapLegend": "Secciones de esta página"
+  },
+  "about": {
+    "heading": "Cómo lidero",
+    "body": [
+      "Soy Lead UI Developer en Circadence. En el día a día, eso significa liderar el equipo de UI, dirigir nuestro proceso ágil y ayudar a producto a decidir qué construimos a continuación. También sigo escribiendo código y llevo las nuevas funcionalidades desde el frontend en React hasta la API."
+    ],
+    "stats": [
+      {
+        "value": "10+",
+        "label": "Años Construyendo"
+      },
+      {
+        "value": "5",
+        "label": "Industrias"
+      },
+      {
+        "value": "CSM",
+        "label": "ScrumMaster Certificado"
+      },
+      {
+        "value": "409→10",
+        "label": "Elementos de backlog a proyectos"
+      }
+    ],
+    "personalNote": "Cuando no estoy en mi escritorio, enseño yoga, recorro los senderos de Colorado o intento resolver el debate de las Oreo de una vez por todas."
+  },
+  "footer": {
+    "backToTop": "Volver arriba",
+    "resume": "Currículum",
+    "viewResume": "Ver currículum (se abre en nueva pestaña)",
+    "privacy": "Privacy"
+  },
+  "contact": {
+    "heading": "Ponte en contacto",
+    "intro": "¿Tienes un puesto, un proyecto o una pregunta sobre cómo liderar equipos de frontend? Envíame una nota. Normalmente respondo en un día.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "namePlaceholder": "Tu nombre",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "messagePlaceholder": "¿Qué tienes en mente?",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "successSub": "Tu mensaje está en camino.",
+    "sendAnother": "Enviar otro",
+    "orReachOut": "O escríbeme directamente",
+    "fallbackError": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "messageSent": "¡Mensaje enviado!"
+  },
+  "sections": {
+    "experience": "Experiencia",
+    "projects": "Trabajos Destacados",
+    "endorsements": "Lo que dicen",
+    "skills": "Herramientas y credenciales"
+  },
+  "projects": {
+    "text": "Son fotos mías, repintadas como cuadros vivos. La imagen nunca cambia; el agua se mueve porque cambian sus colores, como en los juegos de los años noventa. Un motor escrito en Rust la dibuja en tu tarjeta gráfica.",
+    "visit": "Ver los nueve lugares",
+    "how": "Cómo se hizo"
+  },
+  "endorsements": {
+    "intro": "Lo que han dicho responsables y compañeros de equipo sobre trabajar conmigo.",
+    "viewAllOnLinkedIn": "Ver todas las recomendaciones en LinkedIn",
+    "viewAllOnLinkedInAria": "Ver todas las recomendaciones en LinkedIn (se abre en nueva pestaña)"
+  },
+  "experience": {
+    "viewFullHistory": "Ver historial completo",
+    "tenureNote": "Mi paso por Sana Benefits y StellarFi terminó en ambos casos por despidos a nivel de toda la empresa."
+  },
+  "education": {
+    "certifications": "Certificaciones y Formación",
+    "degrees": "Formación"
+  },
+  "skills": {
+    "intro": "Las herramientas y prácticas que uso — probadas en el camino y listas para producción."
+  },
+  "privacy": {
+    "pageTitle": "Privacy Policy",
+    "pageDescription": "How I handle information you share with this site — contact form data, analytics, and your rights under EU/UK privacy law.",
+    "lastUpdated": "Last updated: 23 April 2026",
+    "draftBanner": "This policy is a draft pending review. If anything here is unclear or you have questions, please email you@zachlamb.io.",
+    "atGlance": {
+      "heading": "At a glance",
+      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don't run analytics that profile you."
+    },
+    "whatICollect": {
+      "heading": "What I collect",
+      "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
+    },
+    "whereItGoes": {
+      "heading": "Where it goes",
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+    },
+    "retention": {
+      "heading": "How long I keep it",
+      "body": "Contact-form emails stay in my inbox indefinitely unless you ask me to delete them. Vercel Analytics retains aggregate data per its own retention policy."
+    },
+    "rights": {
+      "heading": "Your rights (EU/UK)",
+      "body": "If you are in the EU, UK, or another jurisdiction with equivalent privacy laws, you have the right to request access to the information I hold about you, to ask for corrections or deletion, to request portability, to object to processing, and to withdraw consent. I aim to respond within 30 days. To exercise any of these rights, use the contact form or email me directly at"
+    },
+    "cookies": {
+      "heading": "Cookies",
+      "body": "I set a single functional cookie — NEXT_LOCALE — to remember your language preference. I do not set tracking, advertising, or third-party analytics cookies."
+    },
+    "thirdParties": {
+      "heading": "Third parties",
+      "intro": "This site relies on the following services that may process your information on my behalf:",
+      "note": "Each has its own privacy policy, linked above. I don't share your information with anyone else."
+    },
+    "contact": {
+      "heading": "Privacy questions",
+      "body": "For any privacy-related question, the fastest path is email:"
+    }
+  },
+  "proof": {
+    "heading": "Antes y después",
+    "before": "elementos del backlog",
+    "after": "proyectos estructurados en Linear",
+    "caption": "En Circadence consolidé el backlog en diez proyectos de Linear y establecí la primera cadencia de sprints y retrospectivas fiable del equipo."
+  },
+  "painting": {
+    "pause": "Pausar",
+    "play": "Reproducir",
+    "choose": "Elige un lugar",
+    "where": {
+      "columbine-lake": "Bosque Nacional San Juan, en Colorado",
+      "enchantments": "Cordillera de las Cascadas, cerca de Leavenworth, Washington",
+      "fitz-roy": "Parque Nacional Los Glaciares, en la Patagonia argentina"
+    }
+  }
+}

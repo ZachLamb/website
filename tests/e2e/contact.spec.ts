@@ -1,0 +1,55 @@
+import { expect, test } from './helpers';
+
+const message = { Name: 'Ada', Email: 'ada@example.com', Message: 'Hello there' };
+
+test.beforeEach(async ({ page }) => {
+  await page.route('/api/contact', (route) => route.abort()); // Never the real one.
+  await page.goto('/en');
+  for (const [label, value] of Object.entries(message)) await page.getByLabel(label).fill(value);
+});
+
+test('sends the message, says so, and offers another', async ({ page }) => {
+  let sent: unknown;
+  await page.route('/api/contact', async (route) => {
+    sent = route.request().postDataJSON();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.fulfill({ json: { success: true } });
+  });
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.locator('form button')).toBeDisabled();
+  await expect(page.getByText('Message sent')).toBeFocused();
+  expect(sent).toEqual({ name: 'Ada', email: 'ada@example.com', message: 'Hello there' });
+  await expect(page.locator('form')).toBeHidden();
+  await page.locator('[data-sent] button').click();
+  await expect(page.getByLabel('Name')).toBeFocused();
+  await expect(page.getByLabel('Message')).toHaveValue('');
+});
+
+test("shows the server's reason and keeps what was typed", async ({ page }) => {
+  await page.route('/api/contact', (route) =>
+    route.fulfill({ status: 429, json: { error: 'Too many <b>requests</b>' } }),
+  );
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.locator('form [role=status]')).toHaveText('Too many <b>requests</b>');
+  await expect(page.getByLabel('Message')).toHaveValue('Hello there');
+  await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
+});
+
+test('says what to do when the connection drops', async ({ page }) => {
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.getByRole('button', { name: 'Send Message' })).toBeFocused();
+  const fallback = await page.locator('[data-contact]').getAttribute('data-failed');
+  await expect(page.locator('form [role=status]')).toHaveText(fallback!);
+  await expect(page.getByLabel('Message')).toHaveValue('Hello there');
+  await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
+});
+
+test.describe('without scripts', () => {
+  test('the email link takes the form’s place', async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.goto('/en');
+    await expect(page.locator('form')).toBeHidden();
+    await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
+    await page.close();
+  });
+});
