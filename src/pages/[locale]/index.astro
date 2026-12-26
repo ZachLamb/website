@@ -19,6 +19,9 @@ const locale = Astro.params.locale as Locale;
 const t = getMessages(locale);
 // The last figure, 409 to 10, has a section of its own.
 const stats = t.about.stats.slice(0, -1);
+const mainSkills = skillCategories
+  .flatMap(({ skills }) => skills.filter(({ main }) => main))
+  .sort((a, b) => (b.years ?? 0) - (a.years ?? 0));
 const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitDisplay: 'long' });
 ---
 
@@ -61,6 +64,7 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     {t.about.body.map((text) => (
       <p class="mt-8 text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug">{text}</p>
     ))}
+    {locale !== 'en' && <p class="mt-12 text-mist-dim">{t.about.inEnglish}</p>}
     <dl class="mt-12 grid gap-8" lang="en">
       {services.map(({ title, description }) => (
         <div>
@@ -69,10 +73,10 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
         </div>
       ))}
     </dl>
-    <dl class="mt-12 grid grid-cols-[repeat(3,auto)] justify-between gap-x-4 gap-y-6 max-[22rem]:flex max-[22rem]:flex-wrap max-[22rem]:justify-start max-[22rem]:gap-x-8 sm:flex sm:justify-start sm:gap-x-12">
+    <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12">
       {stats.map(({ value, label }) => (
         <div class="flex flex-col-reverse justify-end">
-          <dt class="mt-1 text-mist-dim">{label}</dt>
+          <dt class="mt-1 text-balance text-mist-dim">{label}</dt>
           <dd class="font-place text-5xl leading-[0.8] sm:text-6xl">{value}</dd>
         </div>
       ))}
@@ -109,21 +113,24 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     <h2>{t.sections.endorsements}</h2>
     <p class="mt-5 text-lg text-mist-dim">{t.endorsements.intro}</p>
     <div class="swipe mt-12 grid gap-12">
-      {endorsements.map(({ quote, author, role, context }, i) => (
+      {endorsements.map(({ lead, quote, author, role, context }) => (
         <figure>
           <blockquote
             lang="en"
-            class:list={[
-              'text-lg',
-              i === 0 && 'lg:text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] lg:leading-snug',
-            ]}
+            class="text-[clamp(1.375rem,1.1rem+0.9vw,1.75rem)] leading-snug font-semibold"
           >
-            “{quote}”
+            “{lead}”
           </blockquote>
           <figcaption class="mt-4">
             <strong class="font-semibold text-(--glow)">{author}</strong>, {role}
             <span class="block text-mist-dim">{context}</span>
           </figcaption>
+          <details class="mt-2">
+            <summary class="link min-h-11 w-fit py-2">{t.endorsements.readFull}</summary>
+            <blockquote lang="en" class="mt-2 text-lg">
+              “{quote}”
+            </blockquote>
+          </details>
         </figure>
       ))}
     </div>
@@ -152,42 +159,36 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     <h2>{t.sections.skills}</h2>
     <p class="mt-5 max-w-[40rem] text-lg text-mist-dim">{t.skills.intro}</p>
     <div class="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
-      {skillCategories.map(({ id, name, skills }) => (
-        <div>
-          <h3 lang="en" class="text-xl font-semibold">
-            {name}
-          </h3>
-          {id === 'practices' ? (
-            <ul lang="en" class="mt-4 grid gap-1">
-              {skills.map((skill) => (
-                <li>{skill.name}</li>
-              ))}
-            </ul>
-          ) : (
-            <dl class="mt-4 grid gap-1">
-              {[...skills]
-                .sort((a, b) => (b.years ?? 0) - (a.years ?? 0))
-                .map(({ name: skill, years: count = 0 }) => (
-                  <div class="flex items-center gap-4">
-                    <dt lang="en" class="mr-auto">
-                      {skill}
-                    </dt>
-                    <dd class="years">
-                      <span aria-hidden="true">
-                        {Array.from({ length: count }, () => (
-                          <i />
-                        ))}
-                      </span>
-                      <span class="w-20 text-right text-mist-dim tabular-nums">
-                        {years.format(count)}
-                      </span>
-                    </dd>
-                  </div>
+      <dl class="grid content-start gap-1">
+        {mainSkills.map(({ name, years: count = 0 }) => (
+          <div class="flex items-center gap-4">
+            <dt lang="en" class="mr-auto text-xl font-semibold">
+              {name}
+            </dt>
+            <dd class="years">
+              <span aria-hidden="true">
+                {Array.from({ length: count }, () => (
+                  <i />
                 ))}
-            </dl>
-          )}
-        </div>
-      ))}
+              </span>
+              <span class="w-20 text-right text-mist-dim tabular-nums">{years.format(count)}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div lang="en" class="grid content-start gap-6">
+        {skillCategories.map(({ name, skills }) => (
+          <div>
+            <h3 class="text-xl font-semibold">{name}</h3>
+            <p class="mt-1">
+              {skills
+                .filter(({ main }) => !main)
+                .map((skill) => skill.name)
+                .join(', ')}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
     <div class="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
       <div>

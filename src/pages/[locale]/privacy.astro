@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import { siteConfig } from '@/data/site';
+import { contactEmail, siteConfig } from '@/data/site';
 import { subProcessors } from '@/data/sub-processors';
 import { getMessages, locales, type Locale } from '@/lib/i18n';
 
@@ -11,7 +11,6 @@ export const getStaticPaths = () => locales.map((locale) => ({ params: { locale 
 
 const locale = Astro.params.locale as Locale;
 const p = getMessages('en').privacy;
-const CONTACT = 'you@zachlamb.io';
 const LAST_UPDATED_ISO = '2026-12-26';
 ---
 
@@ -29,7 +28,7 @@ const LAST_UPDATED_ISO = '2026-12-26';
       <strong>Legal content displayed in English. </strong>
       This page is available at the same URL in every language but the policy itself is maintained
       in English for accuracy. If you need this information in another language, please contact{' '}
-      <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
+      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
     </div>
 
     <div>
@@ -92,7 +91,7 @@ const LAST_UPDATED_ISO = '2026-12-26';
       <section aria-labelledby="privacy-rights">
         <h2 id="privacy-rights">{p.rights.heading}</h2>
         <p>
-          {p.rights.body} <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
+          {p.rights.body} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
         </p>
         <p>
           If you believe I have mishandled your data, you have the right to lodge a complaint with
@@ -117,7 +116,7 @@ const LAST_UPDATED_ISO = '2026-12-26';
         <p>
           This site is not directed at children under 16, and I do not knowingly collect information
           from them. If you believe a child has submitted information through the contact form,
-          email <a href={`mailto:${CONTACT}`}>{CONTACT}</a> and I&apos;ll delete it.
+          email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> and I&apos;ll delete it.
         </p>
       </section>
 
@@ -155,7 +154,7 @@ const LAST_UPDATED_ISO = '2026-12-26';
       <section aria-labelledby="privacy-contact">
         <h2 id="privacy-contact">{p.contact.heading}</h2>
         <p>
-          {p.contact.body} <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
+          {p.contact.body} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
         </p>
       </section>
 

@@ -42,15 +42,20 @@
         "label": "Settori"
       },
       {
-        "value": "CSM",
-        "label": "ScrumMaster certificato"
+        "value": "5 s",
+        "label": "Risposta dell’IA, prima 10"
+      },
+      {
+        "value": "+50%",
+        "label": "Valutazioni positive dell’IA"
       },
       {
         "value": "409→10",
         "label": "Elementi di backlog in progetti"
       }
     ],
-    "personalNote": "Quando non sono alla scrivania, insegno yoga, percorro i sentieri del Colorado o cerco di risolvere una volta per tutte il dibattito sugli Oreo."
+    "personalNote": "Quando non sono alla scrivania, insegno yoga, percorro i sentieri del Colorado o cerco di risolvere una volta per tutte il dibattito sugli Oreo.",
+    "inEnglish": "I dettagli qui sotto, le mie esperienze di lavoro e le citazioni sono in inglese."
   },
   "footer": {
     "backToTop": "Torna in alto",
@@ -74,7 +79,9 @@
     "orReachOut": "Oppure contattami direttamente",
     "fallbackError": "Il messaggio non è stato inviato. Riprova o scrivimi all’indirizzo qui sotto.",
     "tooMany": "Troppi messaggi. Riprova tra 15 minuti.",
-    "messageSent": "Messaggio inviato!"
+    "messageSent": "Messaggio inviato!",
+    "blank": "Scrivi prima qualcosa qui.",
+    "wholeEmail": "Inserisci l’indirizzo completo, come nome@azienda.it."
   },
   "sections": {
     "experience": "Esperienza",
@@ -91,11 +98,11 @@
   "endorsements": {
     "intro": "Cosa hanno detto manager e colleghi del lavorare con me.",
     "viewAllOnLinkedIn": "Vedi tutte le raccomandazioni su LinkedIn",
-    "viewAllOnLinkedInAria": "Vedi tutte le raccomandazioni su LinkedIn (si apre in nuova scheda)"
+    "viewAllOnLinkedInAria": "Vedi tutte le raccomandazioni su LinkedIn (si apre in nuova scheda)",
+    "readFull": "Leggi la raccomandazione completa"
   },
   "experience": {
-    "viewFullHistory": "Mostra tutto il percorso",
-    "tenureNote": "Le mie esperienze in Sana Benefits e StellarFi si sono concluse entrambe con licenziamenti a livello aziendale."
+    "viewFullHistory": "Mostra tutto il percorso"
   },
   "education": {
     "certifications": "Certificazioni e Formazione",

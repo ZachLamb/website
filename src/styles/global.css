@@ -282,6 +282,13 @@
       border-color: #fff;
     }
   }
+  /* A send that failed has to look different from one on its way. */
+  .note[data-failed] {
+    border: 2px solid #ffb59e;
+    background: #050b1a;
+    padding: 0.75rem 0.875rem;
+    font-weight: 600;
+  }
   .figure {
     display: block;
     font-family: var(--font-place), var(--font-sans);
@@ -336,9 +343,18 @@
   max-width: 31rem;
   margin: 4px;
   padding: clamp(0.75rem, 3vw, 1.25rem) clamp(1rem, 4vw, 1.5rem) 0.75rem;
+  /* Letters outlined in ink, as games drew them over artwork, for the pale clouds they cross on the way up. */
+  --edge: 1px;
   text-shadow:
-    0 0 4px var(--ink),
-    0 1px 2px var(--ink); /* For the pale clouds it crosses on the way up. */
+    var(--edge) 0 var(--ink),
+    calc(-1 * var(--edge)) 0 var(--ink),
+    0 var(--edge) var(--ink),
+    0 calc(-1 * var(--edge)) var(--ink),
+    var(--edge) var(--edge) var(--ink),
+    calc(-1 * var(--edge)) var(--edge) var(--ink),
+    var(--edge) calc(-1 * var(--edge)) var(--ink),
+    calc(-1 * var(--edge)) calc(-1 * var(--edge)) var(--ink),
+    0 0 3px var(--ink);
 
   .button {
     text-shadow: none;
@@ -511,7 +527,7 @@ input[type='range']::-moz-range-thumb {
 /* 409 pixels gather while this stays in view. */
 .scene-proof {
   position: relative;
-  height: 280svh;
+  height: 180svh;
   padding-top: 20svh; /* Open painting, as above the other scenes. */
 }
 .stage {
@@ -670,7 +686,7 @@ input[type='range']::-moz-range-thumb {
 
 .menu {
   position: fixed;
-  inset: 4rem 0 auto auto;
+  inset: 4rem max(0px, 50vw - 36rem) auto auto; /* In line with the header's last button. */
   margin: 0;
   max-height: calc(100dvh - 4rem);
   min-width: 14rem;
@@ -680,6 +696,10 @@ input[type='range']::-moz-range-thumb {
   padding: 0.5rem 0 1rem;
   padding-right: env(safe-area-inset-right);
   color: #fff;
+}
+header nav [aria-current] {
+  text-decoration: underline 3px;
+  text-underline-offset: 0.45em;
 }
 .menu a {
   display: flex;
@@ -751,7 +771,7 @@ input[type='range']::-moz-range-thumb {
     gap: 16svh;
     margin-top: 0;
   }
-  /* The heading is too short for shade of its own, so the first job's reaches up behind it. */
+  /* The heading and resume link are too short for shade of their own, so the first job's reaches up behind it. */
   .scene-experience .patch:first-child {
     padding-bottom: 0;
   }
@@ -763,7 +783,7 @@ input[type='range']::-moz-range-thumb {
     padding-top: 2.5rem;
   }
   .scene-experience .wrap ol:not(details ol) > li.role:first-child > .shade {
-    top: calc(-3.5rem - var(--ramp));
+    top: calc(-7.25rem - var(--ramp));
   }
   .scene-experience details li.role {
     padding-block: 0;
@@ -788,6 +808,10 @@ input[type='range']::-moz-range-thumb {
     scroll-padding-inline: 1.25rem;
     scroll-snap-type: x mandatory;
     scrollbar-color: var(--glow) transparent;
+  }
+  .swipe-places {
+    grid-auto-columns: max(9rem, 38%); /* "Enchantments" in one piece. */
+    gap: 0.75rem;
   }
   .swipe > * {
     margin-top: 0;

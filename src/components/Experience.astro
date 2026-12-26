@@ -13,6 +13,15 @@ const earlier = experiences.filter((role) => !role.featured);
 <div class="patch">
   <div class="shade" aria-hidden="true"></div>
   <h2>{t.sections.experience}</h2>
+  <a
+    class="link mt-4 inline-flex min-h-11 items-center font-semibold"
+    href={siteConfig.links.resume}
+    target="_blank"
+    rel="noopener"
+    aria-label={t.footer.viewResume}
+  >
+    {t.footer.resume}
+  </a>
 </div>
 <ol class="mt-10 grid gap-14" lang="en">
   {recent.map((role) => (
@@ -21,8 +30,7 @@ const earlier = experiences.filter((role) => !role.featured);
 </ol>
 <div class="patch mt-12">
   <div class="shade" aria-hidden="true"></div>
-  <p class="text-mist-dim">{t.experience.tenureNote}</p>
-  <details class="mt-6">
+  <details>
     <summary class="link min-h-11 w-fit py-2 font-semibold">{t.experience.viewFullHistory}</summary>
     <ol class="mt-8 grid gap-14" lang="en">
       {earlier.map((role) => (
@@ -30,13 +38,4 @@ const earlier = experiences.filter((role) => !role.featured);
       ))}
     </ol>
   </details>
-  <a
-    class="link mt-2 inline-flex min-h-11 items-center font-semibold"
-    href={siteConfig.links.resume}
-    target="_blank"
-    rel="noopener"
-    aria-label={t.footer.viewResume}
-  >
-    {t.footer.resume}
-  </a>
 </div>

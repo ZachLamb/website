@@ -62,10 +62,37 @@ const choices = await Promise.all(
     <div class="shade" aria-hidden="true"></div>
     <div class="wrap">
       <div class="words">
+        {/* First, so that on a phone the open painting is in view above it. */}
+        <div data-needs-engine hidden class="mb-6 grid grid-cols-1 justify-items-start gap-3">
+          <canvas
+            data-palette
+            width="32"
+            height="8"
+            role="img"
+            aria-label={t.painting.palette}
+          ></canvas>
+          <label class="flex min-h-12 w-full items-center gap-4 font-semibold">
+            {t.painting.hour}
+            <input
+              data-clock
+              type="range"
+              min="0"
+              max="24"
+              step="0.25"
+              value={HOUR}
+              autocomplete="off"
+              class="min-w-0 flex-1"
+            />
+            <span data-clock-time class="min-w-[4.75rem] tabular-nums" aria-hidden="true"></span>
+          </label>
+          <button type="button" class="button button-quiet" data-only aria-pressed="false">
+            {t.painting.only}
+          </button>
+        </div>
         <div
           role="group"
           aria-label={t.painting.choose}
-          class="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-4"
+          class="swipe swipe-places grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-4"
         >
           {choices.map(({ id, name, small }, i) => (
             <button
@@ -98,33 +125,6 @@ const choices = await Promise.all(
               {where}
             </p>
           ))}
-        </div>
-
-        <div data-needs-engine hidden class="mt-3 grid grid-cols-1 justify-items-start gap-3">
-          <canvas
-            data-palette
-            width="32"
-            height="8"
-            role="img"
-            aria-label={t.painting.palette}
-          ></canvas>
-          <label class="flex min-h-12 w-full items-center gap-4 font-semibold">
-            {t.painting.hour}
-            <input
-              data-clock
-              type="range"
-              min="0"
-              max="24"
-              step="0.25"
-              value={HOUR}
-              autocomplete="off"
-              class="min-w-0 flex-1"
-            />
-            <span data-clock-time class="min-w-[4.75rem] tabular-nums" aria-hidden="true"></span>
-          </label>
-          <button type="button" class="button button-quiet" data-only aria-pressed="false">
-            {t.painting.only}
-          </button>
         </div>
       </div>
     </div>

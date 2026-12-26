@@ -42,15 +42,20 @@
         "label": "Industries"
       },
       {
-        "value": "CSM",
-        "label": "Certified ScrumMaster"
+        "value": "5 s",
+        "label": "AI response time, down from 10"
+      },
+      {
+        "value": "+50%",
+        "label": "Thumbs-up rate on AI answers"
       },
       {
         "value": "409→10",
         "label": "Backlog items to projects"
       }
     ],
-    "personalNote": "When I’m not at my desk, I’m teaching yoga, hiking Colorado’s trails, or trying to settle the Oreo debate once and for all."
+    "personalNote": "When I’m not at my desk, I’m teaching yoga, hiking Colorado’s trails, or trying to settle the Oreo debate once and for all.",
+    "inEnglish": "The details below, my job history and the quotes are in English."
   },
   "footer": {
     "backToTop": "Back to top",
@@ -74,7 +79,9 @@
     "orReachOut": "Or reach out directly",
     "fallbackError": "Your message didn’t send. Try again, or email me at the address below.",
     "tooMany": "Too many messages. Please try again in 15 minutes.",
-    "messageSent": "Message sent!"
+    "messageSent": "Message sent!",
+    "blank": "Write something here first.",
+    "wholeEmail": "Add the whole address, like name@company.com."
   },
   "sections": {
     "experience": "Experience",
@@ -91,11 +98,11 @@
   "endorsements": {
     "intro": "What managers and teammates have said about working with me.",
     "viewAllOnLinkedIn": "View all recommendations on LinkedIn",
-    "viewAllOnLinkedInAria": "View all recommendations on LinkedIn (opens in new tab)"
+    "viewAllOnLinkedInAria": "View all recommendations on LinkedIn (opens in new tab)",
+    "readFull": "Read the full recommendation"
   },
   "experience": {
-    "viewFullHistory": "View earlier roles",
-    "tenureNote": "My time at Sana Benefits and StellarFi both ended in company-wide layoffs."
+    "viewFullHistory": "View earlier roles"
   },
   "education": {
     "certifications": "Certifications and training",

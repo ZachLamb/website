@@ -42,15 +42,20 @@
         "label": "Branchen"
       },
       {
-        "value": "CSM",
-        "label": "Certified ScrumMaster"
+        "value": "5 s",
+        "label": "KI-Antwortzeit, vorher 10"
+      },
+      {
+        "value": "+50%",
+        "label": "Positive Bewertungen der KI-Antworten"
       },
       {
         "value": "409→10",
         "label": "Backlog-Einträge zu Projekten"
       }
     ],
-    "personalNote": "Wenn ich nicht am Schreibtisch sitze, unterrichte ich Yoga, wandere auf Colorados Trails oder versuche, die Oreo-Debatte ein für alle Mal zu klären."
+    "personalNote": "Wenn ich nicht am Schreibtisch sitze, unterrichte ich Yoga, wandere auf Colorados Trails oder versuche, die Oreo-Debatte ein für alle Mal zu klären.",
+    "inEnglish": "Die folgenden Details, mein Werdegang und die Zitate sind auf Englisch."
   },
   "footer": {
     "backToTop": "Nach oben",
@@ -74,7 +79,9 @@
     "orReachOut": "Oder schreib mir direkt",
     "fallbackError": "Deine Nachricht wurde nicht gesendet. Versuche es erneut oder schreib mir an die E-Mail-Adresse unten.",
     "tooMany": "Zu viele Nachrichten. Bitte versuche es in 15 Minuten erneut.",
-    "messageSent": "Nachricht gesendet!"
+    "messageSent": "Nachricht gesendet!",
+    "blank": "Bitte schreib hier zuerst etwas.",
+    "wholeEmail": "Gib die vollständige Adresse ein, zum Beispiel name@firma.de."
   },
   "sections": {
     "experience": "Erfahrung",
@@ -91,11 +98,11 @@
   "endorsements": {
     "intro": "Was Vorgesetzte und Teammitglieder über die Zusammenarbeit mit mir gesagt haben.",
     "viewAllOnLinkedIn": "Alle Empfehlungen auf LinkedIn ansehen",
-    "viewAllOnLinkedInAria": "Alle Empfehlungen auf LinkedIn ansehen (öffnet in neuem Tab)"
+    "viewAllOnLinkedInAria": "Alle Empfehlungen auf LinkedIn ansehen (öffnet in neuem Tab)",
+    "readFull": "Ganze Empfehlung lesen"
   },
   "experience": {
-    "viewFullHistory": "Vollständigen Werdegang anzeigen",
-    "tenureNote": "Meine Zeit bei Sana Benefits und StellarFi endete jeweils durch unternehmensweite Entlassungen."
+    "viewFullHistory": "Vollständigen Werdegang anzeigen"
   },
   "education": {
     "certifications": "Zertifizierungen & Weiterbildung",

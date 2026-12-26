@@ -7,6 +7,8 @@ export type ExperienceEntry = {
   description: string[];
   techStack: string[];
   featured: boolean;
+  /** Why it ended, shown beside the dates. */
+  ended?: string;
 };
 
 export const experiences: ExperienceEntry[] = [
@@ -55,11 +57,10 @@ export const experiences: ExperienceEntry[] = [
     position: 'Senior Software Engineer',
     startDate: 'May 2023',
     endDate: 'Jan 2024',
+    ended: 'Company-wide layoff',
     description: [
-      'Pair-programmed an API and UI table with my manager to show users how their monthly membership payments were being reported to credit bureaus',
       'Created a new design system for a brand refresh that added roughly 100 new users per week',
       'Built an E2E testing framework that uncovered two major regression bugs in the production account-creation flow',
-      'Started and ran biweekly retros, which led to a sprint devoted to documentation',
     ],
     techStack: ['TypeScript', 'React', 'API Development', 'E2E Testing'],
     featured: true,
@@ -70,10 +71,10 @@ export const experiences: ExperienceEntry[] = [
     position: 'Software Engineer',
     startDate: 'Oct 2022',
     endDate: 'Feb 2023',
+    ended: 'Company-wide layoff',
     description: [
       'Acted as Agile Coach teaching Scrum practices to the team',
       'Built the feature members use to choose a healthcare plan',
-      'Standardized testing to make code more reliable',
     ],
     techStack: ['React', 'Jest', 'SASS', 'Ruby on Rails'],
     featured: true,
@@ -91,7 +92,7 @@ export const experiences: ExperienceEntry[] = [
       'Raised test coverage by 40% with Jest and React Testing Library',
     ],
     techStack: ['Vue.js', 'React', 'Redux', 'SASS', 'Docker', 'AWS', 'Commerce Tools'],
-    featured: false,
+    featured: true,
   },
   {
     id: 'regis-company',
@@ -106,7 +107,7 @@ export const experiences: ExperienceEntry[] = [
       'Used my UX background to bridge UX, Dev, and Product teams, driving a 20% productivity increase as measured by burndown charts',
     ],
     techStack: ['React', 'Python', 'MobX'],
-    featured: false,
+    featured: true,
   },
   {
     id: 'charter',

@@ -28,6 +28,7 @@ const canvas = find<HTMLCanvasElement>('[data-painting] canvas');
 const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
 const tools = document.querySelectorAll<HTMLElement>('[data-needs-engine]');
 const bar = find<HTMLMetaElement>('meta[name=theme-color]');
+const links = document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="#"]');
 const pause = find<HTMLButtonElement>('[data-pause]');
 const upright = matchMedia('(max-aspect-ratio: 1/1)');
 const stillness = matchMedia('(prefers-reduced-motion: reduce)');
@@ -250,6 +251,11 @@ function travel(): void {
   const ink = getComputedStyle(scene).getPropertyValue('--ink').trim();
   root.style.setProperty('--sky', ink);
   bar.content = ink; // Phones colour the bar above the page to match.
+  for (const link of links) {
+    const current = scene.querySelector(link.hash);
+    if (current) link.ariaCurrent = 'location';
+    else link.removeAttribute('aria-current');
+  }
   if (!engine) {
     layer.dataset.place = scene.dataset.place;
     layer.dataset.light = Number(scene.dataset.hour) % 24 >= 20 ? 'night' : 'day';

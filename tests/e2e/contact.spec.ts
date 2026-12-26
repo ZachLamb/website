@@ -51,9 +51,32 @@ test('asks for a whole email address before sending', async ({ page }) => {
   });
   await page.getByLabel('Email').fill('ada@example');
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.getByLabel('Email')).toBeFocused();
+  const email = page.getByLabel('Email');
+  await expect(email).toBeFocused();
+  expect(await email.evaluate((e: HTMLInputElement) => e.validationMessage)).toBe(
+    'Add the whole address, like name@company.com.',
+  );
   expect(sent).toBe(false);
   await page.getByLabel('Email').fill('ada@example.com');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByText('Message sent')).toBeFocused();
+});
+
+test('says which box is only spaces, before sending', async ({ page }) => {
+  let sent = false;
+  await page.route('/api/contact', (route) => {
+    sent = true;
+    return route.fulfill({ json: { success: true } });
+  });
+  const box = page.getByLabel('Message');
+  await box.fill('   ');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(box).toBeFocused();
+  expect(await box.evaluate((e: HTMLTextAreaElement) => e.validationMessage)).toBe(
+    'Write something here first.',
+  );
+  expect(sent).toBe(false);
+  await box.fill('Hello');
   await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.getByText('Message sent')).toBeFocused();
 });
@@ -63,6 +86,7 @@ test('says what to do when the connection drops', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Send message' })).toBeFocused();
   const fallback = await page.locator('[data-contact]').getAttribute('data-failed');
   await expect(page.locator('form [role=status]')).toHaveText(fallback!);
+  await expect(page.locator('form [role=status]')).toHaveAttribute('data-failed', '');
   await expect(page.getByLabel('Message')).toHaveValue('Hello there');
   await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
 });

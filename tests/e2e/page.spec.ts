@@ -17,7 +17,9 @@ for (const viewport of SIZES) {
     for (const locale of LOCALES) {
       test(`${locale} fits, and opens with the name, role and first step`, async ({ page }) => {
         await page.goto(`/${locale}`);
-        await page.locator('details').evaluate((d: HTMLDetailsElement) => (d.open = true));
+        await page
+          .locator('details')
+          .evaluateAll((all: HTMLDetailsElement[]) => all.forEach((d) => (d.open = true)));
         // Less motion hides the painting's controls, but they have to fit too.
         await page
           .locator('[data-needs-engine]')
@@ -203,6 +205,28 @@ test('the menu closes with Escape and gives focus back', async ({ page, browserN
   await expect(menu).toBeFocused();
 });
 
+test('the menu offers the resume and marks the section being read', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/en');
+  const current = page.locator('#menu [aria-current]');
+  await expect(current).toHaveCount(0);
+  await page.locator('#experience').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+  await expect(current).toHaveText('Experience');
+  await page.getByRole('button', { name: /menu/i }).click();
+  await expect(page.locator('#menu').getByRole('link', { name: /resume/i })).toBeVisible();
+});
+
+test('the language menu opens under its button on a wide window', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/en');
+  const button = page.getByRole('button', { name: 'English' });
+  await button.click();
+  const { x, width } = (await button.boundingBox())!;
+  const menu = (await page.locator('#languages').boundingBox())!;
+  expect(menu.x).toBeLessThan(x + width);
+  expect(menu.x + menu.width).toBeGreaterThan(x);
+});
+
 test('choosing a language is remembered', async ({ page, context }) => {
   await page.goto('/en');
   await page.getByRole('button', { name: 'English' }).click();
@@ -342,7 +366,9 @@ for (const width of [320, 393]) {
           range.selectNodeContents(el);
           const { left, right } = range.getBoundingClientRect();
           const box = el.getBoundingClientRect();
-          return left < 0 || right > innerWidth || right > box.right + 1;
+          // The places are a row to swipe on touch screens, so only their own box counts.
+          const swiped = el.closest('.swipe') !== null;
+          return (!swiped && (left < 0 || right > innerWidth)) || right > box.right + 1;
         })
         .map((el) => el.textContent),
     );
@@ -350,7 +376,7 @@ for (const width of [320, 393]) {
     const tops = await page
       .locator('#about dl:last-of-type > div')
       .evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)));
-    if (width > 352) expect(new Set(tops).size).toBe(1); // Longer languages need two rows below that.
+    expect(new Set(tops).size).toBe(2); // Four figures, two by two.
     // "Enchantments" in one piece: two lines at most, for its two words.
     const name = page.locator('[data-choose=enchantments] span');
     const lines = await name.evaluate(

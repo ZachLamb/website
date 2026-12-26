@@ -24,3 +24,6 @@ export const siteConfig = {
 } as const satisfies SiteConfigShape;
 
 export type SiteConfig = typeof siteConfig;
+
+/** The address visitors see: in the contact section, the footer and the privacy policy. */
+export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'you@zachlamb.io';

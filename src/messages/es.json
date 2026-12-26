@@ -42,15 +42,20 @@
         "label": "Industrias"
       },
       {
-        "value": "CSM",
-        "label": "ScrumMaster certificado"
+        "value": "5 s",
+        "label": "Respuesta de la IA, antes 10"
+      },
+      {
+        "value": "+50%",
+        "label": "Valoraciones positivas de la IA"
       },
       {
         "value": "409→10",
         "label": "Elementos de backlog a proyectos"
       }
     ],
-    "personalNote": "Cuando no estoy en mi escritorio, enseño yoga, recorro los senderos de Colorado o intento resolver el debate de las Oreo de una vez por todas."
+    "personalNote": "Cuando no estoy en mi escritorio, enseño yoga, recorro los senderos de Colorado o intento resolver el debate de las Oreo de una vez por todas.",
+    "inEnglish": "Los detalles siguientes, mi historial laboral y las citas están en inglés."
   },
   "footer": {
     "backToTop": "Volver arriba",
@@ -74,7 +79,9 @@
     "orReachOut": "O escríbeme directamente",
     "fallbackError": "Tu mensaje no se envió. Inténtalo de nuevo o escríbeme a la dirección de abajo.",
     "tooMany": "Demasiados mensajes. Por favor, inténtalo de nuevo en 15 minutos.",
-    "messageSent": "¡Mensaje enviado!"
+    "messageSent": "¡Mensaje enviado!",
+    "blank": "Escribe algo aquí primero.",
+    "wholeEmail": "Escribe la dirección completa, como nombre@empresa.com."
   },
   "sections": {
     "experience": "Experiencia",
@@ -91,11 +98,11 @@
   "endorsements": {
     "intro": "Lo que han dicho responsables y compañeros de equipo sobre trabajar conmigo.",
     "viewAllOnLinkedIn": "Ver todas las recomendaciones en LinkedIn",
-    "viewAllOnLinkedInAria": "Ver todas las recomendaciones en LinkedIn (se abre en nueva pestaña)"
+    "viewAllOnLinkedInAria": "Ver todas las recomendaciones en LinkedIn (se abre en nueva pestaña)",
+    "readFull": "Leer la recomendación completa"
   },
   "experience": {
-    "viewFullHistory": "Ver historial completo",
-    "tenureNote": "Mi paso por Sana Benefits y StellarFi terminó en ambos casos por despidos a nivel de toda la empresa."
+    "viewFullHistory": "Ver historial completo"
   },
   "education": {
     "certifications": "Certificaciones y Formación",

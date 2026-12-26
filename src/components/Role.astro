@@ -2,7 +2,7 @@
 import type { ExperienceEntry } from '@/data/experience';
 
 type Props = { role: ExperienceEntry };
-const { company, position, startDate, endDate, description, techStack } = Astro.props.role;
+const { company, position, startDate, endDate, description, techStack, ended } = Astro.props.role;
 ---
 
 <li class="role">
@@ -12,6 +12,7 @@ const { company, position, startDate, endDate, description, techStack } = Astro.
     {position !== company && <span class="font-semibold">{position}</span>}
     <span class="text-mist-dim tabular-nums">
       {startDate} – {endDate}
+      {ended && <span class="block sm:text-right">{ended}</span>}
     </span>
   </p>
   <ul class="mt-4 grid list-disc gap-2 pl-5 marker:text-(--glow)">

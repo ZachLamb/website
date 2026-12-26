@@ -2,6 +2,8 @@ export type Skill = {
   name: string;
   /** Left out for practices, where a count of years says little. */
   years?: number;
+  /** The few to name first, with their years drawn. */
+  main?: true;
 };
 
 export type SkillCategory = {
@@ -32,11 +34,11 @@ export const skillCategories: SkillCategory[] = [
     id: 'frontend',
     name: 'Frontend',
     skills: [
-      { name: 'React', years: 8 },
-      { name: 'TypeScript', years: 4 },
+      { name: 'React', years: 8, main: true },
+      { name: 'TypeScript', years: 4, main: true },
       { name: 'Next.js', years: 2 },
       { name: 'Vue.js', years: 2 },
-      { name: 'GraphQL', years: 2 },
+      { name: 'GraphQL', years: 2, main: true },
       { name: 'Redux', years: 2 },
       { name: 'HTML/CSS', years: 10 },
       { name: 'SASS', years: 3 },
@@ -48,9 +50,9 @@ export const skillCategories: SkillCategory[] = [
     name: 'Backend',
     skills: [
       { name: 'Ruby on Rails', years: 1 },
-      { name: 'Python', years: 3 },
+      { name: 'Python', years: 3, main: true },
       { name: 'Django', years: 2 },
-      { name: 'Node.js', years: 4 },
+      { name: 'Node.js', years: 4, main: true },
     ],
   },
   {
@@ -58,7 +60,7 @@ export const skillCategories: SkillCategory[] = [
     name: 'Tools and infrastructure',
     skills: [
       { name: 'Docker', years: 2 },
-      { name: 'AWS', years: 2 },
+      { name: 'AWS', years: 2, main: true },
       { name: 'Git', years: 10 },
       { name: 'Jest', years: 3 },
       { name: 'Cypress', years: 1 },

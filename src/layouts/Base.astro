@@ -2,7 +2,7 @@
 import '@/styles/global.css';
 import { Font } from 'astro:assets';
 import Analytics from '@vercel/analytics/astro';
-import { siteConfig } from '@/data/site';
+import { contactEmail, siteConfig } from '@/data/site';
 import { socialLinks } from '@/data/social';
 import { defaultLocale, getMessages, localeNames, locales, type Locale } from '@/lib/i18n';
 import { toJsonLd } from '@/lib/json-ld';
@@ -116,6 +116,15 @@ const person = toJsonLd({
               {label}
             </a>
           ))}
+          <a
+            href={siteConfig.links.resume}
+            target="_blank"
+            rel="noopener"
+            aria-label={t.footer.viewResume}
+            class="hidden min-h-11 items-center underline-offset-8 hover:underline xl:flex"
+          >
+            {t.footer.resume}
+          </a>
         </nav>
         {/* The painting moves behind every section, so this stays in reach. Hidden while nothing moves. */}
         {pausable && (
@@ -179,6 +188,14 @@ const person = toJsonLd({
         {sections.map(([id, label]) => (
           <a href={`${home}#${id}`}>{label}</a>
         ))}
+        <a
+          href={siteConfig.links.resume}
+          target="_blank"
+          rel="noopener"
+          aria-label={t.footer.viewResume}
+        >
+          {t.footer.resume}
+        </a>
       </nav>
     </header>
 
@@ -194,6 +211,22 @@ const person = toJsonLd({
         <a class="flex min-h-11 items-center hover:underline" href={home || '#top'}>
           {t.footer.backToTop}
         </a>
+        <a class="flex min-h-11 items-center hover:underline" href={`mailto:${contactEmail}`}>
+          {t.contact.email}
+        </a>
+        {socialLinks
+          .filter(({ icon }) => icon === 'linkedin')
+          .map(({ platform, url }) => (
+            <a
+              class="flex min-h-11 items-center hover:underline"
+              href={url}
+              target="_blank"
+              rel="noopener"
+            >
+              {platform}
+              <span class="sr-only">&nbsp;({t.common.newTab})</span>
+            </a>
+          ))}
         <a
           class="flex min-h-11 items-center hover:underline"
           href={siteConfig.links.resume}

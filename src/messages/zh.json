@@ -42,15 +42,20 @@
         "label": "个行业"
       },
       {
-        "value": "CSM",
-        "label": "认证 ScrumMaster"
+        "value": "5 秒",
+        "label": "AI 响应时间，原为 10 秒"
+      },
+      {
+        "value": "+50%",
+        "label": "AI 回答的好评率"
       },
       {
         "value": "409→10",
         "label": "待办事项整理为项目"
       }
     ],
-    "personalNote": "不在办公桌前时，我会教瑜伽、徒步科罗拉多的步道，或者试图一劳永逸地解决奥利奥之争。"
+    "personalNote": "不在办公桌前时，我会教瑜伽、徒步科罗拉多的步道，或者试图一劳永逸地解决奥利奥之争。",
+    "inEnglish": "以下详情、工作经历和推荐语均为英文。"
   },
   "footer": {
     "backToTop": "返回顶部",
@@ -74,7 +79,9 @@
     "orReachOut": "或直接联系我",
     "fallbackError": "消息未能发送。请重试，或发邮件到下方的地址。",
     "tooMany": "发送次数过多，请在 15 分钟后重试。",
-    "messageSent": "已发送！"
+    "messageSent": "已发送！",
+    "blank": "请先填写此项。",
+    "wholeEmail": "请填写完整的邮箱地址，例如 name@company.com。"
   },
   "sections": {
     "experience": "经历",
@@ -91,11 +98,11 @@
   "endorsements": {
     "intro": "上司和同事对与我共事的评价。",
     "viewAllOnLinkedIn": "在 LinkedIn 上查看全部推荐",
-    "viewAllOnLinkedInAria": "在 LinkedIn 上查看全部推荐（在新标签页中打开）"
+    "viewAllOnLinkedInAria": "在 LinkedIn 上查看全部推荐（在新标签页中打开）",
+    "readFull": "阅读推荐语全文"
   },
   "experience": {
-    "viewFullHistory": "查看完整经历",
-    "tenureNote": "我在 Sana Benefits 和 StellarFi 的任职均因公司范围的裁员而结束。"
+    "viewFullHistory": "查看完整经历"
   },
   "education": {
     "certifications": "认证与培训",

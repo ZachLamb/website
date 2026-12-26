@@ -42,15 +42,20 @@
         "label": "業界"
       },
       {
-        "value": "CSM",
-        "label": "認定スクラムマスター"
+        "value": "5秒",
+        "label": "AIの応答時間（以前は10秒）"
+      },
+      {
+        "value": "+50%",
+        "label": "AIの回答への高評価率"
       },
       {
         "value": "409→10",
         "label": "バックログ項目をプロジェクトに整理"
       }
     ],
-    "personalNote": "デスクを離れているときは、ヨガを教えたり、コロラドのトレイルをハイキングしたり、オレオ論争に決着をつけようとしています。"
+    "personalNote": "デスクを離れているときは、ヨガを教えたり、コロラドのトレイルをハイキングしたり、オレオ論争に決着をつけようとしています。",
+    "inEnglish": "以下の詳細、職務経歴、推薦文は英語で掲載しています。"
   },
   "footer": {
     "backToTop": "トップへ戻る",
@@ -74,7 +79,9 @@
     "orReachOut": "または直接ご連絡ください",
     "fallbackError": "メッセージを送信できませんでした。もう一度お試しいただくか、下記のアドレスまでメールでご連絡ください。",
     "tooMany": "送信回数が多すぎます。15分後にもう一度お試しください。",
-    "messageSent": "送信しました！"
+    "messageSent": "送信しました！",
+    "blank": "先にこの欄を入力してください。",
+    "wholeEmail": "name@company.com のように、アドレス全体を入力してください。"
   },
   "sections": {
     "experience": "経歴",
@@ -91,11 +98,11 @@
   "endorsements": {
     "intro": "上司や同僚が、私との仕事について語ってくれたこと。",
     "viewAllOnLinkedIn": "LinkedInで全ての推薦を見る",
-    "viewAllOnLinkedInAria": "LinkedInで全ての推薦を見る（新しいタブで開く）"
+    "viewAllOnLinkedInAria": "LinkedInで全ての推薦を見る（新しいタブで開く）",
+    "readFull": "推薦文の全文を読む"
   },
   "experience": {
-    "viewFullHistory": "すべての経歴を表示",
-    "tenureNote": "Sana BenefitsとStellarFiでの在籍は、いずれも全社的なレイオフにより終了しました。"
+    "viewFullHistory": "すべての経歴を表示"
   },
   "education": {
     "certifications": "認定資格＆トレーニング",

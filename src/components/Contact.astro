@@ -1,12 +1,11 @@
 ---
-import { siteConfig } from '@/data/site';
+import { contactEmail as email, siteConfig } from '@/data/site';
 import { socialLinks } from '@/data/social';
 import type { Messages } from '@/lib/i18n';
 
 type Props = { t: Messages };
 const { t } = Astro.props;
 const c = t.contact;
-const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'you@zachlamb.io';
 ---
 
 <h2>{c.heading}</h2>
@@ -17,6 +16,8 @@ const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'you@zachlamb.io'
   data-sending={c.sending}
   data-failed={c.fallbackError}
   data-busy={c.tooMany}
+  data-blank={c.blank}
+  data-whole-email={c.wholeEmail}
   hidden
   class="mt-8"
 >
@@ -58,7 +59,7 @@ const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'you@zachlamb.io'
       ></textarea>
     </label>
     <button class="button justify-self-start">{c.send}</button>
-    <p role="status" class="min-h-7 text-lg"></p>
+    <p role="status" class="note min-h-7 text-lg"></p>
   </form>
   <div data-sent hidden>
     <p class="text-3xl font-semibold" tabindex="-1">
