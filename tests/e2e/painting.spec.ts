@@ -159,12 +159,13 @@ test.describe('moves', () => {
     await page.getByRole('button', place('Fitz Roy')).click();
     await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
     await page.waitForTimeout(800);
-    const fitzRoy = await page.screenshot();
+    const beside = { clip: { x: 1000, y: 100, width: 400, height: 400 } }; // The painting without words.
+    const fitzRoy = await page.screenshot(beside);
     const late = page.waitForResponse('**/enchantments/wide.cycz');
     release();
     await (await late).finished();
     await page.waitForTimeout(400);
-    expect(fitzRoy.equals(await page.screenshot())).toBe(true);
+    expect(fitzRoy.equals(await page.screenshot(beside))).toBe(true);
     await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
     await expect(page.getByRole('button', place('Fitz Roy'))).toHaveAttribute(
       'aria-pressed',

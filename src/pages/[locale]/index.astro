@@ -27,25 +27,13 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   {/* One day's walk through three places. Each scene says where it is and what time; painting.ts goes there. */}
   <section id="top" class="scene-top" data-scene data-place="columbine-lake" data-hour="7.5">
     <div class="wrap">
-      <h1 class="name" translate="no">
-        {t.hero.title}
-      </h1>
-      <div class="reflection" aria-hidden="true" translate="no">
-        {Array.from({ length: 15 }, () => (
-          <span>
-            <span>{t.hero.title}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-    <div class="opening-words">
-      <div class="shade" aria-hidden="true"></div>
-      <div class="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-5" data-words>
-        <div>
-          <p class="text-2xl font-semibold sm:text-3xl">{t.hero.subtitle}</p>
-          <p class="mt-1.5 max-w-[36rem] text-lg leading-snug sm:text-xl">{t.hero.lede}</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      {/* A dialog box from a game of the time, in the corner the header leaves free. */}
+      <div class="patch title-card" data-words>
+        <div class="shade" aria-hidden="true"></div>
+        <h1 translate="no">{t.hero.title}</h1>
+        <p class="subheading">{t.hero.subtitle}</p>
+        <p class="line">{t.hero.lede}</p>
+        <div class="choices">
           <a class="button" href="#contact">
             {t.hero.getInTouch}
           </a>
@@ -230,4 +218,8 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   >
     <Contact {t} />
   </Scene>
+
+  <script>
+    import '@/scripts/enter';
+  </script>
 </Base>

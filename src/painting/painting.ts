@@ -280,8 +280,10 @@ async function start(): Promise<void> {
   if (stillness.matches) return; // Asked for while it was loading.
   engine = started;
   drawn = name;
-  arrived = 1; // The still is already there, so it fades in instead.
   measure();
+  // The still breaks into big pixels, and comes back out of them alive, from nearer the peaks.
+  const goal = target();
+  shown = { ...goal, y: goal.y * 0.7, across: goal.across * 0.7 };
 
   // Phones drop the graphics chip's work when a page is in the background. The still takes over.
   // shortcut: it stays still until the page is opened again; start the engine afresh if people notice.

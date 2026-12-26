@@ -302,149 +302,121 @@
   display: none;
 }
 
-/*
- * The opening. The name stands on the water, whatever the window's shape: this is the same sum
- * `object-fit: cover` does for the picture, followed down to the shoreline.
- */
+/* The opening: the painting, and a dialog box in the corner. */
 .scene-top {
-  --high: calc(100lvh - 4rem);
-  --picture: max(var(--high), 100vw * 616 / 1100);
-  --shore: calc((var(--high) - var(--picture)) * 0.1 + var(--picture) * 0.63);
-  --letters: min(25.4vw, 18.2rem);
-
   position: relative;
+  display: grid;
   min-height: calc(100svh - 4rem);
-  padding-top: calc(var(--shore) - var(--letters) * 0.778);
+  align-items: end;
+  padding-block: 1.75rem clamp(0.75rem, 5svh, 3rem);
 }
-@media (max-aspect-ratio: 1/1) {
-  .scene-top {
-    --picture: max(var(--high), 100vw * 800 / 600);
-    --shore: calc(var(--picture) * 0.497);
-    --letters: min(23.4vw, 18.2rem);
-  }
-}
-.name {
-  margin-left: -0.037em;
-  font-family: var(--font-place);
-  font-size: var(--letters);
-  font-weight: 400;
-  line-height: 1;
-  white-space: nowrap;
-  /* One of the letters' own pixels. */
-  text-shadow: 0.037em 0.037em 0 var(--ink);
-}
-/* Fifteen rows of pixels, the height of the capitals, from the shoreline down. */
-.reflection {
+.title-card {
   position: relative;
-  height: calc(var(--letters) * 0.3);
-  margin-top: calc(var(--letters) * -0.222);
-  margin-left: calc(var(--letters) * -0.037);
-  color: #cdeffa;
-  font-family: var(--font-place);
-  font-size: var(--letters);
-  line-height: 1;
-  white-space: nowrap;
-  user-select: none;
-  mask: linear-gradient(#000, rgb(0 0 0 / 0.15));
-}
-.reflection > span {
-  display: block;
-  height: calc(0.3em / 15);
-  overflow: hidden;
-  opacity: 0.6;
-}
-.reflection > span > span {
-  display: block;
-}
-@keyframes ripple {
-  0%,
-  100% {
-    transform: translateX(0);
+  isolation: isolate;
+  max-width: 31rem;
+  margin: 4px;
+  padding: clamp(0.875rem, 3vw, 1.25rem) clamp(1rem, 4vw, 1.5rem) 0.75rem;
+
+  /* The frame, one big pixel thick, with its corners left out. */
+  .shade {
+    mask: none;
+    box-shadow:
+      0 -4px #fff,
+      0 4px #fff,
+      -4px 0 #fff,
+      4px 0 #fff;
   }
-  25% {
-    transform: translateX(0.037em);
+  .shade::before {
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
   }
-  75% {
-    transform: translateX(-0.037em);
+  h1,
+  .subheading {
+    font-family: var(--font-place), var(--font-sans);
+    line-height: 1;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 2.25rem + 2vw, 4rem);
+    font-weight: 400;
+    line-height: 0.9;
+  }
+  .subheading {
+    margin-top: 0.25rem;
+    color: var(--glow);
+    font-size: clamp(1.625rem, 1.5rem + 0.6vw, 2rem);
+  }
+  .line {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.125rem;
+    margin-top: 0.625rem;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .reflection > span > span {
-    animation: ripple 2.4s steps(1) infinite paused;
+
+/* Everything enters in a few hard steps, as it would have at 15 frames a second. */
+@keyframes open {
+  from {
+    clip-path: inset(50% -4px);
   }
-  [data-moving] .reflection > span > span {
-    animation-play-state: running;
+  to {
+    clip-path: inset(-4px);
   }
 }
-.reflection > span:nth-child(1) > span {
-  margin-top: -0.749em;
-  animation-delay: -0s;
+@keyframes type {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+  }
+  to {
+    clip-path: inset(-0.2em -0.2em -0.2em 0);
+  }
 }
-.reflection > span:nth-child(2) > span {
-  margin-top: -0.712em;
-  animation-delay: -0.31s;
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
-.reflection > span:nth-child(3) > span {
-  margin-top: -0.675em;
-  animation-delay: -0.62s;
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
 }
-.reflection > span:nth-child(4) > span {
-  margin-top: -0.638em;
-  animation-delay: -0.93s;
-}
-.reflection > span:nth-child(5) > span {
-  margin-top: -0.601em;
-  animation-delay: -1.24s;
-}
-.reflection > span:nth-child(6) > span {
-  margin-top: -0.564em;
-  animation-delay: -1.55s;
-}
-.reflection > span:nth-child(7) > span {
-  margin-top: -0.527em;
-  animation-delay: -1.86s;
-}
-.reflection > span:nth-child(8) > span {
-  margin-top: -0.49em;
-  animation-delay: -2.17s;
-}
-.reflection > span:nth-child(9) > span {
-  margin-top: -0.453em;
-  animation-delay: -2.48s;
-}
-.reflection > span:nth-child(10) > span {
-  margin-top: -0.416em;
-  animation-delay: -2.79s;
-}
-.reflection > span:nth-child(11) > span {
-  margin-top: -0.379em;
-  animation-delay: -3.1s;
-}
-.reflection > span:nth-child(12) > span {
-  margin-top: -0.342em;
-  animation-delay: -3.41s;
-}
-.reflection > span:nth-child(13) > span {
-  margin-top: -0.305em;
-  animation-delay: -3.72s;
-}
-.reflection > span:nth-child(14) > span {
-  margin-top: -0.267em;
-  animation-delay: -4.03s;
-}
-.reflection > span:nth-child(15) > span {
-  margin-top: -0.23em;
-  animation-delay: -4.34s;
-}
-.opening-words {
-  position: relative;
-  padding-block: 1.75rem var(--ramp);
-}
-.opening-words .shade {
-  top: calc(var(--ramp) * -0.6);
-}
-.opening-words .shade::before {
-  background: color-mix(in srgb, var(--ink) 80%, transparent);
+@media screen and (prefers-reduced-motion: no-preference) {
+  .title-card {
+    .shade {
+      animation: open 0.35s steps(5) backwards;
+    }
+    h1 {
+      animation: type 0.45s steps(9) 0.3s backwards;
+    }
+    .subheading {
+      animation: type 0.5s steps(17) 0.7s backwards;
+    }
+    .line {
+      animation: unroll 0.4s steps(4) 1.15s backwards;
+    }
+    .choices {
+      animation: appear 0.2s steps(3) 1.5s backwards;
+    }
+  }
+  /* Set by enter.ts on what is still below the window, and taken off as it comes in. */
+  [data-enter='waiting'] {
+    opacity: 0;
+  }
+  [data-enter='now'] {
+    animation: appear 0.35s steps(5);
+  }
+  h2[data-enter='now'] {
+    animation: type 0.5s steps(12);
+  }
 }
 
 /* The painting's palette, one swatch for each colour. */

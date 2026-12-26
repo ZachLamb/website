@@ -73,6 +73,47 @@ test('a link to a section from another page stays there once the painting moves'
     .toBeLessThan(100);
 });
 
+for (const viewport of [LAPTOP, PHONE]) {
+  test(`the name sits small in the lower left corner at ${viewport.width} px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/en');
+    const card = (await page.locator('.title-card').boundingBox())!;
+    expect(card.x).toBeLessThan(viewport.width * 0.15);
+    expect(card.y).toBeGreaterThan(viewport.height * 0.4);
+    expect(card.y + card.height).toBeLessThan(viewport.height);
+    const size = await page
+      .locator('h1')
+      .evaluate((h1) => parseFloat(getComputedStyle(h1).fontSize));
+    expect(size).toBeLessThanOrEqual(64);
+  });
+}
+
+test('the opening fits a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto('/de');
+  const action = (await page.locator('#top a[href="#contact"]').boundingBox())!;
+  expect(action.y + action.height).toBeLessThanOrEqual(390);
+});
+
+test('words enter as they are scrolled to, and then stay', async ({ page }) => {
+  await page.goto('/en');
+  const heading = page.locator('#experience h2');
+  await expect(heading).toHaveCSS('opacity', '0');
+  await heading.evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  await expect(heading).toHaveCSS('opacity', '1');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(heading).toHaveCSS('opacity', '1');
+});
+
+test('every word is there at once with less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en');
+  const hidden = await page
+    .locator('[data-enter]')
+    .evaluateAll((all) => all.filter((e) => getComputedStyle(e).opacity !== '1').length);
+  expect(hidden).toBe(0);
+});
+
 test('the menu closes with Escape and gives focus back', async ({ page, browserName }) => {
   await page.setViewportSize(PHONE);
   await page.goto('/en');

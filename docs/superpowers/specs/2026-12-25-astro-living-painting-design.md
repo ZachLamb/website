@@ -4,7 +4,7 @@
 >
 > - There is no paper. The painting fills the window behind every section, and the words sit in shade that breaks up in a Bayer dither where it meets the painting.
 > - Scrolling is one day's walk: morning at Columbine Lake, down into its water, the Enchantments while the seasons turn back through the jobs, Fitz Roy at sunset, then stars. The place, hour, season and camera come from `data-` attributes on each scene; `src/painting/painting.ts` moves between them.
-> - The name stands on the shoreline and is reflected in it.
+> - The name, role and first steps sit in a small dialog box in the lower left corner, like a 1990s game. The box opens and its words type in; the painting breaks into big pixels and comes back moving; each section's words enter once as they are scrolled to (`src/scripts/enter.ts`). None of it runs with reduced motion.
 > - Color Cycle has the live palette, the time of day, and a switch that shows only the colours that cycle.
 > - 409 pixels gather into ten even stacks. The split is for the picture; the real one isn't known.
 > - Pause is in the header, because the painting now moves behind every section.
