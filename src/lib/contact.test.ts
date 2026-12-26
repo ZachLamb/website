@@ -426,21 +426,22 @@ describe('POST /api/contact', () => {
       expect(incrMock).toHaveBeenCalledTimes(1);
     });
 
-    it('fails open and returns 200 when Upstash throws', async () => {
-      incrMock.mockRejectedValueOnce(new Error('upstash down'));
+    it('fails open without logging the visitor when Upstash throws', async () => {
+      const ip = nextTestIp();
+      // Upstash repeats the command, and so the visitor's address, in its errors.
+      incrMock.mockRejectedValueOnce(new Error(`upstash down, command was: rl:contact:${ip}`));
       const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       try {
         const res = await POST(
           makeRequest(
             { name: 'Frodo', email: 'frodo@shire.me', message: 'Hello!' },
-            { 'x-forwarded-for': nextTestIp() },
+            { 'x-forwarded-for': ip },
           ),
         );
         expect(res.status).toBe(200);
-        expect(errorSpy).toHaveBeenCalledWith(
-          expect.stringMatching(/rate-limit/),
-          expect.any(Error),
-        );
+        const logged = errorSpy.mock.calls.flat().map(String).join(' ');
+        expect(logged).toContain('[rate-limit]');
+        expect(logged).not.toContain(ip);
       } finally {
         errorSpy.mockRestore();
       }

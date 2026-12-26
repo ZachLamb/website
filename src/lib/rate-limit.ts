@@ -90,7 +90,9 @@ export async function rateLimit(
       remaining: Math.max(0, max - rawCount),
     };
   } catch (err) {
-    console.error('[rate-limit] redis error, failing open', err);
+    // Only its name: the message repeats the command, which holds the visitor's address.
+    const kind = err instanceof Error ? err.name : typeof err;
+    console.error('[rate-limit] redis error, failing open:', kind);
     return { allowed: true, remaining: max };
   }
 }
