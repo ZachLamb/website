@@ -1,4 +1,5 @@
 ---
+import Place from './Place.astro';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Messages } from '@/lib/i18n';
@@ -29,6 +30,9 @@ const choices = await Promise.all(
 
 {/* The painting itself, to play with. The controls sit beside it, or on a phone below it, so that what they do shows. */}
 <section class="scene scene-projects" data-scene data-place={places[0]!.id} data-hour={24 + HOUR}>
+  {places.map(({ id }) => (
+    <Place {t} {id} />
+  ))}
   <div id="projects" class="veil veil-left veil-upper">
     <div class="shade" aria-hidden="true"></div>
     <div class="wrap">

@@ -137,6 +137,31 @@ for (const width of [320, 390, 430]) {
   });
 }
 
+test('the box is solid, then lets the lake through until it is pointed at or focused', async ({
+  page,
+  browserName,
+}) => {
+  await page.goto('/en');
+  const card = page.locator('.title-card');
+  const opacity = () =>
+    card.locator('.shade').evaluate((shade) => Number(getComputedStyle(shade, '::before').opacity));
+  expect(await opacity()).toBe(1);
+  await expect.poll(opacity, { timeout: 8000 }).toBe(0.5);
+  // Phones have nothing to point with, and Playwright's WebKit on macOS never delivers the mouse.
+  if (
+    browserName !== 'webkit' &&
+    (await page.evaluate(() => matchMedia('(hover: hover)').matches))
+  ) {
+    await card.hover();
+    await expect.poll(opacity).toBe(1);
+    await page.mouse.move(5, 200);
+    await expect.poll(opacity).toBe(0.5);
+  }
+  await page.keyboard.press('Tab'); // So that focus counts as the keyboard's.
+  await card.locator('.button').focus();
+  await expect.poll(opacity).toBe(1);
+});
+
 test('the opening fits a phone held sideways', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto('/de');
@@ -239,10 +264,14 @@ for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
     await page.setViewportSize(viewport);
     await page.goto('/en');
     await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+    // The box at its thinnest.
+    await page.locator('.title-card').evaluate(async (card) => {
+      await Promise.all(card.getAnimations({ subtree: true }).map((a) => a.finished));
+    });
     const show = (opacity: string) =>
       page.evaluate((value) => {
         // The words, but not the shade behind them.
-        const words = '.wrap:not(:has(.shade)), :is(.patch, .role) > :not(.shade)';
+        const words = '.wrap:not(:has(.shade)), :is(.patch, .role) > :not(.shade), .place > p';
         for (const e of document.querySelectorAll<HTMLElement>(words)) e.style.opacity = value;
       }, opacity);
     for (const id of SCENES) {

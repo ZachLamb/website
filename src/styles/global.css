@@ -129,6 +129,7 @@
 
   /* The painting is open between the scenes' words, and beside them on wide screens. */
   .scene {
+    position: relative;
     padding-block: 20svh;
   }
   .veil {
@@ -346,7 +347,19 @@
       4px 0 #fff;
   }
   .shade::before {
-    background: color-mix(in srgb, var(--ink) 92%, transparent);
+    background: var(--ink);
+    /* Solid while it is read, then the lake shows through. Any thinner and the words get hard to read. */
+    opacity: 0.5;
+    transition: opacity 0.25s;
+    animation: thin 5s backwards;
+  }
+  &:has(:focus-visible) .shade::before {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    &:hover .shade::before {
+      opacity: 1;
+    }
   }
   h1,
   .subheading {
@@ -377,6 +390,43 @@
   }
 }
 
+/* A place's name, in the open painting above the scene where it first appears. */
+.place {
+  position: absolute;
+  top: 5svh;
+  left: max(1.25rem, 50vw - 34.75rem);
+  max-width: calc(100% - 2.5rem);
+  background: color-mix(in srgb, var(--ink) 85%, transparent);
+  padding: 0.5rem 0.875rem 0.625rem;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+/* The painting says where it is, so a name is never over another place. */
+.painting[data-place='avalanche-lake'] ~ * [data-at='avalanche-lake'],
+.painting[data-place='columbine-lake'] ~ * [data-at='columbine-lake'],
+.painting[data-place='enchantments'] ~ * [data-at='enchantments'],
+.painting[data-place='fitz-roy'] ~ * [data-at='fitz-roy'] {
+  opacity: 1;
+  visibility: visible;
+}
+.scene-top .place {
+  top: 2.5rem;
+}
+/* Beside the box, over the lake. */
+@media (min-width: 64rem) {
+  .scene-top .place {
+    inset: auto max(1.25rem, 50vw - 34.75rem) clamp(0.75rem, 4vw, 3rem) auto;
+  }
+}
+@media (max-height: 30rem) {
+  .scene-top .place {
+    display: none;
+  }
+}
+
 /* Everything enters in a few hard steps, as it would have at 15 frames a second. */
 @keyframes open {
   from {
@@ -384,6 +434,13 @@
   }
   to {
     clip-path: inset(-4px);
+  }
+}
+/* Ends on whatever the box should be by then, so it stays solid under a pointer. */
+@keyframes thin {
+  0%,
+  80% {
+    opacity: 1;
   }
 }
 @keyframes type {
@@ -459,7 +516,9 @@ input[type='range']::-moz-range-thumb {
 
 /* 409 pixels gather while this stays in view. */
 .scene-proof {
-  height: 260svh;
+  position: relative;
+  height: 280svh;
+  padding-top: 20svh; /* Open painting, as above the other scenes. */
 }
 .stage {
   position: sticky;

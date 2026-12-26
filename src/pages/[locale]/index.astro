@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Painting from '@/components/Painting.astro';
+import Place from '@/components/Place.astro';
 import Work from '@/components/Work.astro';
 import Experience from '@/components/Experience.astro';
 import Contact from '@/components/Contact.astro';
@@ -26,6 +27,7 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
 
   {/* One day's walk through four places, and back to the first. Each scene says where it is and what time; painting.ts goes there. */}
   <section id="top" class="scene-top" data-scene data-place="avalanche-lake" data-hour="6.5">
+    <Place {t} id="avalanche-lake" />
     <div class="wrap">
       {/* A dialog box from a game of the time, in the corner the header leaves free. */}
       <div class="patch title-card" data-words>
@@ -91,6 +93,7 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     viewUpright="0.7 0.44 0.72"
     seasons="3 -0.6"
   >
+    <Place slot="place" {t} id="enchantments" />
     <Experience {t} />
   </Scene>
 
@@ -102,6 +105,7 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     viewUpright="0.6 0.4 0.72"
     side="right"
   >
+    <Place slot="place" {t} id="fitz-roy" />
     <h2>{t.sections.endorsements}</h2>
     <p class="mt-5 text-lg text-mist-dim">{t.endorsements.intro}</p>
     <div class="swipe mt-12 grid gap-12">

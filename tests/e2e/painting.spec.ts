@@ -100,6 +100,30 @@ test.describe('the opening', () => {
   });
 });
 
+test('names each place clear of the words', async ({ page }) => {
+  for (const [width, height] of [
+    [320, 640],
+    [390, 659],
+    [1024, 700],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/de'); // Longer than English.
+    const touching = await page.locator('.place').evaluateAll((all) =>
+      all
+        .filter((place) => {
+          const a = place.getBoundingClientRect();
+          const words = place.parentElement!.querySelector('.title-card, .stage-words, .words')!;
+          const b = words.getBoundingClientRect();
+          const apart = a.bottom <= b.top || a.left >= b.right;
+          return !apart || a.right > innerWidth;
+        })
+        .map((place) => place.textContent),
+    );
+    expect(touching, `${width} by ${height}`).toEqual([]);
+  }
+});
+
 test('ends on a morning, not a night', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en');
@@ -175,6 +199,12 @@ test.describe('moves', () => {
     for (const [id, there] of walk) {
       await page.locator(`#${id}`).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
       await expect(painting(page)).toHaveAttribute('data-place', there!);
+      // Only the name of the place that is showing, wherever on the page it is.
+      const named = page.locator('.place:visible');
+      await expect(named.first()).toHaveAttribute('data-at', there!);
+      await expect
+        .poll(() => named.evaluateAll((all) => new Set(all.map((e) => e.dataset.at)).size))
+        .toBe(1);
     }
   });
 

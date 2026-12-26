@@ -1,8 +1,10 @@
 ---
+import Place from './Place.astro';
 import type { Messages } from '@/lib/i18n';
 
 type Props = { t: Messages };
-const { proof } = Astro.props.t;
+const { t } = Astro.props;
+const { proof } = t;
 ---
 
 {/* 409 pixels gather into ten stacks as the page scrolls; see tally.ts. The words say the same. */}
@@ -14,6 +16,7 @@ const { proof } = Astro.props.t;
   data-view="0.62 0.8 0.6"
   data-view-upright="0.6 0.45 0.85"
 >
+  <Place {t} id="columbine-lake" />
   <div id="proof" class="stage veil-left">
     <canvas data-tally aria-hidden="true"></canvas>
     <div class="stage-words">

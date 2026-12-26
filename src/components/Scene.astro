@@ -43,6 +43,7 @@ const {
   data-from-upright={fromUpright}
   data-seasons={seasons}
 >
+  <slot name="place" />
   <div id={id} class:list={['veil', `veil-${side}`]}>
     <div class="shade" aria-hidden="true"></div>
     <div class="wrap">
