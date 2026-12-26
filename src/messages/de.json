@@ -21,7 +21,7 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "Ich leite ein UI-Engineering-Team, steuere dessen agilen Prozess und entwickle weiterhin selbst Full-Stack-Features.",
+    "lede": "Ich leite das UI-Team bei Circadence und entwickle weiterhin selbst Full-Stack-Features.",
     "getInTouch": "Kontakt aufnehmen",
     "learnMore": "Meine Erfahrung ansehen",
     "mapLegend": "Abschnitte dieser Seite"
@@ -29,7 +29,7 @@
   "about": {
     "heading": "Wie ich führe",
     "body": [
-      "Ich bin Lead UI Developer bei Circadence. Im Alltag heißt das: das UI-Team leiten, unseren agilen Prozess steuern und gemeinsam mit dem Produktteam entscheiden, was wir als Nächstes bauen. Ich programmiere auch weiterhin selbst und bringe neue Features vom React-Frontend bis zur API."
+      "Bei Circadence entwickelt mein Team die Oberfläche von RangeGPT, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich gebe die Richtung im Frontend vor, steuere unseren agilen Prozess und entscheide gemeinsam mit dem Produktteam, was als Nächstes kommt."
     ],
     "stats": [
       {
@@ -53,7 +53,7 @@
   },
   "footer": {
     "backToTop": "Nach oben",
-    "resume": "Lebenslauf",
+    "resume": "Lebenslauf ansehen",
     "viewResume": "Lebenslauf ansehen (öffnet in neuem Tab)",
     "privacy": "Privacy"
   },
@@ -71,7 +71,7 @@
     "successSub": "Deine Nachricht ist unterwegs.",
     "sendAnother": "Noch eine senden",
     "orReachOut": "Oder schreib mir direkt",
-    "fallbackError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "fallbackError": "Deine Nachricht wurde nicht gesendet. Versuche es erneut oder schreib mir an die E-Mail-Adresse unten.",
     "tooMany": "Zu viele Nachrichten. Bitte versuche es in 15 Minuten erneut.",
     "messageSent": "Nachricht gesendet!"
   },
@@ -99,7 +99,7 @@
     "degrees": "Ausbildung"
   },
   "skills": {
-    "intro": "Die Werkzeuge und Praktiken, auf die ich setze — wegerprobt und produktionsreif."
+    "intro": "Werkzeuge, mit denen ich Produkte ausgeliefert habe, und wie lange schon."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -107,16 +107,17 @@
     "lastUpdated": "Last updated: 23 April 2026",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
+      "body": "I collect what you type in the contact form: your name, email address, and message. I also use your IP address briefly to block spam, and count page visits without identifying you."
     },
     "whatICollect": {
       "heading": "What I collect",
       "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "ipAddress": "Your IP address, when you send a message. I use it to limit repeat messages. The count resets after 15 minutes.",
       "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
     },
     "whereItGoes": {
       "heading": "Where it goes",
-      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Your submission is not written to a database."
     },
     "retention": {
       "heading": "How long I keep it",

@@ -1,12 +1,13 @@
-export type SkillWithYears = {
+export type Skill = {
   name: string;
-  years: number;
+  /** Left out for practices, where a count of years says little. */
+  years?: number;
 };
 
 export type SkillCategory = {
   id: string;
   name: string;
-  skills: SkillWithYears[];
+  skills: Skill[];
 };
 
 /**
@@ -18,13 +19,13 @@ export const skillCategories: SkillCategory[] = [
     id: 'practices',
     name: 'Leadership and practices',
     skills: [
-      { name: 'Agile/Scrum', years: 8 },
-      { name: 'Product Management', years: 1 },
-      { name: 'Cross-functional Leadership', years: 1 },
-      { name: 'Product Design', years: 6 },
-      { name: 'UI/UX', years: 10 },
-      { name: 'E2E Testing', years: 2 },
-      { name: 'AI/LLM Integration', years: 1 },
+      { name: 'Agile/Scrum' },
+      { name: 'Product Management' },
+      { name: 'Cross-functional Leadership' },
+      { name: 'Product Design' },
+      { name: 'UI/UX' },
+      { name: 'E2E Testing' },
+      { name: 'AI/LLM Integration' },
     ],
   },
   {

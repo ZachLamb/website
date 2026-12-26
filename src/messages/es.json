@@ -21,7 +21,7 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "Lidero un equipo de ingeniería de UI, dirijo su proceso ágil y sigo entregando funcionalidades full-stack.",
+    "lede": "Lidero el equipo de UI en Circadence y sigo entregando funcionalidades full-stack.",
     "getInTouch": "Contactar",
     "learnMore": "Ver mi experiencia",
     "mapLegend": "Secciones de esta página"
@@ -29,7 +29,7 @@
   "about": {
     "heading": "Cómo lidero",
     "body": [
-      "Soy Lead UI Developer en Circadence. En el día a día, eso significa liderar el equipo de UI, dirigir nuestro proceso ágil y ayudar a producto a decidir qué construimos a continuación. También sigo escribiendo código y llevo las nuevas funcionalidades desde el frontend en React hasta la API."
+      "En Circadence, mi equipo desarrolla la interfaz de RangeGPT, una plataforma de IA que simula ciberataques reales sobre hardware en funcionamiento. Marco la dirección del frontend, dirijo nuestro proceso ágil y ayudo a producto a decidir qué viene después."
     ],
     "stats": [
       {
@@ -53,7 +53,7 @@
   },
   "footer": {
     "backToTop": "Volver arriba",
-    "resume": "Currículum",
+    "resume": "Ver currículum",
     "viewResume": "Ver currículum (se abre en nueva pestaña)",
     "privacy": "Privacy"
   },
@@ -71,7 +71,7 @@
     "successSub": "Tu mensaje está en camino.",
     "sendAnother": "Enviar otro",
     "orReachOut": "O escríbeme directamente",
-    "fallbackError": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "fallbackError": "Tu mensaje no se envió. Inténtalo de nuevo o escríbeme a la dirección de abajo.",
     "tooMany": "Demasiados mensajes. Por favor, inténtalo de nuevo en 15 minutos.",
     "messageSent": "¡Mensaje enviado!"
   },
@@ -99,7 +99,7 @@
     "degrees": "Formación"
   },
   "skills": {
-    "intro": "Las herramientas y prácticas que uso — probadas en el camino y listas para producción."
+    "intro": "Herramientas con las que he entregado productos, y durante cuánto tiempo."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -107,16 +107,17 @@
     "lastUpdated": "Last updated: 23 April 2026",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
+      "body": "I collect what you type in the contact form: your name, email address, and message. I also use your IP address briefly to block spam, and count page visits without identifying you."
     },
     "whatICollect": {
       "heading": "What I collect",
       "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "ipAddress": "Your IP address, when you send a message. I use it to limit repeat messages. The count resets after 15 minutes.",
       "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
     },
     "whereItGoes": {
       "heading": "Where it goes",
-      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Your submission is not written to a database."
     },
     "retention": {
       "heading": "How long I keep it",

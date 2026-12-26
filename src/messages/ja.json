@@ -21,7 +21,7 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "リードUIデベロッパー",
-    "lede": "UIエンジニアリングチームを率い、アジャイルプロセスを運営しながら、自らもフルスタックの機能開発を続けています。",
+    "lede": "CircadenceでUIチームを率いながら、自らもフルスタックの機能開発を続けています。",
     "getInTouch": "お問い合わせ",
     "learnMore": "経歴を見る",
     "mapLegend": "このページのセクション"
@@ -29,7 +29,7 @@
   "about": {
     "heading": "リードの仕方",
     "body": [
-      "CircadenceでリードUIデベロッパーを務めています。日々の仕事は、UIチームを率い、アジャイルプロセスを運営し、次に何を作るかをプロダクトチームと一緒に決めることです。今も自分でコードを書き、新機能をReactのフロントエンドからAPIまで一貫して開発しています。"
+      "Circadenceでは、実機上で本物のサイバー攻撃をシミュレートするAIプラットフォーム「RangeGPT」のUIを、私のチームが開発しています。フロントエンドの方向性を決め、アジャイルプロセスを運営し、次に何を作るかをプロダクトチームと一緒に決めています。"
     ],
     "stats": [
       {
@@ -53,7 +53,7 @@
   },
   "footer": {
     "backToTop": "トップへ戻る",
-    "resume": "履歴書",
+    "resume": "履歴書を見る",
     "viewResume": "履歴書を見る（新しいタブで開く）",
     "privacy": "Privacy"
   },
@@ -71,7 +71,7 @@
     "successSub": "メッセージは送信されました。",
     "sendAnother": "もう一度送る",
     "orReachOut": "または直接ご連絡ください",
-    "fallbackError": "問題が発生しました。もう一度お試しください。",
+    "fallbackError": "メッセージを送信できませんでした。もう一度お試しいただくか、下記のアドレスまでメールでご連絡ください。",
     "tooMany": "送信回数が多すぎます。15分後にもう一度お試しください。",
     "messageSent": "送信しました！"
   },
@@ -99,7 +99,7 @@
     "degrees": "学歴"
   },
   "skills": {
-    "intro": "実践で選ぶツールとプラクティス — 実戦で試され、本番対応済み。"
+    "intro": "実際の開発で使ってきたツールと、その年数です。"
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -107,16 +107,17 @@
     "lastUpdated": "Last updated: 23 April 2026",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
+      "body": "I collect what you type in the contact form: your name, email address, and message. I also use your IP address briefly to block spam, and count page visits without identifying you."
     },
     "whatICollect": {
       "heading": "What I collect",
       "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "ipAddress": "Your IP address, when you send a message. I use it to limit repeat messages. The count resets after 15 minutes.",
       "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
     },
     "whereItGoes": {
       "heading": "Where it goes",
-      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Your submission is not written to a database."
     },
     "retention": {
       "heading": "How long I keep it",

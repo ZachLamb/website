@@ -13,9 +13,15 @@ describe('skillCategories', () => {
       expect(category.skills.length).toBeGreaterThan(0);
       category.skills.forEach((skill) => {
         expect(skill).toHaveProperty('name');
-        expect(skill).toHaveProperty('years');
-        expect(typeof skill.years).toBe('number');
-        expect(skill.years).toBeGreaterThanOrEqual(0);
+      });
+    });
+  });
+
+  it('should give years for tools but not for practices', () => {
+    skillCategories.forEach(({ id, skills }) => {
+      skills.forEach(({ years }) => {
+        if (id === 'practices') expect(years).toBeUndefined();
+        else expect(years).toBeGreaterThan(0);
       });
     });
   });

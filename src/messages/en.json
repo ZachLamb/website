@@ -21,7 +21,7 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "I lead a UI engineering team, run its agile process, and still ship full-stack features.",
+    "lede": "I lead the UI team at Circadence, and I still ship full-stack features.",
     "getInTouch": "Get in touch",
     "learnMore": "See my experience",
     "mapLegend": "Sections on this page"
@@ -29,7 +29,7 @@
   "about": {
     "heading": "How I lead",
     "body": [
-      "I’m the Lead UI Developer at Circadence. Day to day, that means leading the UI team, running our agile process, and helping product decide what we build next. I still write code too, taking new features from the React front end through to the API."
+      "At Circadence, my team builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I set frontend direction, run our agile process, and help product decide what comes next."
     ],
     "stats": [
       {
@@ -53,7 +53,7 @@
   },
   "footer": {
     "backToTop": "Back to top",
-    "resume": "Resume",
+    "resume": "View resume",
     "viewResume": "View resume (opens in new tab)",
     "privacy": "Privacy"
   },
@@ -71,7 +71,7 @@
     "successSub": "Your message is on its way.",
     "sendAnother": "Send another",
     "orReachOut": "Or reach out directly",
-    "fallbackError": "Something went wrong. Please try again.",
+    "fallbackError": "Your message didn’t send. Try again, or email me at the address below.",
     "tooMany": "Too many messages. Please try again in 15 minutes.",
     "messageSent": "Message sent!"
   },
@@ -99,24 +99,25 @@
     "degrees": "Education"
   },
   "skills": {
-    "intro": "The tools I’ve actually shipped with, not the ones I’ve just read about."
+    "intro": "Tools I’ve shipped with, and for how long."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
     "pageDescription": "How I handle information you share with this site — contact form data, analytics, and your rights under EU/UK privacy law.",
-    "lastUpdated": "Last updated: 25 December 2026",
+    "lastUpdated": "Last updated: 26 December 2026",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
+      "body": "I collect what you type in the contact form: your name, email address, and message. I also use your IP address briefly to block spam, and count page visits without identifying you."
     },
     "whatICollect": {
       "heading": "What I collect",
       "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "ipAddress": "Your IP address, when you send a message. I use it to limit repeat messages. The count resets after 15 minutes.",
       "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
     },
     "whereItGoes": {
       "heading": "Where it goes",
-      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Your submission is not written to a database."
     },
     "retention": {
       "heading": "How long I keep it",

@@ -21,7 +21,7 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "UI 开发负责人",
-    "lede": "我带领 UI 工程团队，主持团队的敏捷流程，同时仍在亲手交付全栈功能。",
+    "lede": "我带领 Circadence 的 UI 团队，同时仍在亲手交付全栈功能。",
     "getInTouch": "联系我",
     "learnMore": "查看我的经历",
     "mapLegend": "本页章节"
@@ -29,7 +29,7 @@
   "about": {
     "heading": "我的领导方式",
     "body": [
-      "我是 Circadence 的 UI 开发负责人。日常工作包括带领 UI 团队、主持我们的敏捷流程，并协助产品团队决定接下来做什么。我也仍在写代码，把新功能从 React 前端一路做到 API。"
+      "在 Circadence，我的团队负责开发 RangeGPT 的界面。RangeGPT 是一个在真实硬件上模拟真实网络攻击的 AI 平台。我制定前端方向，主持敏捷流程，并协助产品团队决定接下来做什么。"
     ],
     "stats": [
       {
@@ -53,7 +53,7 @@
   },
   "footer": {
     "backToTop": "返回顶部",
-    "resume": "简历",
+    "resume": "查看简历",
     "viewResume": "查看简历（在新标签页中打开）",
     "privacy": "Privacy"
   },
@@ -71,7 +71,7 @@
     "successSub": "您的消息已在路上。",
     "sendAnother": "再发一条",
     "orReachOut": "或直接联系我",
-    "fallbackError": "出错了，请重试。",
+    "fallbackError": "消息未能发送。请重试，或发邮件到下方的地址。",
     "tooMany": "发送次数过多，请在 15 分钟后重试。",
     "messageSent": "已发送！"
   },
@@ -99,7 +99,7 @@
     "degrees": "教育背景"
   },
   "skills": {
-    "intro": "我常用的工具和实践 —— 经实战验证，可用于生产环境。"
+    "intro": "我在实际项目中用过的工具，以及使用年限。"
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -107,16 +107,17 @@
     "lastUpdated": "Last updated: 23 April 2026",
     "atGlance": {
       "heading": "At a glance",
-      "body": "This site collects the information you submit in the contact form — name, email, message — and nothing else. I don’t run analytics that profile you."
+      "body": "I collect what you type in the contact form: your name, email address, and message. I also use your IP address briefly to block spam, and count page visits without identifying you."
     },
     "whatICollect": {
       "heading": "What I collect",
       "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "ipAddress": "Your IP address, when you send a message. I use it to limit repeat messages. The count resets after 15 minutes.",
       "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
     },
     "whereItGoes": {
       "heading": "Where it goes",
-      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Nothing is written to a database."
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Your submission is not written to a database."
     },
     "retention": {
       "heading": "How long I keep it",

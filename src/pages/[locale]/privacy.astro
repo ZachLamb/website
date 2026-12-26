@@ -12,7 +12,7 @@ export const getStaticPaths = () => locales.map((locale) => ({ params: { locale 
 const locale = Astro.params.locale as Locale;
 const p = getMessages('en').privacy;
 const CONTACT = 'you@zachlamb.io';
-const LAST_UPDATED_ISO = '2026-12-25';
+const LAST_UPDATED_ISO = '2026-12-26';
 ---
 
 <Base
@@ -42,6 +42,7 @@ const LAST_UPDATED_ISO = '2026-12-25';
         <h2 id="privacy-what">{p.whatICollect.heading}</h2>
         <ul>
           <li>{p.whatICollect.contactForm}</li>
+          <li>{p.whatICollect.ipAddress}</li>
           <li>{p.whatICollect.analytics}</li>
         </ul>
       </section>
@@ -70,10 +71,10 @@ const LAST_UPDATED_ISO = '2026-12-25';
         <h2 id="privacy-lawful-basis">Lawful basis</h2>
         <p>
           For the contact form: <strong>legitimate interest</strong> (GDPR Art. 6(1)(f)) —
-          specifically, replying to inbound inquiries you initiated. For aggregate analytics: also{' '}
-          <strong>legitimate interest</strong>, kept minimal and cookieless. If you&apos;d rather
-          not have your message processed, don&apos;t submit the form — there&apos;s no other
-          collection point on this site.
+          specifically, replying to inbound inquiries you initiated. For limiting repeat messages
+          and for aggregate analytics: also <strong>legitimate interest</strong>, kept minimal and
+          cookieless. If you&apos;d rather not have your message processed, don&apos;t submit the
+          form.
         </p>
       </section>
 

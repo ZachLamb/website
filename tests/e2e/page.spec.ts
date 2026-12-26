@@ -183,7 +183,7 @@ test('a missing page says so, and leads home', async ({ page }) => {
     expect(response!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page doesn’t exist');
   }
-  await page.getByRole('link', { name: 'Go to the home page' }).click();
+  await page.getByRole('link', { name: 'Go to home page' }).click();
   await expect(page).toHaveURL(/\/en$/);
 });
 
