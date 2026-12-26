@@ -336,6 +336,13 @@
   max-width: 31rem;
   margin: 4px;
   padding: clamp(0.75rem, 3vw, 1.25rem) clamp(1rem, 4vw, 1.5rem) 0.75rem;
+  text-shadow:
+    0 0 4px var(--ink),
+    0 1px 2px var(--ink); /* For the pale clouds it crosses on the way up. */
+
+  .button {
+    text-shadow: none;
+  }
 
   /* The frame, one big pixel thick, with its corners left out. */
   .shade {
@@ -345,19 +352,19 @@
       0 4px #fff,
       -4px 0 #fff,
       4px 0 #fff;
-  }
-  .shade::before {
-    background: var(--ink);
-    /* Solid while it is read, then the lake shows through. Any thinner and the words get hard to read. */
-    opacity: 0.5;
+    /* Solid while it is read, then the lake shows through box and border alike. Any thinner and the words get hard to read. */
+    opacity: 0.35;
     transition: opacity 0.25s;
     animation: thin 5s backwards;
   }
-  &:has(:focus-visible) .shade::before {
+  .shade::before {
+    background: var(--ink);
+  }
+  &:has(:focus-visible) .shade {
     opacity: 1;
   }
   @media (hover: hover) {
-    &:hover .shade::before {
+    &:hover .shade {
       opacity: 1;
     }
   }
@@ -412,21 +419,6 @@
   opacity: 1;
   visibility: visible;
 }
-.scene-top .place {
-  top: 2.5rem;
-}
-/* Beside the box, over the lake. */
-@media (min-width: 64rem) {
-  .scene-top .place {
-    inset: auto max(1.25rem, 50vw - 34.75rem) clamp(0.75rem, 4vw, 3rem) auto;
-  }
-}
-@media (max-height: 30rem) {
-  .scene-top .place {
-    display: none;
-  }
-}
-
 /* Everything enters in a few hard steps, as it would have at 15 frames a second. */
 @keyframes open {
   from {
@@ -465,7 +457,9 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   /* Only the box draws itself. Its words and buttons are there from the first moment. */
   .title-card .shade {
-    animation: open 0.35s steps(5) backwards;
+    animation:
+      open 0.35s steps(5) backwards,
+      thin 5s backwards;
   }
   /* Set by enter.ts on what is still below the window, and taken off as it comes in. */
   [data-enter='waiting'] {

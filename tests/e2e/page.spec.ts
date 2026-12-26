@@ -144,9 +144,9 @@ test('the box is solid, then lets the lake through until it is pointed at or foc
   await page.goto('/en');
   const card = page.locator('.title-card');
   const opacity = () =>
-    card.locator('.shade').evaluate((shade) => Number(getComputedStyle(shade, '::before').opacity));
+    card.locator('.shade').evaluate((shade) => Number(getComputedStyle(shade).opacity));
   expect(await opacity()).toBe(1);
-  await expect.poll(opacity, { timeout: 8000 }).toBe(0.5);
+  await expect.poll(opacity, { timeout: 8000 }).toBe(0.35);
   // Phones have nothing to point with, and Playwright's WebKit on macOS never delivers the mouse.
   if (
     browserName !== 'webkit' &&
@@ -155,7 +155,7 @@ test('the box is solid, then lets the lake through until it is pointed at or foc
     await card.hover();
     await expect.poll(opacity).toBe(1);
     await page.mouse.move(5, 200);
-    await expect.poll(opacity).toBe(0.5);
+    await expect.poll(opacity).toBe(0.35);
   }
   await page.keyboard.press('Tab'); // So that focus counts as the keyboard's.
   await card.locator('.button').focus();

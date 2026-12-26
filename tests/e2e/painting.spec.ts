@@ -113,10 +113,9 @@ test('names each place clear of the words', async ({ page }) => {
       all
         .filter((place) => {
           const a = place.getBoundingClientRect();
-          const words = place.parentElement!.querySelector('.title-card, .stage-words, .words')!;
+          const words = place.parentElement!.querySelector('.stage-words, .words')!;
           const b = words.getBoundingClientRect();
-          const apart = a.bottom <= b.top || a.left >= b.right;
-          return !apart || a.right > innerWidth;
+          return a.bottom > b.top || a.right > innerWidth;
         })
         .map((place) => place.textContent),
     );
