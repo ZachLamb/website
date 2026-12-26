@@ -287,3 +287,46 @@ for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
     }
   });
 }
+
+for (const width of [320, 393]) {
+  test(`skills, figures and place names are whole on a ${width} px phone`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 659 });
+    await page.goto('/en');
+    const cut = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('#skills dl > div, #about dd, [data-choose] span')]
+        .filter((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const { left, right } = range.getBoundingClientRect();
+          const box = el.getBoundingClientRect();
+          return left < 0 || right > innerWidth || right > box.right + 1;
+        })
+        .map((el) => el.textContent),
+    );
+    expect(cut).toEqual([]);
+    const tops = await page
+      .locator('#about dl:last-of-type > div')
+      .evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)));
+    if (width > 352) expect(new Set(tops).size).toBe(1); // Longer languages need two rows below that.
+    // "Enchantments" in one piece: two lines at most, for its two words.
+    const name = page.locator('[data-choose=enchantments] span');
+    const lines = await name.evaluate(
+      (el) => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
+    );
+    expect(Math.round(lines)).toBeLessThanOrEqual(2);
+  });
+}
+
+test('the shade behind a job is there before its words are', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 659 });
+  await page.goto('/en');
+  const role = page.locator('.role').first();
+  await expect(role.locator('h3')).toHaveCSS('opacity', '0');
+  await expect(role).toHaveCSS('opacity', '1');
+});
+
+test("the browser's own bar takes the header's colour", async ({ page }) => {
+  await page.goto('/en');
+  await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#070f24');
+});

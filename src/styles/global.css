@@ -91,7 +91,8 @@
     font-weight: 700;
     line-height: 1.15;
   }
-  p {
+  p,
+  li {
     text-wrap: pretty;
   }
   a,
@@ -117,6 +118,7 @@
   }
 }
 
+/* Hover styles are only for real pointers: on a touch screen they would stay after a tap. */
 @layer components {
   .wrap {
     width: 100%;
@@ -206,9 +208,11 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
   }
-  .link:hover {
-    color: var(--glow);
-    text-decoration-thickness: 3px;
+  @media (hover: hover) {
+    .link:hover {
+      color: var(--glow);
+      text-decoration-thickness: 3px;
+    }
   }
   /* Corners one big pixel deep, like a button in a game of the time. */
   .button {
@@ -228,8 +232,10 @@
     color: #0a1630;
     font-weight: 650;
   }
-  .button:hover {
-    --face: var(--glow);
+  @media (hover: hover) {
+    .button:hover {
+      --face: var(--glow);
+    }
   }
   .button:active {
     transform: translateY(2px);
@@ -245,8 +251,10 @@
     --face: #31486a;
     color: #fff;
   }
-  .button-quiet:hover {
-    --face: #436090;
+  @media (hover: hover) {
+    .button-quiet:hover {
+      --face: #436090;
+    }
   }
   .button-quiet[aria-pressed='true'] {
     --face: var(--glow);
@@ -268,8 +276,10 @@
     color: #9fb0c4;
     opacity: 1;
   }
-  .field:hover {
-    border-color: #fff;
+  @media (hover: hover) {
+    .field:hover {
+      border-color: #fff;
+    }
   }
   .figure {
     display: block;
@@ -294,8 +304,10 @@
   content: '';
 }
 
-.pause:hover {
-  color: var(--glow);
+@media (hover: hover) {
+  .pause:hover {
+    color: var(--glow);
+  }
 }
 .pause:not([data-paused]) .is-play,
 .pause[data-paused] .is-pause {
@@ -354,7 +366,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 1.125rem;
-    margin-top: 0.625rem;
+    margin-top: clamp(0.625rem, 2.5svh, 1rem);
   }
 }
 
@@ -445,8 +457,10 @@ input[type='range']::-moz-range-thumb {
   border-radius: 0;
   background: #fff;
 }
-input[type='range']:hover::-webkit-slider-thumb {
-  background: var(--glow);
+@media (hover: hover) {
+  input[type='range']:hover::-webkit-slider-thumb {
+    background: var(--glow);
+  }
 }
 
 /* 409 pixels gather while this stays in view. */
@@ -616,9 +630,11 @@ input[type='range']:hover::-webkit-slider-thumb {
   align-items: center;
   padding-inline: 1.25rem;
 }
-.menu a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+@media (hover: hover) {
+  .menu a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
 }
 
 .policy {
@@ -658,8 +674,10 @@ input[type='range']:hover::-webkit-slider-thumb {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
-  a:hover {
-    text-decoration-thickness: 3px;
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
   }
 }
 

@@ -25,6 +25,7 @@ const layer = find<HTMLElement>('[data-painting]');
 const canvas = find<HTMLCanvasElement>('[data-painting] canvas');
 const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
 const tools = document.querySelectorAll<HTMLElement>('[data-needs-engine]');
+const bar = find<HTMLMetaElement>('meta[name=theme-color]');
 const pause = find<HTMLButtonElement>('[data-pause]');
 const upright = matchMedia('(max-aspect-ratio: 1/1)');
 const stillness = matchMedia('(prefers-reduced-motion: reduce)');
@@ -243,7 +244,9 @@ function giveUp(error: unknown): void {
 /** What changes with the scene in words, colour and stills. The engine sees to the painting itself. */
 function travel(): void {
   const { scene, index } = spot;
-  root.style.setProperty('--sky', getComputedStyle(scene).getPropertyValue('--ink'));
+  const ink = getComputedStyle(scene).getPropertyValue('--ink').trim();
+  root.style.setProperty('--sky', ink);
+  bar.content = ink; // Phones colour the bar above the page to match.
   if (!engine) {
     layer.dataset.place = scene.dataset.place;
     layer.dataset.light = Number(scene.dataset.hour) >= 20 ? 'night' : 'day';

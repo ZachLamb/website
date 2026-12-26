@@ -1,6 +1,6 @@
 /** The words of each section enter once, as they come into the window. Without this script they are simply there. */
 const words = document.querySelectorAll<HTMLElement>(
-  '[data-scene] h2, .words > :not(h2, ol, .patch), .role, .patch:not(.title-card) > :not(h2, .shade)',
+  '[data-scene] h2, .words > :not(h2, ol, .patch), .role > :not(.shade), .patch:not(.title-card) > :not(h2, .shade)',
 );
 
 const observer = new IntersectionObserver(

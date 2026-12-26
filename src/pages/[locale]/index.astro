@@ -65,11 +65,11 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
         </div>
       ))}
     </dl>
-    <dl class="mt-12 flex flex-wrap gap-x-12 gap-y-6">
+    <dl class="mt-12 grid grid-cols-[repeat(3,auto)] justify-between gap-x-4 gap-y-6 max-[22rem]:flex max-[22rem]:flex-wrap max-[22rem]:justify-start max-[22rem]:gap-x-8 sm:flex sm:justify-start sm:gap-x-12">
       {stats.map(({ value, label }) => (
-        <div class="flex flex-col-reverse">
+        <div class="flex flex-col-reverse justify-end">
           <dt class="mt-1 text-mist-dim">{label}</dt>
-          <dd class="font-place text-6xl leading-[0.8]">{value}</dd>
+          <dd class="font-place text-5xl leading-[0.8] sm:text-6xl">{value}</dd>
         </div>
       ))}
     </dl>
@@ -109,7 +109,8 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
           <blockquote
             lang="en"
             class:list={[
-              i === 0 ? 'text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug' : 'text-lg',
+              'text-lg',
+              i === 0 && 'lg:text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] lg:leading-snug',
             ]}
           >
             “{quote}”
@@ -145,7 +146,7 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   >
     <h2>{t.sections.skills}</h2>
     <p class="mt-5 max-w-[40rem] text-lg text-mist-dim">{t.skills.intro}</p>
-    <div class="swipe mt-12 grid gap-x-16 gap-y-14 md:grid-cols-2">
+    <div class="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
       {skillCategories.map(({ name, skills }) => (
         <div>
           <h3 lang="en" class="text-xl font-semibold">

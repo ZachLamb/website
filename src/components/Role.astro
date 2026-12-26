@@ -8,7 +8,7 @@ const { company, position, startDate, endDate, description, techStack } = Astro.
 <li class="role">
   <div class="shade" aria-hidden="true"></div>
   <h3 class="font-place text-[2.5rem] leading-none text-(--glow)">{company}</h3>
-  <p class="mt-2 flex flex-wrap justify-between gap-x-6 text-lg">
+  <p class="mt-2 flex flex-col text-lg sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-6">
     {position !== company && <span class="font-semibold">{position}</span>}
     <span class="text-mist-dim tabular-nums">
       {startDate} – {endDate}
