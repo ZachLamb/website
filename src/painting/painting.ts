@@ -9,6 +9,8 @@ const SIZES: Record<Shape, [number, number]> = { wide: [1100, 616], upright: [60
 /** Seconds for a place to break up into big pixels, and for the next to come out of them. */
 const LEAVE = 0.35;
 const ARRIVE = 1.1;
+/** Milliseconds before a picture that failed to load may be asked for again. */
+const RETRY = 5000;
 
 type Look = { x: number; y: number; across: number; hour: number; season: number };
 
@@ -212,7 +214,7 @@ function fetchScene(name: string): Promise<Uint8Array> {
       wake(); // While paused, nothing else would draw it.
     },
     // Not at once, or a lost connection would be asked sixty times a second.
-    () => setTimeout(() => files.delete(name), 5000),
+    () => setTimeout(() => files.delete(name), RETRY),
   );
   return arriving;
 }
@@ -279,7 +281,11 @@ async function start(): Promise<void> {
   ]);
   await init({ module_or_path: fetch(wasm) });
   const name = `${spot.scene.dataset.place}/${shape()}`;
-  const scene = await fetchScene(name);
+  const scene = await fetchScene(name).catch(async (error: unknown) => {
+    warn(error);
+    await new Promise((resolve) => setTimeout(resolve, RETRY + 100));
+    return fetchScene(name);
+  });
 
   fit();
   const started = await Engine.create(canvas, scene, ...optionsFor(name));

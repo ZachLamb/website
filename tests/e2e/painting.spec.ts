@@ -231,6 +231,16 @@ test.describe('moves', () => {
     await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
   });
 
+  test('after a second try, when the first picture fails to load', async ({ page }) => {
+    let asked = 0;
+    await page.route('**/columbine-lake/*.cycz', (route) =>
+      ++asked === 1 ? route.abort() : route.continue(),
+    );
+    await page.reload();
+    await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+    expect(asked).toBe(2);
+  });
+
   test('to the upright picture on a narrow window, in the same place', async ({ page }) => {
     await page.getByRole('button', place('Fitz Roy')).click();
     await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
