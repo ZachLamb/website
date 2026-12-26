@@ -18,6 +18,10 @@ for (const viewport of SIZES) {
       test(`${locale} fits, and opens with the name, role and first step`, async ({ page }) => {
         await page.goto(`/${locale}`);
         await page.locator('details').evaluate((d: HTMLDetailsElement) => (d.open = true));
+        // Less motion hides the painting's controls, but they have to fit too.
+        await page
+          .locator('[data-needs-engine]')
+          .evaluateAll((all: HTMLElement[]) => all.forEach((e) => (e.hidden = false)));
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
           viewport.width,
         );
@@ -44,6 +48,37 @@ for (const viewport of SIZES) {
     });
   });
 }
+
+test('header links stay on one line where the full menu begins', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 700 });
+  for (const locale of LOCALES) {
+    await page.goto(`/${locale}`);
+    const heights = await page
+      .locator('header nav:not([popover]) a')
+      .evaluateAll((all) => all.map((link) => link.getBoundingClientRect().height));
+    expect(Math.max(...heights), locale).toBeLessThanOrEqual(45);
+  }
+});
+
+test('the backlog section is never cut off while it is held in view', async ({ page }) => {
+  for (const [width, height] of [
+    [320, 568],
+    [375, 553],
+    [844, 390],
+    [1024, 700],
+    [1366, 650],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    for (const locale of LOCALES) {
+      await page.goto(`/${locale}`);
+      const room = await page.locator('.stage').evaluate((stage) => {
+        const top = stage.querySelector('h2')!.getBoundingClientRect().top;
+        return top - stage.getBoundingClientRect().top;
+      });
+      expect(room, `${locale} at ${width} by ${height}`).toBeGreaterThanOrEqual(0);
+    }
+  }
+});
 
 test('has one h1 and skips no heading level', async ({ page }) => {
   for (const path of ['/en', '/en/privacy']) {

@@ -16,7 +16,7 @@ export type SkillCategory = {
 export const skillCategories: SkillCategory[] = [
   {
     id: 'practices',
-    name: 'Leadership & Practices',
+    name: 'Leadership and practices',
     skills: [
       { name: 'Agile/Scrum', years: 8 },
       { name: 'Product Management', years: 1 },
@@ -54,7 +54,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'tools-infrastructure',
-    name: 'Tools & Infrastructure',
+    name: 'Tools and infrastructure',
     skills: [
       { name: 'Docker', years: 2 },
       { name: 'AWS', years: 2 },

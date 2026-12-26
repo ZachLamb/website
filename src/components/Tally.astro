@@ -19,18 +19,20 @@ const { proof } = Astro.props.t;
     <div class="stage-words">
       <div class="shade" aria-hidden="true"></div>
       <div class="wrap">
-        <h2 class="max-w-[33rem] lg:text-[5.25rem]">{proof.heading}</h2>
-        <div class="mt-6 grid grid-cols-[auto_minmax(0,max-content)] items-start justify-start gap-x-8 sm:gap-x-14">
+        <h2 class="max-w-[33rem]">{proof.heading}</h2>
+        <div class="mt-6 grid max-w-[33rem] grid-cols-[auto_minmax(0,max-content)] items-start justify-start gap-x-8 sm:gap-x-14">
           <p>
-            <strong class="figure text-[clamp(6rem,15vw,13rem)]">409</strong>
+            <strong class="figure text-[clamp(6rem,min(15vw,28svh),13rem)]">409</strong>
             <span class="mt-4 block text-xl">{proof.before}</span>
           </p>
           <p>
-            <strong class="figure text-[clamp(6rem,15vw,13rem)] text-(--glow)">10</strong>
+            <strong class="figure text-[clamp(6rem,min(15vw,28svh),13rem)] text-(--glow)">
+              10
+            </strong>
             <span class="mt-4 block text-xl">{proof.after}</span>
           </p>
         </div>
-        <p class="mt-7 max-w-[38rem] text-lg">{proof.caption}</p>
+        <p class="mt-7 max-w-[33rem] text-lg">{proof.caption}</p>
       </div>
     </div>
   </div>

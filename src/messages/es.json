@@ -11,7 +11,6 @@
   "nav": {
     "trailGuide": "Cómo lidero",
     "trailLog": "Experiencia",
-    "selectedWork": "Trabajos Destacados",
     "recommendations": "Lo que dicen",
     "gear": "Herramientas",
     "contact": "Contacto",
@@ -35,7 +34,7 @@
     "stats": [
       {
         "value": "10+",
-        "label": "Años Construyendo"
+        "label": "Años construyendo"
       },
       {
         "value": "5",
@@ -43,7 +42,7 @@
       },
       {
         "value": "CSM",
-        "label": "ScrumMaster Certificado"
+        "label": "ScrumMaster certificado"
       },
       {
         "value": "409→10",
@@ -77,7 +76,6 @@
   },
   "sections": {
     "experience": "Experiencia",
-    "projects": "Trabajos Destacados",
     "endorsements": "Lo que dicen",
     "skills": "Herramientas y credenciales"
   },
@@ -143,7 +141,7 @@
     }
   },
   "proof": {
-    "heading": "Antes y después",
+    "heading": "Backlog en orden",
     "before": "elementos del backlog",
     "after": "proyectos estructurados en Linear",
     "caption": "En Circadence consolidé el backlog en diez proyectos de Linear y establecí la primera cadencia de sprints y retrospectivas fiable del equipo."

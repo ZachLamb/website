@@ -15,7 +15,7 @@ test('sends the message, says so, and offers another', async ({ page }) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
     await route.fulfill({ json: { success: true } });
   });
-  await page.getByRole('button', { name: 'Send Message' }).click();
+  await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.locator('form button')).toBeDisabled();
   await expect(page.getByText('Message sent')).toBeFocused();
   expect(sent).toEqual({ name: 'Ada', email: 'ada@example.com', message: 'Hello there' });
@@ -29,10 +29,10 @@ test("shows the server's reason and keeps what was typed", async ({ page }) => {
   await page.route('/api/contact', (route) =>
     route.fulfill({ status: 429, json: { error: 'Too many <b>requests</b>' } }),
   );
-  await page.getByRole('button', { name: 'Send Message' }).click();
+  await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.locator('form [role=status]')).toHaveText('Too many <b>requests</b>');
   await expect(page.getByLabel('Message')).toHaveValue('Hello there');
-  await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
 });
 
 test('asks for a whole email address before sending', async ({ page }) => {
@@ -42,21 +42,21 @@ test('asks for a whole email address before sending', async ({ page }) => {
     return route.fulfill({ json: { success: true } });
   });
   await page.getByLabel('Email').fill('ada@example');
-  await page.getByRole('button', { name: 'Send Message' }).click();
+  await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.getByLabel('Email')).toBeFocused();
   expect(sent).toBe(false);
   await page.getByLabel('Email').fill('ada@example.com');
-  await page.getByRole('button', { name: 'Send Message' }).click();
+  await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.getByText('Message sent')).toBeFocused();
 });
 
 test('says what to do when the connection drops', async ({ page }) => {
-  await page.getByRole('button', { name: 'Send Message' }).click();
-  await expect(page.getByRole('button', { name: 'Send Message' })).toBeFocused();
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeFocused();
   const fallback = await page.locator('[data-contact]').getAttribute('data-failed');
   await expect(page.locator('form [role=status]')).toHaveText(fallback!);
   await expect(page.getByLabel('Message')).toHaveValue('Hello there');
-  await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
 });
 
 test.describe('without scripts', () => {

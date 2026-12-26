@@ -127,7 +127,7 @@
 
   /* The painting is open between the scenes' words, and beside them on wide screens. */
   .scene {
-    padding-block: 30svh;
+    padding-block: 20svh;
   }
   .veil {
     position: relative;
@@ -463,7 +463,7 @@ input[type='range']:hover::-webkit-slider-thumb {
 .stage-words {
   position: relative;
   width: 100%;
-  padding-block: calc(var(--ramp) * 0.9) calc(var(--ramp) * 0.8);
+  padding-block: calc(var(--ramp) * 0.9) var(--ramp);
 }
 @media (min-width: 64rem) {
   .stage-words {
@@ -480,7 +480,12 @@ input[type='range']:hover::-webkit-slider-thumb {
 .stage .wrap {
   position: relative;
 }
-@media (prefers-reduced-motion: reduce) {
+/* One line, so all of it fits in the window while it is held there. */
+.stage h2:not(:lang(ja), :lang(zh)) {
+  font-size: min(11.5vw, 4.25rem);
+}
+/* Not held still in windows too small for all of it: phones held sideways, and the narrowest ones. */
+@media (prefers-reduced-motion: reduce), (max-height: 30rem), (max-width: 22rem) {
   .scene-proof {
     height: auto;
   }

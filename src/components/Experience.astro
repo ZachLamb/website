@@ -1,6 +1,7 @@
 ---
 import Role from './Role.astro';
 import { experiences } from '@/data/experience';
+import { siteConfig } from '@/data/site';
 import type { Messages } from '@/lib/i18n';
 
 type Props = { t: Messages };
@@ -29,4 +30,13 @@ const earlier = experiences.filter((role) => !role.featured);
       ))}
     </ol>
   </details>
+  <a
+    class="link mt-2 inline-flex min-h-11 items-center font-semibold"
+    href={siteConfig.links.resume}
+    target="_blank"
+    rel="noopener"
+    aria-label={t.footer.viewResume}
+  >
+    {t.footer.resume}
+  </a>
 </div>

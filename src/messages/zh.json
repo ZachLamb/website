@@ -11,7 +11,6 @@
   "nav": {
     "trailGuide": "我的领导方式",
     "trailLog": "经历",
-    "selectedWork": "精选作品",
     "recommendations": "推荐语",
     "gear": "工具",
     "contact": "联系",
@@ -77,7 +76,6 @@
   },
   "sections": {
     "experience": "经历",
-    "projects": "精选作品",
     "endorsements": "推荐语",
     "skills": "工具与资质"
   },
@@ -143,7 +141,7 @@
     }
   },
   "proof": {
-    "heading": "前后对比",
+    "heading": "整理待办事项",
     "before": "个待办事项",
     "after": "个 Linear 结构化项目",
     "caption": "在 Circadence，我把待办事项整合为十个 Linear 项目，并为团队建立了第一个稳定的冲刺节奏和回顾会。"

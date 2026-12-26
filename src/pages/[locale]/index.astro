@@ -184,7 +184,10 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
               {degree}
               {field && `, ${field}`}
               <span class="block text-mist-dim tabular-nums">
-                {institution}, {startYear}–{endYear}
+                {institution},{' '}
+                <span class="whitespace-nowrap">
+                  {startYear}–{endYear}
+                </span>
               </span>
             </li>
           ))}

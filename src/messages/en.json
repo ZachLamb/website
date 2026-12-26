@@ -11,7 +11,6 @@
   "nav": {
     "trailGuide": "How I lead",
     "trailLog": "Experience",
-    "selectedWork": "Selected Work",
     "recommendations": "Kind words",
     "gear": "Toolkit",
     "contact": "Contact",
@@ -23,8 +22,8 @@
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
     "lede": "I lead a UI engineering team, run its agile process, and still ship full-stack features.",
-    "getInTouch": "Get in Touch",
-    "learnMore": "See My Experience",
+    "getInTouch": "Get in touch",
+    "learnMore": "See my experience",
     "mapLegend": "Sections on this page"
   },
   "about": {
@@ -35,7 +34,7 @@
     "stats": [
       {
         "value": "10+",
-        "label": "Years Building"
+        "label": "Years building"
       },
       {
         "value": "5",
@@ -47,7 +46,7 @@
       },
       {
         "value": "409→10",
-        "label": "Backlog Items to Projects"
+        "label": "Backlog items to projects"
       }
     ],
     "personalNote": "When I’m not at my desk, I’m teaching yoga, hiking Colorado’s trails, or trying to settle the Oreo debate once and for all."
@@ -59,7 +58,7 @@
     "privacy": "Privacy"
   },
   "contact": {
-    "heading": "Get in Touch",
+    "heading": "Get in touch",
     "intro": "Have a role, a project, or a question about leading frontend teams? Send a note. I usually reply within a day.",
     "name": "Name",
     "email": "Email",
@@ -67,7 +66,7 @@
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@example.com",
     "messagePlaceholder": "What’s on your mind?",
-    "send": "Send Message",
+    "send": "Send message",
     "sending": "Sending…",
     "successSub": "Your message is on its way.",
     "sendAnother": "Send another",
@@ -77,7 +76,6 @@
   },
   "sections": {
     "experience": "Experience",
-    "projects": "Selected Work",
     "endorsements": "Kind words",
     "skills": "Toolkit and credentials"
   },
@@ -96,7 +94,7 @@
     "tenureNote": "My time at Sana Benefits and StellarFi both ended in company-wide layoffs."
   },
   "education": {
-    "certifications": "Certifications & Training",
+    "certifications": "Certifications and training",
     "degrees": "Education"
   },
   "skills": {
@@ -143,7 +141,7 @@
     }
   },
   "proof": {
-    "heading": "Before and after",
+    "heading": "Sorting the backlog",
     "before": "backlog items",
     "after": "structured projects in Linear",
     "caption": "At Circadence I consolidated the backlog into ten Linear projects and set up the team’s first reliable sprint cadence and retros."

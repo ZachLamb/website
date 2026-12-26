@@ -11,7 +11,6 @@
   "nav": {
     "trailGuide": "リードの仕方",
     "trailLog": "経歴",
-    "selectedWork": "選りすぐりの仕事",
     "recommendations": "推薦の言葉",
     "gear": "ツール",
     "contact": "お問い合わせ",
@@ -77,7 +76,6 @@
   },
   "sections": {
     "experience": "経歴",
-    "projects": "選りすぐりの仕事",
     "endorsements": "推薦の言葉",
     "skills": "ツールと資格"
   },
@@ -143,7 +141,7 @@
     }
   },
   "proof": {
-    "heading": "ビフォー・アフター",
+    "heading": "バックログの整理",
     "before": "件のバックログ項目",
     "after": "件の Linear プロジェクト",
     "caption": "Circadence ではバックログを 10 件の Linear プロジェクトに整理し、チーム初の安定したスプリントとレトロスペクティブのリズムを作りました。"

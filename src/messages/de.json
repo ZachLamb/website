@@ -11,7 +11,6 @@
   "nav": {
     "trailGuide": "Wie ich führe",
     "trailLog": "Erfahrung",
-    "selectedWork": "Ausgewählte Arbeiten",
     "recommendations": "Stimmen",
     "gear": "Werkzeuge",
     "contact": "Kontakt",
@@ -77,7 +76,6 @@
   },
   "sections": {
     "experience": "Erfahrung",
-    "projects": "Ausgewählte Arbeiten",
     "endorsements": "Stimmen",
     "skills": "Werkzeuge und Nachweise"
   },
@@ -143,7 +141,7 @@
     }
   },
   "proof": {
-    "heading": "Vorher und nachher",
+    "heading": "Backlog aufgeräumt",
     "before": "Backlog-Einträge",
     "after": "strukturierte Projekte in Linear",
     "caption": "Bei Circadence habe ich das Backlog in zehn Linear-Projekte überführt und den ersten verlässlichen Sprint-Rhythmus mit Retros im Team etabliert."

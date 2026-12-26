@@ -20,12 +20,12 @@ describe('skillCategories', () => {
     });
   });
 
-  it('should include Frontend, Backend, Tools & Infrastructure, and Leadership & Practices', () => {
+  it('should include Frontend, Backend, Tools and infrastructure, and Leadership and practices', () => {
     const names = skillCategories.map((c) => c.name);
     expect(names).toContain('Frontend');
     expect(names).toContain('Backend');
-    expect(names).toContain('Tools & Infrastructure');
-    expect(names).toContain('Leadership & Practices');
+    expect(names).toContain('Tools and infrastructure');
+    expect(names).toContain('Leadership and practices');
   });
 
   it('Frontend should include React and TypeScript', () => {
