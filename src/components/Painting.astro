@@ -9,7 +9,8 @@ const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/places/*
 const still = (id: string, shape: string, light: string) =>
   getImage({
     src: files[`/src/assets/places/${id}-${shape}-${light}.jpg`]!.default,
-    format: 'webp',
+    format: 'avif',
+    quality: 60, // Looks the same as WebP at 80, and is a quarter smaller.
   });
 
 const stills = await Promise.all(

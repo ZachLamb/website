@@ -125,6 +125,22 @@ test.describe('moves', () => {
     }
   });
 
+  test('without fetching the stills it covers', async ({ page }) => {
+    const stills: string[] = [];
+    page.on('request', (request) => {
+      if (/-(wide|upright)-(day|night)\./.test(request.url())) stills.push(request.url());
+    });
+    await page.locator('#contact').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+    await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
+    await page.waitForTimeout(500);
+    // The small pictures on the buttons come from the same files, but are 320 wide.
+    const covered = await page
+      .locator('[data-still="fitz-roy"] img, [data-still="fitz-roy"] source')
+      .evaluateAll((all) => all.map((e) => (e.getAttribute('src') ?? e.getAttribute('srcset'))!));
+    expect(covered.length).toBeGreaterThan(0);
+    expect(stills.filter((url) => covered.includes(new URL(url).pathname))).toEqual([]);
+  });
+
   test('with the time of day, and can show only the colors that cycle', async ({ page }) => {
     await page.getByRole('button', place('Pause')).click();
     const clock = page.getByRole('slider', { name: 'Time of day' });

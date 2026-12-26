@@ -570,9 +570,15 @@ input[type='range']:hover::-webkit-slider-thumb {
     --focus: 40% 0%;
   }
 }
-.painting[data-place='columbine-lake'] [data-still='columbine-lake'][data-light='day'],
-.painting[data-place='enchantments'] [data-still='enchantments'][data-light='day'],
-.painting[data-place='fitz-roy'] [data-still='fitz-roy'][data-light='day'] {
+.painting[data-state='still'][data-place='columbine-lake']
+  [data-still='columbine-lake'][data-light='day'],
+.painting[data-state='still'][data-place='enchantments']
+  [data-still='enchantments'][data-light='day'],
+.painting[data-state='still'][data-place='fitz-roy'] [data-still='fitz-roy'][data-light='day'] {
+  display: block;
+}
+/* The still that the moving painting fades in over. The others are never fetched. */
+.painting [data-under] {
   display: block;
 }
 /* The night picture is only fetched when it is about to be needed. */

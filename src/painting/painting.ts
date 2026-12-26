@@ -156,6 +156,12 @@ function wake(): void {
 }
 
 function setState(state: 'still' | 'moving'): void {
+  for (const still of layer.querySelectorAll('picture')) {
+    still.toggleAttribute(
+      'data-under',
+      state === 'moving' && getComputedStyle(still).display !== 'none',
+    );
+  }
   layer.dataset.state = state;
   root.toggleAttribute('data-moving', state === 'moving' && playing);
   for (const tool of tools) {

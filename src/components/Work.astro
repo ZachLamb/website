@@ -19,7 +19,8 @@ const choices = await Promise.all(
     small: await getImage({
       src: files[`/src/assets/places/${place.id}-wide-day.jpg`]!.default,
       width: 320,
-      format: 'webp',
+      format: 'avif',
+      quality: 60,
     }),
   })),
 );

@@ -7,7 +7,6 @@ interface SiteConfigShape {
   title: string;
   description: string;
   url: string;
-  ogImage: string;
   availability: string | null;
   links: SiteLinks;
 }
@@ -18,7 +17,6 @@ export const siteConfig = {
   description:
     'Lead UI Developer at Circadence. I lead the UI engineering team, run our agile process, help shape the product roadmap, and ship full-stack features in React and TypeScript.',
   url: 'https://zachlamb.io',
-  ogImage: '/og.png',
   availability: 'Open to remote',
   links: {
     resume: '/zach-lamb-resume.pdf',

@@ -15,6 +15,7 @@ const TYPES = {
   css: 'text/css',
   wasm: 'application/wasm',
   webp: 'image/webp',
+  avif: 'image/avif',
   jpg: 'image/jpeg',
   png: 'image/png',
   woff2: 'font/woff2',
