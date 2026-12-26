@@ -120,8 +120,9 @@ CONTACT = (
 )
 
 SUMMARY = (
-    "Lead UI Developer at Circadence. I lead the UI engineering team, run our agile "
-    "process, help shape the product roadmap, and ship full-stack features in React "
+    "Lead UI Developer at Circadence, where my team builds the interface for RangeGPT, an AI "
+    "platform that simulates real cyberattacks on live hardware. I lead the team, run our "
+    "agile process, help shape the product roadmap, and ship full-stack features in React "
     "and TypeScript. Human-centered design background, Certified ScrumMaster."
 )
 
@@ -133,10 +134,11 @@ EXPERIENCE = [
         "start": "Sep 2025",
         "end": "Present",
         "bullets": [
-            "Lead the UI engineering team behind RangeGPT, an AI platform that simulates real cyberattacks on live hardware, setting frontend direction and reviewing the team's work",
-            "Run the agile process: consolidated 409 backlog items into 10 structured Linear projects and established the first reliable sprint cadence and retros",
-            "Work with product on strategy and roadmap, and act as primary technical counterpart for the NTT Data Japan enterprise partnership across two software teams and a hardware team",
-            "Build full-stack features in React and TypeScript, including LLM-powered tools that speed up threat analysis and incident response for cybersecurity professionals",
+            "Led three teammates in rebuilding RangeGPT's AI canvas, which turns LLM responses into working React UI, and cut response time from 10 seconds to 5",
+            "Raised the thumbs-up rate on LLM responses by 50%, using Langfuse traces and prompt evals to find and fix weak answers",
+            "Built custom MCP connections that let clients securely add sensitive context to their on-premise deployments",
+            "Organized a 409-item backlog into 10 Linear projects and set up the team's first reliable sprints and retros",
+            "Serve as lead technical contact for the NTT Data Japan partnership, across two software teams and a hardware team",
             "Introduced AI-augmented engineering practices: Claude Code in grooming, MCP tooling for roadmaps, shared agent configs across the team",
         ],
         "stack": "React · TypeScript · Full-Stack Development · AI/LLM · Team Leadership · Agile",
@@ -149,7 +151,7 @@ EXPERIENCE = [
         "bullets": [
             "Shipped message reply and edit features with TypeScript, React, and GraphQL",
             "Upgraded UI libraries, raising the Lighthouse performance score from 65 to 90",
-            "Worked across teams to build a new web application for store managers, and developed Agile processes for the team",
+            "Worked across teams to build a new web app for store managers, and set up the team's agile process",
         ],
         "stack": "TypeScript · React · GraphQL · Apollo Client",
     },
@@ -162,7 +164,7 @@ EXPERIENCE = [
             "Pair-programmed an API and UI table with my manager to show users how their monthly membership payments were being reported to credit bureaus",
             "Created a new design system for a brand refresh that added roughly 100 new users per week",
             "Built an E2E testing framework that uncovered two major regression bugs in the production account-creation flow",
-            "Initiated and facilitated bi-weekly retrospectives for the engineering team, leading to a documentation-focused sprint and broader process improvements",
+            "Started and ran biweekly retros, which led to a sprint devoted to documentation",
         ],
         "stack": "TypeScript · React · API Development · E2E Testing",
         "note": "Company-wide layoff, not performance.",
@@ -173,9 +175,9 @@ EXPERIENCE = [
         "start": "Oct 2022",
         "end": "Feb 2023",
         "bullets": [
-            "Built healthcare plan selection feature for members",
+            "Built the feature members use to choose a healthcare plan",
             "Acted as Agile Coach teaching Scrum practices to the team",
-            "Created standardized testing process improving code reliability",
+            "Standardized testing to make code more reliable",
         ],
         "stack": "React · Jest · SASS · Ruby on Rails",
         "note": "Company-wide layoff, not performance.",
@@ -188,7 +190,8 @@ EXPERIENCE = [
         "bullets": [
             "Built multi-million dollar sale promotions powering major revenue events using Vue.js, YAML, SASS, Docker, and AWS",
             "Created the order-history feature with React, Redux, a custom REST microservice, Commerce Tools, and AWS Cognito as part of a larger Purple customer-accounts initiative",
-            "Developed A/B tests for the cart checkout flow with React, Redux, and the Google Places API, lifting test coverage across the codebase by 40% using Jest and React Testing Library",
+            "Built A/B tests for the cart and checkout with React, Redux, and the Google Places API",
+            "Raised test coverage by 40% with Jest and React Testing Library",
         ],
         "stack": "Vue.js · React · Redux · SASS · Docker · AWS · Commerce Tools",
     },
@@ -199,7 +202,7 @@ EXPERIENCE = [
         "end": "Nov 2020",
         "bullets": [
             "Contributed to a SPA powering award-winning corporate learning experiences alongside a small cross-disciplinary startup team",
-            "Integrated a new Python API that cut project load times from 6 seconds to 500ms",
+            "Cut project load times from 6 seconds to 500 ms by integrating a new Python API",
             "Met with clients alongside product owners to refine technical user requirements, reducing project scopes by 30% as measured by Agile story points",
             "Used my UX background to bridge UX, Dev, and Product teams, driving a 20% productivity increase as measured by burndown charts",
         ],

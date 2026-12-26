@@ -1,0 +1,174 @@
+{
+  "common": {
+    "skipToContent": "Vai al contenuto",
+    "newTab": "si apre in nuova scheda"
+  },
+  "site": {
+    "name": "Zach Lamb",
+    "title": "Lead UI Developer",
+    "description": "Lead UI Developer in Circadence. Guido il team di ingegneria UI, gestisco il nostro processo agile, contribuisco a definire la roadmap di prodotto e sviluppo funzionalità full-stack in React e TypeScript."
+  },
+  "nav": {
+    "trailGuide": "Come guido",
+    "trailLog": "Esperienza",
+    "recommendations": "Dicono di me",
+    "gear": "Strumenti",
+    "contact": "Contatto",
+    "backToTop": "Zach Lamb – torna in alto",
+    "openMenu": "Apri menu",
+    "selectLanguage": "Seleziona lingua",
+    "thisSite": "Questo sito"
+  },
+  "hero": {
+    "title": "Zach Lamb",
+    "subtitle": "Lead UI Developer",
+    "lede": "Guido il team UI di Circadence e continuo a sviluppare funzionalità full-stack.",
+    "getInTouch": "Contattami",
+    "learnMore": "Vedi la mia esperienza",
+    "mapLegend": "Sezioni di questa pagina"
+  },
+  "about": {
+    "heading": "Come guido",
+    "body": [
+      "In Circadence il mio team sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione. Definisco la direzione del frontend, gestisco il nostro processo agile e aiuto il team di prodotto a decidere cosa viene dopo."
+    ],
+    "stats": [
+      {
+        "value": "10+",
+        "label": "Anni di esperienza"
+      },
+      {
+        "value": "5",
+        "label": "Settori"
+      },
+      {
+        "value": "5 s",
+        "label": "Risposta dell’IA, prima 10"
+      },
+      {
+        "value": "+50%",
+        "label": "Valutazioni positive dell’IA"
+      },
+      {
+        "value": "409→10",
+        "label": "Elementi di backlog in progetti"
+      }
+    ],
+    "personalNote": "Quando non sono alla scrivania, insegno yoga, percorro i sentieri del Colorado o cerco di risolvere una volta per tutte il dibattito sugli Oreo.",
+    "inEnglish": "I dettagli qui sotto, le mie esperienze di lavoro e le citazioni sono in inglese."
+  },
+  "footer": {
+    "backToTop": "Torna in alto",
+    "resume": "Vedi curriculum",
+    "viewResume": "Vedi curriculum (si apre in nuova scheda)",
+    "privacy": "Privacy"
+  },
+  "contact": {
+    "heading": "Contattami",
+    "intro": "Hai un ruolo, un progetto o una domanda su come guidare team frontend? Scrivimi. Di solito rispondo entro un giorno.",
+    "name": "Nome",
+    "email": "Email",
+    "message": "Messaggio",
+    "namePlaceholder": "Il tuo nome",
+    "emailPlaceholder": "tu@esempio.it",
+    "messagePlaceholder": "Cosa hai in mente?",
+    "send": "Invia messaggio",
+    "sending": "Invio in corso…",
+    "successSub": "Il tuo messaggio è in viaggio.",
+    "sendAnother": "Invia un altro",
+    "orReachOut": "Oppure contattami direttamente",
+    "fallbackError": "Il messaggio non è stato inviato. Riprova o scrivimi all’indirizzo qui sotto.",
+    "tooMany": "Troppi messaggi. Riprova tra 15 minuti.",
+    "messageSent": "Messaggio inviato!",
+    "blank": "Scrivi prima qualcosa qui.",
+    "wholeEmail": "Inserisci l’indirizzo completo, come nome@azienda.it."
+  },
+  "sections": {
+    "experience": "Esperienza",
+    "endorsements": "Dicono di me",
+    "skills": "Strumenti e credenziali"
+  },
+  "projects": {
+    "heading": "Com’è nato questo sito",
+    "text": "Sono mie fotografie, ridipinte come quadri viventi. L’immagine non cambia mai; l’acqua si muove perché cambiano i suoi colori, come nei giochi degli anni Novanta. Un motore scritto in Rust la disegna sul tuo chip grafico.",
+    "built": "Il resto è semplice HTML in sei lingue, realizzato con Astro. Si legge bene anche senza JavaScript e resta fermo se hai chiesto meno movimento. L’ho costruito con Claude Code.",
+    "visit": "Vedi tutti e nove i luoghi",
+    "how": "Come funzionano i dipinti"
+  },
+  "endorsements": {
+    "intro": "Cosa hanno detto manager e colleghi del lavorare con me.",
+    "viewAllOnLinkedIn": "Vedi tutte le raccomandazioni su LinkedIn",
+    "viewAllOnLinkedInAria": "Vedi tutte le raccomandazioni su LinkedIn (si apre in nuova scheda)",
+    "readFull": "Leggi la raccomandazione completa"
+  },
+  "experience": {
+    "viewFullHistory": "Mostra tutto il percorso"
+  },
+  "education": {
+    "certifications": "Certificazioni e Formazione",
+    "degrees": "Formazione"
+  },
+  "skills": {
+    "intro": "Strumenti con cui ho realizzato prodotti, e da quanto tempo."
+  },
+  "privacy": {
+    "pageTitle": "Privacy Policy",
+    "pageDescription": "How I handle information you share with this site — contact form data, analytics, and your rights under EU/UK privacy law.",
+    "lastUpdated": "Last updated: 23 April 2026",
+    "atGlance": {
+      "heading": "At a glance",
+      "body": "I collect what you type in the contact form: your name, email address, and message. I also use your IP address briefly to block spam, and count page visits without identifying you."
+    },
+    "whatICollect": {
+      "heading": "What I collect",
+      "contactForm": "Contact form: the name, email address, and message you submit. These are only used to reply to you.",
+      "ipAddress": "Your IP address, when you send a message. I use it to limit repeat messages. The count resets after 15 minutes.",
+      "analytics": "Aggregate, anonymous page metrics via Vercel Analytics. The script does not set cookies and does not build an individual profile of you."
+    },
+    "whereItGoes": {
+      "heading": "Where it goes",
+      "body": "Your contact-form submission is sent through Resend, a US-based email delivery service, to my personal inbox. Your submission is not written to a database."
+    },
+    "retention": {
+      "heading": "How long I keep it",
+      "body": "Contact-form emails stay in my inbox indefinitely unless you ask me to delete them. Vercel Analytics retains aggregate data per its own retention policy."
+    },
+    "rights": {
+      "heading": "Your rights (EU/UK)",
+      "body": "If you are in the EU, UK, or another jurisdiction with equivalent privacy laws, you have the right to request access to the information I hold about you, to ask for corrections or deletion, to request portability, to object to processing, and to withdraw consent. I aim to respond within 30 days. To exercise any of these rights, use the contact form or email me directly at"
+    },
+    "cookies": {
+      "heading": "Cookies",
+      "body": "I set a single functional cookie — NEXT_LOCALE — to remember your language preference. I do not set tracking, advertising, or third-party analytics cookies."
+    },
+    "thirdParties": {
+      "heading": "Third parties",
+      "intro": "This site relies on the following services that may process your information on my behalf:",
+      "note": "Each has its own privacy policy, linked above. I don’t share your information with anyone else."
+    },
+    "contact": {
+      "heading": "Privacy questions",
+      "body": "For any privacy-related question, the fastest path is email:"
+    }
+  },
+  "proof": {
+    "heading": "Backlog in ordine",
+    "before": "elementi del backlog",
+    "after": "progetti strutturati in Linear",
+    "caption": "In Circadence ho consolidato il backlog in dieci progetti Linear e ho introdotto la prima cadenza affidabile di sprint e retrospettive del team."
+  },
+  "painting": {
+    "pause": "Pausa",
+    "play": "Riproduci",
+    "choose": "Scegli un luogo",
+    "where": {
+      "avalanche-lake": "Parco nazionale di Glacier, nel Montana",
+      "columbine-lake": "San Juan National Forest, in Colorado",
+      "enchantments": "Catena delle Cascate, vicino a Leavenworth, Washington",
+      "fitz-roy": "Parco nazionale Los Glaciares, nella Patagonia argentina"
+    },
+    "hour": "Ora del giorno",
+    "only": "Mostra solo i colori che si muovono",
+    "palette": "La tavolozza in questo momento"
+  }
+}

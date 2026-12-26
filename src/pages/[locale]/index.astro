@@ -1,0 +1,246 @@
+---
+import Base from '@/layouts/Base.astro';
+import Painting from '@/components/Painting.astro';
+import Place from '@/components/Place.astro';
+import Work from '@/components/Work.astro';
+import Experience from '@/components/Experience.astro';
+import Contact from '@/components/Contact.astro';
+import Scene from '@/components/Scene.astro';
+import Tally from '@/components/Tally.astro';
+import { certifications, education } from '@/data/education';
+import { endorsements } from '@/data/endorsements';
+import { services } from '@/data/services';
+import { skillCategories } from '@/data/skills';
+import { getMessages, locales, type Locale } from '@/lib/i18n';
+
+export const getStaticPaths = () => locales.map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const t = getMessages(locale);
+// The last figure, 409 to 10, has a section of its own.
+const stats = t.about.stats.slice(0, -1);
+const mainSkills = skillCategories
+  .flatMap(({ skills }) => skills.filter(({ main }) => main))
+  .sort((a, b) => (b.years ?? 0) - (a.years ?? 0));
+const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitDisplay: 'long' });
+---
+
+<Base {locale} title={`${t.site.name} | ${t.site.title}`} description={t.site.description} pausable>
+  <Painting />
+
+  {/* One day's walk through four places, and back to the first. Each scene says where it is and what time; painting.ts goes there. */}
+  <section id="top" class="scene-top" data-scene data-place="avalanche-lake" data-hour="6.5">
+    <div class="wrap">
+      {/* A dialog box from a game of the time, in the corner the header leaves free. */}
+      <div class="patch title-card" data-words>
+        <div class="shade" aria-hidden="true"></div>
+        <h1 translate="no">{t.hero.title}</h1>
+        <p class="subheading">{t.hero.subtitle}</p>
+        <p class="line">{t.hero.lede}</p>
+        <div class="choices">
+          <a class="button" href="#contact">
+            {t.hero.getInTouch}
+          </a>
+          <a class="link flex min-h-11 items-center" href="#experience">
+            {t.hero.learnMore}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Past the trees to the falls, then down to the water. */}
+  <Scene
+    id="about"
+    place="avalanche-lake"
+    hour={9}
+    from="0.25 0.34 0.5"
+    view="0.3 0.74 0.5"
+    fromUpright="0.4 0.38 0.55"
+    viewUpright="0.42 0.56 0.6"
+  >
+    <Place slot="place" {t} id="avalanche-lake" />
+    <h2>{t.about.heading}</h2>
+    {t.about.body.map((text) => (
+      <p class="mt-8 text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug">{text}</p>
+    ))}
+    {locale !== 'en' && <p class="mt-12 text-mist-dim">{t.about.inEnglish}</p>}
+    <dl class="mt-12 grid gap-8" lang="en">
+      {services.map(({ title, description }) => (
+        <div>
+          <dt class="text-xl font-semibold">{title}</dt>
+          <dd class="mt-1 text-mist-dim">{description}</dd>
+        </div>
+      ))}
+    </dl>
+    <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12">
+      {stats.map(({ value, label }) => (
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="mt-1 text-balance text-mist-dim">{label}</dt>
+          <dd class="font-place text-5xl leading-[0.8] sm:text-6xl">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-12">{t.about.personalNote}</p>
+  </Scene>
+
+  <Tally {t} />
+
+  {/* The further back in time, the further round the year: autumn, summer, spring, winter. */}
+  <Scene
+    id="experience"
+    place="enchantments"
+    hour={16}
+    from="0.66 0.5 0.62"
+    view="0.95 0.62 0.62"
+    fromUpright="0.3 0.4 0.72"
+    viewUpright="0.7 0.44 0.72"
+    seasons="3 -0.6"
+  >
+    <Place slot="place" {t} id="enchantments" />
+    <Experience {t} />
+  </Scene>
+
+  <Scene
+    id="endorsements"
+    place="fitz-roy"
+    hour={18.7}
+    view="0.35 0.32 0.72"
+    viewUpright="0.6 0.4 0.72"
+    side="right"
+  >
+    <Place slot="place" {t} id="fitz-roy" />
+    <h2>{t.sections.endorsements}</h2>
+    <p class="mt-5 text-lg text-mist-dim">{t.endorsements.intro}</p>
+    <div class="swipe mt-12 grid gap-12">
+      {endorsements.map(({ lead, quote, author, role, context }) => (
+        <figure>
+          <blockquote
+            lang="en"
+            class="text-[clamp(1.375rem,1.1rem+0.9vw,1.75rem)] leading-snug font-semibold"
+          >
+            “{lead}”
+          </blockquote>
+          <figcaption class="mt-4">
+            <strong class="font-semibold text-(--glow)">{author}</strong>, {role}
+            <span class="block text-mist-dim">{context}</span>
+          </figcaption>
+          <details class="mt-2">
+            <summary class="link min-h-11 w-fit py-2">{t.endorsements.readFull}</summary>
+            <blockquote lang="en" class="mt-2 text-lg">
+              “{quote}”
+            </blockquote>
+          </details>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-10">
+      <a
+        class="link inline-flex min-h-11 items-center"
+        href="https://www.linkedin.com/in/lambzachary/"
+        target="_blank"
+        rel="noopener"
+        aria-label={t.endorsements.viewAllOnLinkedInAria}
+      >
+        {t.endorsements.viewAllOnLinkedIn}
+      </a>
+    </p>
+  </Scene>
+
+  {/* Down to the lake as the light goes. */}
+  <Scene
+    id="skills"
+    place="fitz-roy"
+    hour={20.4}
+    view="0.68 0.8 0.5"
+    viewUpright="0.65 0.7 0.7"
+    side="all"
+  >
+    <h2>{t.sections.skills}</h2>
+    <p class="mt-5 max-w-[40rem] text-lg text-mist-dim">{t.skills.intro}</p>
+    <div class="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
+      <dl class="grid content-start gap-1">
+        {mainSkills.map(({ name, years: count = 0 }) => (
+          <div class="flex items-center gap-4">
+            <dt lang="en" class="mr-auto text-xl font-semibold">
+              {name}
+            </dt>
+            <dd class="years">
+              <span aria-hidden="true">
+                {Array.from({ length: count }, () => (
+                  <i />
+                ))}
+              </span>
+              <span class="w-20 text-right text-mist-dim tabular-nums">{years.format(count)}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div lang="en" class="grid content-start gap-6">
+        {skillCategories.map(({ name, skills }) => (
+          <div>
+            <h3 class="text-xl font-semibold">{name}</h3>
+            <p class="mt-1">
+              {skills
+                .filter(({ main }) => !main)
+                .map((skill) => skill.name)
+                .join(', ')}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
+      <div>
+        <h3 class="text-xl font-semibold">{t.education.degrees}</h3>
+        <ul lang="en" class="mt-4 grid gap-4">
+          {education.map(({ institution, degree, field, startYear, endYear }) => (
+            <li>
+              {degree}
+              {field && `, ${field}`}
+              <span class="block text-mist-dim tabular-nums">
+                {institution},{' '}
+                <span class="whitespace-nowrap">
+                  {startYear}–{endYear}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold">{t.education.certifications}</h3>
+        <ul lang="en" class="mt-4 grid gap-4">
+          {certifications.map(({ name, issuer, issuedDate }) => (
+            <li>
+              {name}
+              <span class="block text-mist-dim">
+                {issuer}
+                {issuedDate && `, ${issuedDate}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Scene>
+
+  {/* And up again, to the stars. */}
+  <Scene
+    id="contact"
+    place="fitz-roy"
+    hour={22.5}
+    view="0.3 0.2 0.66"
+    viewUpright="0.6 0.36 0.72"
+    side="right"
+  >
+    <Contact {t} />
+  </Scene>
+
+  {/* The next dawn, back where the walk began. */}
+  <Work {t} />
+
+  <script>
+    import '@/scripts/enter';
+  </script>
+</Base>

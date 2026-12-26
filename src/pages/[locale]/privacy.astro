@@ -1,0 +1,166 @@
+---
+import Base from '@/layouts/Base.astro';
+import { contactEmail, siteConfig } from '@/data/site';
+import { subProcessors } from '@/data/sub-processors';
+import { getMessages, locales, type Locale } from '@/lib/i18n';
+
+// The policy is in English at every address on purpose. The translations in messages/*.json are
+// drafts: do not serve them until someone has checked them as legal text. The note on the page
+// tells visitors, and the canonical address is the English one.
+export const getStaticPaths = () => locales.map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const p = getMessages('en').privacy;
+const LAST_UPDATED_ISO = '2026-12-26';
+---
+
+<Base
+  {locale}
+  page="privacy"
+  title={`${p.pageTitle} | ${siteConfig.name}`}
+  description={p.pageDescription}
+>
+  <article class="policy" lang="en">
+    <h1>{p.pageTitle}</h1>
+    <p>{p.lastUpdated}</p>
+
+    <div role="note">
+      <strong>Legal content displayed in English. </strong>
+      This page is available at the same URL in every language but the policy itself is maintained
+      in English for accuracy. If you need this information in another language, please contact{' '}
+      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+    </div>
+
+    <div>
+      <section aria-labelledby="privacy-at-glance">
+        <h2 id="privacy-at-glance">{p.atGlance.heading}</h2>
+        <p>{p.atGlance.body}</p>
+      </section>
+
+      <section aria-labelledby="privacy-what">
+        <h2 id="privacy-what">{p.whatICollect.heading}</h2>
+        <ul>
+          <li>{p.whatICollect.contactForm}</li>
+          <li>{p.whatICollect.ipAddress}</li>
+          <li>{p.whatICollect.analytics}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="privacy-where">
+        <h2 id="privacy-where">{p.whereItGoes.heading}</h2>
+        <p>
+          {p.whereItGoes.body}{' '}
+          <a
+            href="https://resend.com/legal/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resend privacy policy
+          </a>
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-retention">
+        <h2 id="privacy-retention">{p.retention.heading}</h2>
+        <p>{p.retention.body}</p>
+      </section>
+
+      <section aria-labelledby="privacy-lawful-basis">
+        <h2 id="privacy-lawful-basis">Lawful basis</h2>
+        <p>
+          For the contact form: <strong>legitimate interest</strong> (GDPR Art. 6(1)(f)) —
+          specifically, replying to inbound inquiries you initiated. For limiting repeat messages
+          and for aggregate analytics: also <strong>legitimate interest</strong>, kept minimal and
+          cookieless. If you&apos;d rather not have your message processed, don&apos;t submit the
+          form.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-transfers">
+        <h2 id="privacy-transfers">International transfers</h2>
+        <p>
+          The third-party services listed below process data in the United States. For visitors in
+          the EU, UK, or other regions with adequacy-equivalent privacy laws, transfers rely on the
+          EU–US Data Privacy Framework where the vendor participates, and on Standard Contractual
+          Clauses otherwise. Each vendor&apos;s current transfer-mechanism status is documented in
+          their own privacy policy, linked under &ldquo;Third parties&rdquo; below.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-rights">
+        <h2 id="privacy-rights">{p.rights.heading}</h2>
+        <p>
+          {p.rights.body} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+        <p>
+          If you believe I have mishandled your data, you have the right to lodge a complaint with
+          your local supervisory authority. UK visitors can contact the{' '}
+          <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">
+            ICO
+          </a>
+          ; EU visitors can find their national DPA via the{' '}
+          <a
+            href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            EDPB members list
+          </a>
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-minors">
+        <h2 id="privacy-minors">Children</h2>
+        <p>
+          This site is not directed at children under 16, and I do not knowingly collect information
+          from them. If you believe a child has submitted information through the contact form,
+          email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> and I&apos;ll delete it.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-ccpa">
+        <h2 id="privacy-ccpa">California (CCPA)</h2>
+        <p>
+          I am not a &ldquo;business&rdquo; as defined by the California Consumer Privacy Act
+          (CCPA). I do not sell or share personal information for cross-context behavioral
+          advertising. If that ever changes, this notice will be updated and a &ldquo;Do Not Sell or
+          Share&rdquo; link will appear in the footer.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-cookies">
+        <h2 id="privacy-cookies">{p.cookies.heading}</h2>
+        <p>{p.cookies.body}</p>
+      </section>
+
+      <section aria-labelledby="privacy-third-parties">
+        <h2 id="privacy-third-parties">{p.thirdParties.heading}</h2>
+        <p>{p.thirdParties.intro}</p>
+        <ul>
+          {subProcessors.map((proc) => (
+            <li>
+              <a href={proc.url} target="_blank" rel="noopener noreferrer">
+                {proc.name}
+              </a>{' '}
+              — {proc.purpose}
+            </li>
+          ))}
+        </ul>
+        <p>{p.thirdParties.note}</p>
+      </section>
+
+      <section aria-labelledby="privacy-contact">
+        <h2 id="privacy-contact">{p.contact.heading}</h2>
+        <p>
+          {p.contact.body} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+      </section>
+
+      <p>
+        {p.lastUpdated} (<time datetime={LAST_UPDATED_ISO}>{LAST_UPDATED_ISO}</time>)
+      </p>
+    </div>
+  </article>
+</Base>

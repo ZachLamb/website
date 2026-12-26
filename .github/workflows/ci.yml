@@ -2,17 +2,21 @@ name: CI
 
 on:
   push:
-    branches: [main, redesign]
+    branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# `main` requires these jobs by name. Rename one here and in its branch protection together.
 jobs:
-  quality:
-    name: Lint, Format & Typecheck
+  checks:
+    name: Checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -36,34 +40,15 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-  test:
-    name: Test
+      - name: Unit tests
+        run: npm test
+
+  browser:
+    name: Browser tests (${{ matrix.project }})
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - run: npm ci
-
-      - name: Run tests with coverage
-        run: npm run test:coverage
-
-      - name: Upload coverage
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-report
-          path: coverage/
-          retention-days: 14
-
-  build:
-    name: Build verification
-    needs: [quality, test]
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [chromium, phone-chromium]
     steps:
       - uses: actions/checkout@v7
 
@@ -76,6 +61,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Install Chrome
+        run: npx playwright install --with-deps --no-shell chromium
+
+      - name: Browser tests
+        run: npm run test:e2e -- --project=${{ matrix.project }}
 
 # Deployment is handled by Vercel (auto-deploys on push to main, preview deploys on PRs).
 # Set RESEND_API_KEY in Vercel project settings > Environment Variables.
