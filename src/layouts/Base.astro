@@ -35,11 +35,11 @@ const home = page || noindex ? `/${locale}` : '';
 
 const sections = [
   ['about', t.nav.trailGuide],
-  ['projects', 'Color Cycle'],
   ['experience', t.nav.trailLog],
   ['endorsements', t.nav.recommendations],
   ['skills', t.nav.gear],
   ['contact', t.nav.contact],
+  ['projects', t.nav.thisSite],
 ] as const;
 
 const person = toJsonLd({
@@ -60,7 +60,7 @@ const person = toJsonLd({
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0a1630" />
+    <meta name="theme-color" content="#0f211f" />
     <link rel="icon" href="/icon.png" />
     {noindex ? (
       <meta name="robots" content="noindex" />
@@ -83,7 +83,7 @@ const person = toJsonLd({
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Zach Lamb, Lead UI Developer, over a painting of Columbine Lake"
+      content="Zach Lamb, Lead UI Developer, over a painting of Avalanche Lake"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-figtree" preload />
@@ -101,6 +101,7 @@ const person = toJsonLd({
       <div class="wrap flex h-16 items-center gap-1.5 sm:gap-6">
         <a
           href={home || '#top'}
+          data-name={!home || undefined}
           class="mr-auto flex min-h-11 items-center text-lg font-semibold whitespace-nowrap"
           translate="no"
         >

@@ -6,7 +6,7 @@ const stillness = matchMedia('(prefers-reduced-motion: reduce)');
 
 const ITEMS = 409;
 const STACKS = 10;
-// From the lake's own palette, late in the afternoon.
+// From the lake's own palette, water and rock.
 const COLORS = ['#ffffff', '#c9f1f2', '#7fd6dd', '#f4cf9a', '#e9a878', '#5fb3cf'];
 
 /** The same scatter on every visit. */

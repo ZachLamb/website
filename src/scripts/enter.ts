@@ -20,3 +20,10 @@ for (const element of words) {
   element.dataset.enter = 'waiting';
   observer.observe(element);
 }
+
+/** The opening has the name already, so the header's waits until that one has gone under it. */
+const headerName = document.querySelector('[data-name]')!;
+new IntersectionObserver(
+  (entries) => headerName.toggleAttribute('data-shown', !entries.at(-1)!.isIntersecting),
+  { rootMargin: '-64px 0px 0px' },
+).observe(document.querySelector('.title-card')!);

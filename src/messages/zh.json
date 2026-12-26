@@ -16,7 +16,8 @@
     "contact": "联系",
     "backToTop": "Zach Lamb – 返回顶部",
     "openMenu": "打开菜单",
-    "selectLanguage": "选择语言"
+    "selectLanguage": "选择语言",
+    "thisSite": "关于本站"
   },
   "hero": {
     "title": "Zach Lamb",
@@ -81,9 +82,11 @@
     "skills": "工具与资质"
   },
   "projects": {
+    "heading": "这个网站是怎么做的",
     "text": "这些是我自己拍的照片，重新绘制成会动的画。画面本身从不改变，水会流动是因为颜色在变化，就像上世纪九十年代的游戏那样。画面由 Rust 编写的引擎在你的显卡上绘制。",
+    "built": "其余部分是用 Astro 构建的纯 HTML，提供六种语言。没有 JavaScript 也能正常阅读；如果你设置了减少动态效果，画面会保持静止。我用 Claude Code 构建了它。",
     "visit": "查看全部九个地点",
-    "how": "制作过程"
+    "how": "画面的原理"
   },
   "endorsements": {
     "intro": "上司和同事对与我共事的评价。",
@@ -152,6 +155,7 @@
     "play": "播放",
     "choose": "选择地点",
     "where": {
+      "avalanche-lake": "蒙大拿州冰川国家公园",
       "columbine-lake": "科罗拉多州圣胡安国家森林",
       "enchantments": "华盛顿州莱文沃思附近的喀斯喀特山脉",
       "fitz-roy": "阿根廷巴塔哥尼亚冰川国家公园"

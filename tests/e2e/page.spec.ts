@@ -36,7 +36,7 @@ for (const viewport of SIZES) {
     test('header links land clear of the header', async ({ page }) => {
       await page.goto('/en');
       const menu = page.getByRole('button', { name: /menu/i });
-      for (const id of ['about', 'projects', 'experience', 'endorsements', 'skills', 'contact']) {
+      for (const id of ['about', 'experience', 'endorsements', 'skills', 'contact', 'projects']) {
         if (await menu.isVisible()) await menu.click();
         await page.locator(`header a[href="#${id}"]:visible`).click();
         await expect
@@ -120,6 +120,20 @@ for (const viewport of [LAPTOP, PHONE]) {
       .locator('h1')
       .evaluate((h1) => parseFloat(getComputedStyle(h1).fontSize));
     expect(size).toBeLessThanOrEqual(64);
+  });
+}
+
+for (const width of [320, 390, 430]) {
+  test(`the box leaves the falls clear on a ${width} px phone`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 659 });
+    await page.goto('/en');
+    const painted = (await painting(page).boundingBox())!;
+    const card = (await page.locator('.title-card').boundingBox())!;
+    // The upright painting is 600 by 800, kept to its top. The falls end at 370, the far shore is at 410.
+    const scale = Math.max(painted.width / 600, painted.height / 800);
+    expect(card.y).toBeGreaterThan(painted.y + 370 * scale);
+    // The narrowest phones need the room for a second row of buttons.
+    if (width >= 390) expect(card.y).toBeGreaterThan(painted.y + 410 * scale + 20);
   });
 }
 
@@ -211,13 +225,13 @@ test('loads under its content policy, with little script before the painting', a
 const SCENES = [
   '#top',
   '#about',
-  '#projects',
-  '.veil-lower',
   '#proof',
   '#experience',
   '#endorsements',
   '#skills',
   '#contact',
+  '#projects',
+  '.veil-lower',
 ];
 for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
   test(`every scene's words are legible at ${viewport.width} px`, async ({ page }) => {

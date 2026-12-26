@@ -11,6 +11,8 @@ const LEAVE = 0.35;
 const ARRIVE = 1.1;
 /** Milliseconds before a picture that failed to load may be asked for again. */
 const RETRY = 5000;
+/** Milliseconds from opening the page in which the painting may still make an entrance. */
+const ENTRANCE = 2000;
 
 type Look = { x: number; y: number; across: number; hour: number; season: number };
 
@@ -139,10 +141,11 @@ function draw(now: number): void {
 
 function paint({ x, y, across, hour, season }: Look): void {
   if (!engine) return;
+  const time = hour % 24; // The page ends on the next morning.
   engine.look_at(x, y, across);
   engine.set_gray(gray);
-  engine.draw(seconds, hour, ((season % SEASONS) + SEASONS) % SEASONS, arrived);
-  if (spot.scene === studio) paintPalette(engine.paints(seconds, hour, SEASON));
+  engine.draw(seconds, time, ((season % SEASONS) + SEASONS) % SEASONS, arrived);
+  if (spot.scene === studio) paintPalette(engine.paints(seconds, time, SEASON));
 }
 
 const swatches = palette.getContext('2d')!;
@@ -249,7 +252,7 @@ function travel(): void {
   bar.content = ink; // Phones colour the bar above the page to match.
   if (!engine) {
     layer.dataset.place = scene.dataset.place;
-    layer.dataset.light = Number(scene.dataset.hour) >= 20 ? 'night' : 'day';
+    layer.dataset.light = Number(scene.dataset.hour) % 24 >= 20 ? 'night' : 'day';
     return;
   }
   // The next place, before it is needed.
@@ -296,9 +299,15 @@ async function start(): Promise<void> {
   engine = started;
   drawn = name;
   measure();
-  // The still breaks into big pixels, and comes back out of them alive, from nearer the peaks.
   const goal = target();
-  shown = { ...goal, y: goal.y * 0.7, across: goal.across * 0.7 };
+  if (performance.now() < ENTRANCE && scrollY === 0) {
+    // The still breaks into big pixels, and comes back out of them alive, from nearer the falls.
+    shown = { ...goal, y: goal.y * 0.7, across: goal.across * 0.7 };
+  } else {
+    // Someone is reading by now, so it takes the still's place without a stir.
+    shown = goal;
+    arrived = 1;
+  }
 
   // Phones drop the graphics chip's work when a page is in the background. The still takes over.
   // shortcut: it stays still until the page is opened again; start the engine afresh if people notice.
@@ -348,7 +357,7 @@ function tellTime(): void {
 }
 tellTime();
 clock.addEventListener('input', () => {
-  studio.dataset.hour = clock.value;
+  studio.dataset.hour = String(24 + Number(clock.value));
   tellTime();
   wake();
 });
@@ -367,6 +376,12 @@ document.addEventListener('visibilitychange', wake);
 stillness.addEventListener('change', () => {
   if (stillness.matches) giveUp('the visitor asked for less motion');
 });
+// The big pixels sharpen when the first still arrives, unless it was there before this script.
+const first = find<HTMLImageElement>('[data-still] img');
+if (!first.complete) {
+  first.dataset.enter = 'waiting';
+  first.addEventListener('load', () => (first.dataset.enter = 'now'), { once: true });
+}
 travel();
 if (mayMove) {
   // Their room is kept from the start, or a link to a section below them would land in the wrong place.

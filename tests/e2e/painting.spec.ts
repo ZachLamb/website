@@ -9,7 +9,7 @@ test.describe('stays a still picture', () => {
     test.use({ javaScriptEnabled: false });
     test('the picture is in the page', async ({ page }) => {
       await page.goto('/en');
-      const still = painting(page).locator('img:visible');
+      const still = painting(page).locator('[data-still] img:visible');
       await expect(still).toHaveCount(1);
       await expect
         .poll(() => still.evaluate((img: HTMLImageElement) => img.naturalWidth))
@@ -55,6 +55,57 @@ test.describe('stays a still picture', () => {
     await expect(painting(page)).toHaveAttribute('data-state', 'still');
     expect(errors).toEqual([]);
   });
+});
+
+test.describe('the opening', () => {
+  test('has a picture, its words and its buttons before anything else arrives', async ({
+    page,
+  }) => {
+    await page.route(/\/(_astro|places)\/.*\.(avif|cycz|js)/, () => {}); // Never answered.
+    await page.goto('/en', { waitUntil: 'commit' });
+    const first = painting(page).locator('.first img');
+    await expect
+      .poll(() => first.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(page.locator('.title-card .button')).toHaveCSS('opacity', '1');
+    const running = await page
+      .locator('.title-card > :not(.shade)')
+      .evaluateAll((all) => all.flatMap((e) => e.getAnimations()).length);
+    expect(running).toBe(0);
+  });
+
+  test('does not stir when the engine is late', async ({ page }) => {
+    await page.route('**/*.cycz', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+      await route.continue();
+    });
+    await page.goto('/en');
+    await page.getByRole('button', place('Pause')).waitFor({ state: 'attached' });
+    await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+    await page.waitForTimeout(700); // Faded in. An entrance would still be under way.
+    const clip = { x: 700, y: 200, width: 500, height: 400 };
+    const soon = (await page.screenshot({ clip })).length;
+    await page.waitForTimeout(1500);
+    const later = (await page.screenshot({ clip })).length;
+    // Big pixels and another crop compress very differently. Moving water hardly shows.
+    expect(Math.abs(soon - later) / later).toBeLessThan(0.05);
+  });
+
+  test('gives the name to the header once its own has gone', async ({ page }) => {
+    await page.goto('/en');
+    const name = page.locator('header [data-name]');
+    await expect(name).toBeHidden();
+    await page.locator('#about').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+    await expect(name).toBeVisible();
+  });
+});
+
+test('ends on a morning, not a night', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en');
+  await page.locator('#projects').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+  await expect(painting(page)).toHaveAttribute('data-place', 'avalanche-lake');
+  await expect(painting(page)).toHaveAttribute('data-light', 'day');
 });
 
 test('stays still when less motion is asked for while it loads', async ({ page }) => {
@@ -113,11 +164,13 @@ test.describe('moves', () => {
 
   test('from place to place as the page scrolls, and back', async ({ page }) => {
     const walk = [
-      ['about', 'columbine-lake'],
+      ['about', 'avalanche-lake'],
+      ['proof', 'columbine-lake'],
       ['experience', 'enchantments'],
       ['contact', 'fitz-roy'],
+      ['projects', 'avalanche-lake'],
       ['experience', 'enchantments'],
-      ['about', 'columbine-lake'],
+      ['about', 'avalanche-lake'],
     ];
     for (const [id, there] of walk) {
       await page.locator(`#${id}`).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
@@ -226,14 +279,14 @@ test.describe('moves', () => {
     await page.getByRole('button', place('The Enchantments')).click();
     await page.waitForTimeout(1000);
     expect(asked).toBe(1);
-    await expect(painting(page)).toHaveAttribute('data-place', 'columbine-lake');
+    await expect(painting(page)).toHaveAttribute('data-place', 'avalanche-lake');
     await page.getByRole('button', place('Fitz Roy')).click();
     await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
   });
 
   test('after a second try, when the first picture fails to load', async ({ page }) => {
     let asked = 0;
-    await page.route('**/columbine-lake/*.cycz', (route) =>
+    await page.route('**/avalanche-lake/*.cycz', (route) =>
       ++asked === 1 ? route.abort() : route.continue(),
     );
     await page.reload();

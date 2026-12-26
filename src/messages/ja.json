@@ -16,7 +16,8 @@
     "contact": "お問い合わせ",
     "backToTop": "Zach Lamb – トップへ戻る",
     "openMenu": "メニューを開く",
-    "selectLanguage": "言語を選択"
+    "selectLanguage": "言語を選択",
+    "thisSite": "このサイト"
   },
   "hero": {
     "title": "Zach Lamb",
@@ -81,9 +82,11 @@
     "skills": "ツールと資格"
   },
   "projects": {
+    "heading": "このサイトができるまで",
     "text": "自分で撮った写真を、動く絵として描き直しました。絵そのものは変わりません。1990年代のゲームと同じように、色が移り変わることで水が動いて見えます。描画しているのは、Rustで書いたエンジンです。",
+    "built": "それ以外は、Astroで作った6言語のシンプルなHTMLです。JavaScriptがなくても読むことができ、動きを減らす設定にしている場合は静止画になります。Claude Codeを使って作りました。",
     "visit": "9つの場所をすべて見る",
-    "how": "制作の過程"
+    "how": "絵のしくみ"
   },
   "endorsements": {
     "intro": "上司や同僚が、私との仕事について語ってくれたこと。",
@@ -152,6 +155,7 @@
     "play": "再生",
     "choose": "場所を選ぶ",
     "where": {
+      "avalanche-lake": "モンタナ州、グレイシャー国立公園",
       "columbine-lake": "コロラド州、サンフアン国有林",
       "enchantments": "ワシントン州レブンワース近郊、カスケード山脈",
       "fitz-roy": "アルゼンチン・パタゴニア、ロス・グラシアレス国立公園"

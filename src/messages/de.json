@@ -16,7 +16,8 @@
     "contact": "Kontakt",
     "backToTop": "Zach Lamb – nach oben",
     "openMenu": "Menü öffnen",
-    "selectLanguage": "Sprache wählen"
+    "selectLanguage": "Sprache wählen",
+    "thisSite": "Diese Seite"
   },
   "hero": {
     "title": "Zach Lamb",
@@ -81,9 +82,11 @@
     "skills": "Werkzeuge und Nachweise"
   },
   "projects": {
+    "heading": "Wie diese Seite entstand",
     "text": "Das sind meine eigenen Fotos, neu gemalt als lebende Bilder. Das Bild selbst ändert sich nie; das Wasser bewegt sich, weil sich seine Farben ändern, wie in Spielen der 1990er. Eine in Rust geschriebene Engine zeichnet es auf deinem Grafikchip.",
+    "built": "Der Rest ist einfaches HTML in sechs Sprachen, gebaut mit Astro. Die Seite lässt sich auch ohne JavaScript gut lesen und hält still, wenn du weniger Bewegung eingestellt hast. Gebaut habe ich sie mit Claude Code.",
     "visit": "Alle neun Orte ansehen",
-    "how": "So ist es entstanden"
+    "how": "So funktionieren die Bilder"
   },
   "endorsements": {
     "intro": "Was Vorgesetzte und Teammitglieder über die Zusammenarbeit mit mir gesagt haben.",
@@ -152,6 +155,7 @@
     "play": "Abspielen",
     "choose": "Ort wählen",
     "where": {
+      "avalanche-lake": "Glacier-Nationalpark in Montana",
       "columbine-lake": "San Juan National Forest in Colorado",
       "enchantments": "Kaskadengebirge bei Leavenworth, Washington",
       "fitz-roy": "Nationalpark Los Glaciares in Patagonien, Argentinien"

@@ -24,8 +24,8 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
 <Base {locale} title={`${t.site.name} | ${t.site.title}`} description={t.site.description} pausable>
   <Painting />
 
-  {/* One day's walk through three places. Each scene says where it is and what time; painting.ts goes there. */}
-  <section id="top" class="scene-top" data-scene data-place="columbine-lake" data-hour="7.5">
+  {/* One day's walk through four places, and back to the first. Each scene says where it is and what time; painting.ts goes there. */}
+  <section id="top" class="scene-top" data-scene data-place="avalanche-lake" data-hour="6.5">
     <div class="wrap">
       {/* A dialog box from a game of the time, in the corner the header leaves free. */}
       <div class="patch title-card" data-words>
@@ -45,13 +45,15 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     </div>
   </section>
 
-  {/* Down into the water. */}
+  {/* Past the trees to the falls, then down to the water. */}
   <Scene
     id="about"
-    place="columbine-lake"
-    hour={11}
-    view="0.4 0.86 0.42"
-    viewUpright="0.62 0.6 0.62"
+    place="avalanche-lake"
+    hour={9}
+    from="0.25 0.34 0.5"
+    view="0.3 0.74 0.5"
+    fromUpright="0.4 0.38 0.55"
+    viewUpright="0.42 0.56 0.6"
   >
     <h2>{t.about.heading}</h2>
     {t.about.body.map((text) => (
@@ -76,7 +78,6 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     <p class="mt-12">{t.about.personalNote}</p>
   </Scene>
 
-  <Work {t} />
   <Tally {t} />
 
   {/* The further back in time, the further round the year: autumn, summer, spring, winter. */}
@@ -230,6 +231,9 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   >
     <Contact {t} />
   </Scene>
+
+  {/* The next dawn, back where the walk began. */}
+  <Work {t} />
 
   <script>
     import '@/scripts/enter';

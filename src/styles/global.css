@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #0a1630;
+  --color-ink: #0b1817;
   --color-mist-dim: #c3d2de;
   --font-sans: var(--font-figtree);
   --font-place: var(--font-jersey);
@@ -9,20 +9,20 @@
 
 /* Each scene brings its own ink and light, both taken from the painting at that hour. */
 .scene-top {
-  --ink: #0b1a38;
-  --glow: #a9dcf2;
+  --ink: #0f211f;
+  --glow: #b9d8a4;
 }
 .scene-about {
-  --ink: #06243f;
-  --glow: #7fe0e6;
+  --ink: #0b2a2b;
+  --glow: #9fe3c6;
 }
 .scene-projects {
-  --ink: #0a2440;
-  --glow: #8fdcf0;
+  --ink: #211d33;
+  --glow: #f0c79c;
 }
 .scene-proof {
-  --ink: #1d1f45;
-  --glow: #ffc98a;
+  --ink: #06243f;
+  --glow: #7fe0e6;
 }
 .scene-experience {
   --ink: #14231d;
@@ -43,8 +43,8 @@
 
 @layer base {
   html {
-    --ink: #0b1a38;
-    --glow: #a9dcf2;
+    --ink: #0f211f;
+    --glow: #b9d8a4;
     /* The dither: how wide one tile is, and how far the ramp runs. Finer on phones. */
     --dot: 16px;
     --ramp: 80px;
@@ -248,12 +248,12 @@
     opacity: 0.7;
   }
   .button-quiet {
-    --face: #31486a;
+    --face: #4b4263;
     color: #fff;
   }
   @media (hover: hover) {
     .button-quiet:hover {
-      --face: #436090;
+      --face: #625781;
     }
   }
   .button-quiet[aria-pressed='true'] {
@@ -292,7 +292,7 @@
 
 /* The header is the scene's own ink. */
 .sky {
-  background: var(--sky, var(--color-ink));
+  background: var(--sky, var(--ink));
   transition: background-color 0.8s;
 }
 .scene-top::before {
@@ -302,6 +302,13 @@
   background: var(--ink);
   mask: url('../assets/dither-up.png') top / var(--dot) 24px repeat-x;
   content: '';
+}
+
+/* On the home page, until the opening's own name has scrolled away. */
+@media (scripting: enabled) {
+  [data-name]:not([data-shown]) {
+    visibility: hidden;
+  }
 }
 
 @media (hover: hover) {
@@ -320,14 +327,14 @@
   display: grid;
   min-height: calc(100svh - 4rem);
   align-items: end;
-  padding-block: 1.75rem clamp(0.75rem, 5svh, 3rem);
+  padding-block: 1.75rem clamp(0.75rem, 4vw, 3rem);
 }
 .title-card {
   position: relative;
   isolation: isolate;
   max-width: 31rem;
   margin: 4px;
-  padding: clamp(0.875rem, 3vw, 1.25rem) clamp(1rem, 4vw, 1.5rem) 0.75rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem) clamp(1rem, 4vw, 1.5rem) 0.75rem;
 
   /* The frame, one big pixel thick, with its corners left out. */
   .shade {
@@ -357,7 +364,7 @@
     font-size: clamp(1.625rem, 1.5rem + 0.6vw, 2rem);
   }
   .line {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
     font-size: 1.125rem;
     line-height: 1.4;
   }
@@ -366,7 +373,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 1.125rem;
-    margin-top: clamp(0.625rem, 2.5svh, 1rem);
+    margin-top: clamp(0.5rem, 1.2vw, 1rem);
   }
 }
 
@@ -387,12 +394,9 @@
     clip-path: inset(-0.2em -0.2em -0.2em 0);
   }
 }
-@keyframes unroll {
+@keyframes sharpen {
   from {
-    clip-path: inset(0 0 100%);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
   }
 }
 @keyframes appear {
@@ -402,22 +406,9 @@
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .title-card {
-    .shade {
-      animation: open 0.35s steps(5) backwards;
-    }
-    h1 {
-      animation: type 0.45s steps(9) 0.3s backwards;
-    }
-    .subheading {
-      animation: type 0.5s steps(17) 0.7s backwards;
-    }
-    .line {
-      animation: unroll 0.4s steps(4) 1.15s backwards;
-    }
-    .choices {
-      animation: appear 0.2s steps(3) 1.5s backwards;
-    }
+  /* Only the box draws itself. Its words and buttons are there from the first moment. */
+  .title-card .shade {
+    animation: open 0.35s steps(5) backwards;
   }
   /* Set by enter.ts on what is still below the window, and taken off as it comes in. */
   [data-enter='waiting'] {
@@ -425,6 +416,9 @@
   }
   [data-enter='now'] {
     animation: appear 0.35s steps(5);
+  }
+  img[data-enter='now'] {
+    animation-name: sharpen;
   }
   h2[data-enter='now'] {
     animation: type 0.5s steps(12);
@@ -511,7 +505,7 @@ input[type='range']::-moz-range-thumb {
   }
 }
 
-.scene-contact {
+.scene-projects {
   padding-bottom: 0;
 }
 
@@ -564,6 +558,9 @@ input[type='range']::-moz-range-thumb {
     transition: opacity 0.6s;
   }
 }
+.painting[data-place='avalanche-lake'] {
+  --focus: 50% 40%;
+}
 .painting[data-place='columbine-lake'] {
   --focus: 50% 10%;
 }
@@ -574,6 +571,9 @@ input[type='range']::-moz-range-thumb {
   --focus: 50% 20%;
 }
 @media (max-aspect-ratio: 1/1) {
+  .painting[data-place='avalanche-lake'] {
+    --focus: 40% 0%;
+  }
   .painting[data-place='columbine-lake'] {
     --focus: 40% 0%;
   }
@@ -584,6 +584,9 @@ input[type='range']::-moz-range-thumb {
     --focus: 40% 0%;
   }
 }
+.painting[data-place='avalanche-lake'] .first,
+.painting[data-state='still'][data-place='avalanche-lake']
+  [data-still='avalanche-lake'][data-light='day'],
 .painting[data-state='still'][data-place='columbine-lake']
   [data-still='columbine-lake'][data-light='day'],
 .painting[data-state='still'][data-place='enchantments']
@@ -597,6 +600,7 @@ input[type='range']::-moz-range-thumb {
 }
 /* The night picture is only fetched when it is about to be needed. */
 .painting[data-state='still'][data-light='night'] {
+  &[data-place='avalanche-lake'] [data-still='avalanche-lake'],
   &[data-place='columbine-lake'] [data-still='columbine-lake'],
   &[data-place='enchantments'] [data-still='enchantments'],
   &[data-place='fitz-roy'] [data-still='fitz-roy'] {
