@@ -25,6 +25,8 @@ The site runs at `http://localhost:3000`. Copy `.env.example` to `.env.local` to
 | `npm test`          | Run unit tests with Vitest                       |
 | `npm run test:e2e`  | Run browser tests on the last build (Playwright) |
 
+GitHub's machines have no graphics chip, so they skip the browser tests of the moving painting and of the words' contrast over it. Run `npm run build && npm run test:e2e` on a computer with one before merging.
+
 ## Deployment
 
 Hosted on [Vercel](https://vercel.com/).

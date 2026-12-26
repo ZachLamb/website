@@ -284,6 +284,7 @@ const SCENES = [
 ];
 for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
   test(`every scene's words are legible at ${viewport.width} px`, async ({ page }) => {
+    test.skip(!!process.env.CI, 'needs a graphics chip, to keep the painting moving');
     test.setTimeout(60_000);
     await page.setViewportSize(viewport);
     await page.goto('/en');
