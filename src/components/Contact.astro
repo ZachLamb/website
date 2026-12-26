@@ -12,7 +12,14 @@ const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'you@zachlamb.io'
 <h2>{c.heading}</h2>
 <p class="mt-4 max-w-[34rem] text-lg">{c.intro}</p>
 {/* The form needs its script, which shows it. Without one, the email link below is the way. */}
-<div data-contact data-sending={c.sending} data-failed={c.fallbackError} hidden class="mt-8">
+<div
+  data-contact
+  data-sending={c.sending}
+  data-failed={c.fallbackError}
+  data-busy={c.tooMany}
+  hidden
+  class="mt-8"
+>
   <form class="grid gap-5">
     <label class="font-semibold">
       {c.name}

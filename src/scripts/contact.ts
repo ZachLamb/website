@@ -24,11 +24,11 @@ form.addEventListener('submit', async (event) => {
       note.textContent = '';
       sent.querySelector('p')!.focus();
     } else {
-      const { error } = (await response.json()) as { error?: unknown };
-      note.textContent = typeof error === 'string' ? error : root.dataset.failed!;
+      // The server's own reasons are in English, and the form already checks the rest.
+      note.textContent = (response.status === 429 ? root.dataset.busy : root.dataset.failed)!;
     }
   } catch {
-    // The connection dropped, or the answer wasn't ours. What was typed is still there to send again.
+    // The connection dropped. What was typed is still there to send again.
     note.textContent = root.dataset.failed!;
   } finally {
     send.ariaDisabled = 'false';

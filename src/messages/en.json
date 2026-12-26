@@ -72,6 +72,7 @@
     "sendAnother": "Send another",
     "orReachOut": "Or reach out directly",
     "fallbackError": "Something went wrong. Please try again.",
+    "tooMany": "Too many messages. Please try again in 15 minutes.",
     "messageSent": "Message sent!"
   },
   "sections": {

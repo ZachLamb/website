@@ -72,6 +72,7 @@
     "sendAnother": "Noch eine senden",
     "orReachOut": "Oder schreib mir direkt",
     "fallbackError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "tooMany": "Zu viele Nachrichten. Bitte versuche es in 15 Minuten erneut.",
     "messageSent": "Nachricht gesendet!"
   },
   "sections": {

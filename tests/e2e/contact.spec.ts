@@ -25,14 +25,22 @@ test('sends the message, says so, and offers another', async ({ page }) => {
   await expect(page.getByLabel('Message')).toHaveValue('');
 });
 
-test("shows the server's reason and keeps what was typed", async ({ page }) => {
+test("says it in the page's language after too many messages, and keeps what was typed", async ({
+  page,
+}) => {
   await page.route('/api/contact', (route) =>
-    route.fulfill({ status: 429, json: { error: 'Too many <b>requests</b>' } }),
+    route.fulfill({ status: 429, json: { error: 'Too many attempts.' } }),
   );
-  await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.locator('form [role=status]')).toHaveText('Too many <b>requests</b>');
-  await expect(page.getByLabel('Message')).toHaveValue('Hello there');
-  await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
+  await page.goto('/de');
+  for (const [name, value] of Object.entries(message)) {
+    await page.locator(`form [name=${name.toLowerCase()}]`).fill(value);
+  }
+  await page.locator('form button').click();
+  await expect(page.locator('form [role=status]')).toHaveText(
+    'Zu viele Nachrichten. Bitte versuche es in 15 Minuten erneut.',
+  );
+  await expect(page.locator('form [name=message]')).toHaveValue('Hello there');
+  await expect(page.locator('form button')).toBeEnabled();
 });
 
 test('asks for a whole email address before sending', async ({ page }) => {

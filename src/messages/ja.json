@@ -72,6 +72,7 @@
     "sendAnother": "もう一度送る",
     "orReachOut": "または直接ご連絡ください",
     "fallbackError": "問題が発生しました。もう一度お試しください。",
+    "tooMany": "送信回数が多すぎます。15分後にもう一度お試しください。",
     "messageSent": "送信しました！"
   },
   "sections": {

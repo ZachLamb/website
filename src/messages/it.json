@@ -72,6 +72,7 @@
     "sendAnother": "Invia un altro",
     "orReachOut": "Oppure contattami direttamente",
     "fallbackError": "Qualcosa è andato storto. Riprova.",
+    "tooMany": "Troppi messaggi. Riprova tra 15 minuti.",
     "messageSent": "Messaggio inviato!"
   },
   "sections": {

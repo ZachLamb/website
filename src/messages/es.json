@@ -72,6 +72,7 @@
     "sendAnother": "Enviar otro",
     "orReachOut": "O escríbeme directamente",
     "fallbackError": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "tooMany": "Demasiados mensajes. Por favor, inténtalo de nuevo en 15 minutos.",
     "messageSent": "¡Mensaje enviado!"
   },
   "sections": {

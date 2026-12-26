@@ -72,6 +72,7 @@
     "sendAnother": "再发一条",
     "orReachOut": "或直接联系我",
     "fallbackError": "出错了，请重试。",
+    "tooMany": "发送次数过多，请在 15 分钟后重试。",
     "messageSent": "已发送！"
   },
   "sections": {
