@@ -8,7 +8,6 @@ import { gzipSync } from 'node:zlib';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const out = path.resolve('.vercel/output');
-const { routes } = JSON.parse(readFileSync(`${out}/config.json`, 'utf8'));
 const { default: app } = await import(`${out}/_functions/entry.mjs`);
 const TYPES = {
   html: 'text/html; charset=utf-8',
@@ -38,6 +37,8 @@ createServer(async (req, res) => {
     .find((name) => existsSync(name) && statSync(name).isFile());
   if (file) {
     const type = TYPES[path.extname(file).slice(1)] ?? 'application/octet-stream';
+    // Read each time: a new build has new hashes, and with the old ones its styles would be blocked.
+    const { routes } = JSON.parse(readFileSync(`${out}/config.json`, 'utf8'));
     const policy = routes.find((route) => route.src === pathname)?.headers ?? {};
     const text = /text|xml/.test(type);
     res.writeHead(200, {
