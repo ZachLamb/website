@@ -1,0 +1,16 @@
+---
+import type { Messages } from '@/lib/i18n';
+import { places, type PlaceId } from '@/painting/places';
+
+/** Names the painting where it first comes into view. Seen only while that painting is showing; see global.css. */
+type Props = { t: Messages; id: PlaceId };
+const { t, id } = Astro.props;
+const { name } = places.find((place) => place.id === id)!;
+---
+
+<div class="place" data-at={id}>
+  <p class="font-place text-3xl leading-none" translate="no">
+    {name}
+  </p>
+  <p class="text-base leading-snug">{t.painting.where[id]}</p>
+</div>

@@ -1,0 +1,132 @@
+---
+import Place from './Place.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Messages } from '@/lib/i18n';
+import { places } from '@/painting/places';
+
+type Props = { t: Messages };
+const { t } = Astro.props;
+const SITE = 'https://places.snacks-account.workers.dev';
+/** Dawn. On the page it is the next day's, so that time runs on from the night before it. */
+const HOUR = 6.5;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/places/*-wide-day.jpg', {
+  eager: true,
+});
+const choices = await Promise.all(
+  places.map(async (place) => ({
+    ...place,
+    where: t.painting.where[place.id],
+    small: await getImage({
+      src: files[`/src/assets/places/${place.id}-wide-day.jpg`]!.default,
+      width: 320,
+      format: 'avif',
+      quality: 60,
+    }),
+  })),
+);
+---
+
+{/* The painting itself, to play with. The controls sit beside it, or on a phone below it, so that what they do shows. */}
+<section class="scene scene-projects" data-scene data-place={places[0]!.id} data-hour={24 + HOUR}>
+  {places.map(({ id }) => (
+    <Place {t} {id} />
+  ))}
+  <div id="projects" class="veil veil-left veil-upper">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="words">
+        <h2>{t.projects.heading}</h2>
+        <p class="mt-5 text-lg">{t.projects.text}</p>
+        <p class="mt-4 text-lg">{t.projects.built}</p>
+        <p class="mt-3 flex flex-wrap gap-x-7">
+          <a class="link flex min-h-11 items-center" href={SITE} target="_blank" rel="noopener">
+            {t.projects.visit}
+            <span class="sr-only">&nbsp;({t.common.newTab})</span>
+          </a>
+          <a
+            class="link flex min-h-11 items-center"
+            href={`${SITE}/how`}
+            target="_blank"
+            rel="noopener"
+          >
+            {t.projects.how}
+            <span class="sr-only">&nbsp;({t.common.newTab})</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="veil veil-left veil-lower">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="words">
+        {/* First, so that on a phone the open painting is in view above it. */}
+        <div data-needs-engine hidden class="mb-6 grid grid-cols-1 justify-items-start gap-3">
+          <canvas
+            data-palette
+            width="32"
+            height="8"
+            role="img"
+            aria-label={t.painting.palette}
+          ></canvas>
+          <label class="flex min-h-12 w-full items-center gap-4 font-semibold">
+            {t.painting.hour}
+            <input
+              data-clock
+              type="range"
+              min="0"
+              max="24"
+              step="0.25"
+              value={HOUR}
+              autocomplete="off"
+              class="min-w-0 flex-1"
+            />
+            <span data-clock-time class="min-w-[4.75rem] tabular-nums" aria-hidden="true"></span>
+          </label>
+          <button type="button" class="button button-quiet" data-only aria-pressed="false">
+            {t.painting.only}
+          </button>
+        </div>
+        <div
+          role="group"
+          aria-label={t.painting.choose}
+          class="swipe swipe-places grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-4"
+        >
+          {choices.map(({ id, name, small }, i) => (
+            <button
+              type="button"
+              data-choose={id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class="group flex min-w-0 flex-col text-left"
+            >
+              <img
+                src={small.src}
+                alt=""
+                width="320"
+                height="179"
+                loading="lazy"
+                class="aspect-[16/9] w-full object-cover outline-4 -outline-offset-4 outline-transparent transition-[outline-color] duration-150 group-hover:outline-white/50 group-aria-pressed:outline-white"
+              />
+              <span
+                class="font-place mt-2 block text-2xl leading-none group-hover:underline sm:text-xl sm:leading-none"
+                translate="no"
+              >
+                {name}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div role="status" class="mt-2 text-mist-dim">
+          {choices.map(({ id, name, where }, i) => (
+            <p data-about={id} hidden={i > 0}>
+              <span class="sr-only">{name}, </span>
+              {where}
+            </p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

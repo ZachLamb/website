@@ -42,3 +42,9 @@ Thumbs.db
 # Next.js agent files (auto-generated)
 AGENTS.md
 CLAUDE.md
+
+# Astro and Playwright
+.astro/
+test-results/
+playwright-report/
+.superpowers/

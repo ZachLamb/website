@@ -1,0 +1,50 @@
+---
+import Place from './Place.astro';
+import type { Messages } from '@/lib/i18n';
+
+type Props = { t: Messages };
+const { t } = Astro.props;
+const { proof } = t;
+---
+
+{/* 409 pixels gather into ten stacks as the page scrolls; see tally.ts. The words say the same. */}
+<section
+  class="scene-proof"
+  data-scene
+  data-place="columbine-lake"
+  data-hour="13"
+  data-view="0.62 0.8 0.6"
+  data-view-upright="0.6 0.45 0.85"
+>
+  <Place {t} id="columbine-lake" />
+  <div id="proof" class="stage veil-left">
+    <canvas data-tally aria-hidden="true"></canvas>
+    <div class="stage-words">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="max-w-[33rem]">{proof.heading}</h2>
+        <p class="mt-4 text-lg">{proof.caption}</p>
+        <div class="mt-6 grid max-w-[33rem] grid-cols-2 items-start gap-x-6 gap-y-7">
+          {proof.results.map(({ value, label }) => (
+            <p>
+              <strong class="figure">{value}</strong>
+              <span class="mt-3 block leading-snug">{label}</span>
+            </p>
+          ))}
+          <p>
+            <strong class="figure">409</strong>
+            <span class="mt-3 block leading-snug">{proof.before}</span>
+          </p>
+          <p>
+            <strong class="figure text-(--glow)">10</strong>
+            <span class="mt-3 block leading-snug">{proof.after}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/tally';
+</script>
