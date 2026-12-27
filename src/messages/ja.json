@@ -160,6 +160,8 @@
   "painting": {
     "pause": "一時停止",
     "play": "再生",
+    "whole": "絵の全体を見る",
+    "words": "文字を表示",
     "choose": "場所を選ぶ",
     "where": {
       "avalanche-lake": "モンタナ州、グレイシャー国立公園",

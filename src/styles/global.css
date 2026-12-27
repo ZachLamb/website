@@ -51,7 +51,7 @@
     --shade: 88%;
     background: var(--color-ink);
     color-scheme: dark;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem; /* The header. Sections have room of their own above their headings. */
     -webkit-tap-highlight-color: rgb(255 255 255 / 0.2);
   }
   @media (min-width: 64rem) {
@@ -130,7 +130,8 @@
   /* The painting is open between the scenes' words, and beside them on wide screens. */
   .scene {
     position: relative;
-    padding-block: 20svh;
+    /* On short screens too, enough for the place's name, so a link to the section leaves no sliver of it under the header. */
+    padding-block: max(20svh, 5svh + 7rem) 20svh;
   }
   .veil {
     position: relative;
@@ -320,13 +321,21 @@
 }
 
 @media (hover: hover) {
-  .pause:hover {
+  :is(.pause, .whole):hover {
     color: var(--glow);
   }
 }
 .pause:not([data-paused]) .is-play,
-.pause[data-paused] .is-pause {
+.pause[data-paused] .is-pause,
+html:not([data-whole-painting]) .is-words,
+[data-whole-painting] .is-whole {
   display: none;
+}
+@media (scripting: none) {
+  .whole,
+  [data-see-whole] {
+    display: none;
+  }
 }
 
 /* The opening: the painting, and a dialog box in the corner. */
@@ -528,7 +537,7 @@ input[type='range']::-moz-range-thumb {
 .scene-proof {
   position: relative;
   height: 180svh;
-  padding-top: 20svh; /* Open painting, as above the other scenes. */
+  padding-top: max(20svh, 5svh + 7rem); /* Open painting, as above the other scenes. */
 }
 .stage {
   position: sticky;
@@ -682,6 +691,68 @@ input[type='range']::-moz-range-thumb {
       opacity: 0;
     }
   }
+}
+
+/*
+ * The words put away, and the painting whole, in its own shape. The words keep their room, so scrolling still walks
+ * through the day, and the page is where it was when they come back.
+ */
+[data-whole-painting] {
+  :is(main > section, footer) {
+    visibility: hidden;
+  }
+  .scene-top::before {
+    display: none;
+  }
+  .painting {
+    --shape: calc(1100 / 616);
+    /* Under it, room for the place's name. */
+    --room: calc(100svh - 4rem - 6.5rem);
+    inset: 4rem 0 6.5rem;
+    width: min(100%, var(--room) * var(--shape));
+    height: auto;
+    aspect-ratio: var(--shape);
+    margin: auto;
+  }
+  /* Every scene of a place has the same name, so they lie exactly over each other. */
+  .place {
+    position: fixed;
+    inset: auto 0 max(0.75rem, env(safe-area-inset-bottom));
+    max-width: none;
+    background: none;
+    text-align: center;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-whole-painting] .painting {
+    --shape: calc(600 / 800);
+  }
+}
+/* A phone held sideways: the name goes beside the painting, which needs all the height. */
+@media (max-height: 30rem) and (min-aspect-ratio: 3/2) {
+  [data-whole-painting] {
+    .painting {
+      --room: calc(100svh - 4rem);
+      inset: 4rem 0 0 auto;
+      width: min(100% - 13rem, var(--room) * var(--shape));
+      margin: 0;
+    }
+    .place {
+      inset: auto auto 0.75rem max(0.375rem, env(safe-area-inset-left));
+      width: 12rem;
+      text-align: left;
+    }
+  }
+}
+/* The footer's words, over whichever place and hour was chosen above. */
+.over-painting {
+  --ink: #211d33;
+  padding-top: calc(var(--ramp) * 0.75);
+}
+.over-painting .shade {
+  mask:
+    url('../assets/dither-down.png') top / var(--dot) var(--ramp) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--ramp)) no-repeat;
 }
 
 .menu {

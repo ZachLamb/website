@@ -144,13 +144,36 @@ const person = toJsonLd({
             </svg>
           </button>
         )}
+        {/* Puts the words away, so the painting can be seen whole. */}
+        {pausable && (
+          <button
+            type="button"
+            data-whole={t.painting.whole}
+            data-words-back={t.painting.words}
+            aria-label={t.painting.whole}
+            class="whole size-11 shrink-0"
+          >
+            <svg viewBox="0 0 24 24" class="mx-auto size-6" fill="currentColor" aria-hidden="true">
+              <path
+                class="is-whole"
+                d="M2 4h20v16H2zM4 6v12h16V6zM6 16v-3h2v-2h2v2h2v-3h2V8h2v2h2v6zM7 7h2v2H7z"
+                fill-rule="evenodd"
+              />
+              <path class="is-words" d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h11v3H3z" />
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           popovertarget="languages"
           class="flex min-h-11 items-center gap-2 underline-offset-8 hover:underline"
         >
           <span class="sr-only">{t.nav.selectLanguage}:</span>
-          {localeNames[locale]}
+          {/* The smallest phones have room for its code only. */}
+          <span class="max-[24rem]:sr-only">{localeNames[locale]}</span>
+          <span class="uppercase min-[24.01rem]:hidden" aria-hidden="true">
+            {locale}
+          </span>
         </button>
         <button
           type="button"
@@ -204,7 +227,8 @@ const person = toJsonLd({
       <slot />
     </main>
 
-    <footer class="relative">
+    <footer class:list={['relative', pausable && 'over-painting']}>
+      {pausable && <div class="shade" aria-hidden="true" />}
       <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <p class="mr-auto py-2">
           &copy; {new Date().getFullYear()}&nbsp;<span translate="no">{t.site.name}</span>

@@ -23,6 +23,8 @@ function find<T extends Element>(selector: string): T {
 }
 
 const root = document.documentElement;
+/** Set while the words are away and the painting is shown whole; see global.css. */
+const WHOLE = 'data-whole-painting';
 const layer = find<HTMLElement>('[data-painting]');
 const canvas = find<HTMLCanvasElement>('[data-painting] canvas');
 const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
@@ -82,6 +84,7 @@ function viewOf(words: string | undefined): Pick<Look, 'x' | 'y' | 'across'> {
 function target(): Look {
   const { scene, index, part } = spot;
   const { place, hour, seasons } = scene.dataset;
+  const uncropped = root.hasAttribute(WHOLE);
   const before = scenes[index - 1]?.dataset;
   const tall = upright.matches;
   const view = (tall && scene.dataset.viewUpright) || scene.dataset.view;
@@ -89,8 +92,8 @@ function target(): Look {
   const viewBefore = (tall && before?.viewUpright) || before?.view;
   // A scene with a start of its own moves all the way through. Others settle, so they can be read.
   const way = from ? part : smooth(clamp(part / 0.45));
-  const start = viewOf(from ?? (before?.place === place ? viewBefore : view));
-  const end = viewOf(view);
+  const start = uncropped ? whole : viewOf(from ?? (before?.place === place ? viewBefore : view));
+  const end = uncropped ? whole : viewOf(view);
   const [first = SEASON, second = first] = seasons?.split(' ').map(Number) ?? [];
   return {
     x: mix(start.x, end.x, way),
@@ -378,6 +381,40 @@ pause.addEventListener('click', () => {
   root.toggleAttribute('data-moving', playing);
   wake();
 });
+
+const wholeButton = find<HTMLButtonElement>('header [data-whole]');
+/** Where the keyboard was, for when the words come back. */
+let opener: HTMLElement = wholeButton;
+function showWhole(on: boolean): void {
+  root.toggleAttribute(WHOLE, on);
+  wholeButton.ariaLabel = (on ? wholeButton.dataset.wordsBack : wholeButton.dataset.whole)!;
+  // The painting's new size draws it again; see the ResizeObserver.
+  if (on) wholeButton.focus({ preventScroll: true });
+  else opener.focus({ preventScroll: true });
+}
+for (const button of [wholeButton, find<HTMLButtonElement>('[data-see-whole]')]) {
+  button.addEventListener('click', (event) => {
+    event.stopPropagation(); // Or the page would take it for a tap on the painting.
+    const on = !root.hasAttribute(WHOLE);
+    if (on) opener = button;
+    showWhole(on);
+  });
+}
+// A tap on the painting brings the words back, and so does going somewhere in the page.
+document.addEventListener('click', ({ target }) => {
+  if (!root.hasAttribute(WHOLE) || !(target instanceof Element)) return;
+  if (!target.closest('header') || target.closest('a[href^="#"]')) {
+    opener = wholeButton;
+    showWhole(false);
+  }
+});
+addEventListener('keydown', ({ key }) => {
+  // The first Escape is for an open menu.
+  if (key === 'Escape' && root.hasAttribute(WHOLE) && !document.querySelector(':popover-open')) {
+    showWhole(false);
+  }
+});
+
 document.addEventListener('visibilitychange', wake);
 stillness.addEventListener('change', () => {
   if (stillness.matches) giveUp('the visitor asked for less motion');

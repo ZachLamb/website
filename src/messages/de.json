@@ -160,6 +160,8 @@
   "painting": {
     "pause": "Anhalten",
     "play": "Abspielen",
+    "whole": "Ganzes Gemälde ansehen",
+    "words": "Text anzeigen",
     "choose": "Ort wählen",
     "where": {
       "avalanche-lake": "Glacier-Nationalpark in Montana",

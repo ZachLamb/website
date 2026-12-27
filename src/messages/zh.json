@@ -160,6 +160,8 @@
   "painting": {
     "pause": "暂停",
     "play": "播放",
+    "whole": "查看完整画作",
+    "words": "显示文字",
     "choose": "选择地点",
     "where": {
       "avalanche-lake": "蒙大拿州冰川国家公园",

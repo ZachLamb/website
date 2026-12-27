@@ -160,6 +160,8 @@
   "painting": {
     "pause": "Pause",
     "play": "Play",
+    "whole": "See the whole painting",
+    "words": "Show the words",
     "choose": "Choose a place",
     "where": {
       "avalanche-lake": "Glacier National Park in Montana",

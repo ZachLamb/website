@@ -160,6 +160,8 @@
   "painting": {
     "pause": "Pausa",
     "play": "Riproduci",
+    "whole": "Guarda il dipinto intero",
+    "words": "Mostra il testo",
     "choose": "Scegli un luogo",
     "where": {
       "avalanche-lake": "Parco nazionale di Glacier, nel Montana",
