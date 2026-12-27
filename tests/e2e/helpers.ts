@@ -32,6 +32,13 @@ export const test = base.extend({
     await page.route('/_vercel/**', (route) =>
       route.fulfill({ contentType: 'text/javascript', body: '' }),
     );
+    await page.addInitScript(() => {
+      new MutationObserver((changes) => {
+        for (const { target } of changes) {
+          if ((target as HTMLElement).dataset.state === 'moving') window.name = 'moved';
+        }
+      }).observe(document, { subtree: true, attributeFilter: ['data-state'] });
+    });
     await use(page);
   },
 });
@@ -40,6 +47,13 @@ export const PHONE = { width: 390, height: 844 };
 export const LAPTOP = { width: 1440, height: 900 };
 
 export const painting = (page: Page) => page.locator('[data-painting]');
+
+/**
+ * Waits until the painting has begun to move, even if it has stopped again. Drawn in software, as in CI, it can fall
+ * back to its still within half a second, too soon to be sure of seeing it.
+ */
+export const hasMoved = (page: Page) =>
+  expect.poll(() => page.evaluate(() => window.name), { timeout: 20_000 }).toBe('moved');
 
 /** Everything the page asks for that only a moving painting needs. */
 export function watchEngine(page: Page): string[] {
