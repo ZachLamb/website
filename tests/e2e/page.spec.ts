@@ -1,5 +1,5 @@
 import { gzipSync } from 'node:zlib';
-import { expect, LAPTOP, painting, PHONE, test } from './helpers';
+import { expect, hasMoved, LAPTOP, painting, PHONE, test } from './helpers';
 
 const LOCALES = ['en', 'es', 'de', 'it', 'ja', 'zh'];
 const SIZES = [
@@ -141,7 +141,7 @@ test('a link to a section from another page stays there once the painting moves'
 }) => {
   await page.setViewportSize(LAPTOP);
   await page.goto('/en#experience');
-  await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+  await hasMoved(page);
   // The page glides there, so wait for it to arrive.
   await expect
     .poll(() =>
@@ -346,7 +346,7 @@ test('loads under its content policy, with little script before the painting', a
   });
   const response = await page.goto('/en');
   expect(response!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
-  await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+  await hasMoved(page);
   await Promise.all(counted);
   const inline = await page
     .locator('script:not([src]):not([type="application/ld+json"])')

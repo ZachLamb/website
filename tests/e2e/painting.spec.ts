@@ -1,4 +1,4 @@
-import { expect, LAPTOP, painting, PHONE, test, watchEngine } from './helpers';
+import { expect, hasMoved, LAPTOP, painting, PHONE, test, watchEngine } from './helpers';
 
 test.use({ viewport: LAPTOP });
 
@@ -80,8 +80,7 @@ test.describe('the opening', () => {
       await route.continue();
     });
     await page.goto('/en');
-    await page.getByRole('button', place('Pause')).waitFor({ state: 'attached' });
-    await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+    await hasMoved(page);
     await page.waitForTimeout(700); // Faded in. An entrance would still be under way.
     const clip = { x: 700, y: 200, width: 500, height: 400 };
     const soon = (await page.screenshot({ clip })).length;
