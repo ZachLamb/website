@@ -12,7 +12,7 @@
     "trailGuide": "リードの仕方",
     "trailLog": "経歴",
     "recommendations": "推薦の言葉",
-    "gear": "ツール",
+    "gear": "スキル",
     "contact": "お問い合わせ",
     "backToTop": "Zach Lamb – トップへ戻る",
     "openMenu": "メニューを開く",
@@ -23,6 +23,7 @@
     "title": "Zach Lamb",
     "subtitle": "リードUIデベロッパー",
     "lede": "CircadenceでUIチームを率いながら、自らもフルスタックの機能開発を続けています。",
+    "availability": "リモート勤務可",
     "getInTouch": "お問い合わせ",
     "learnMore": "経歴を見る",
     "mapLegend": "このページのセクション"
@@ -30,29 +31,7 @@
   "about": {
     "heading": "リードの仕方",
     "body": [
-      "Circadenceでは、実機上で本物のサイバー攻撃をシミュレートするAIプラットフォーム「RangeGPT」のUIを、私のチームが開発しています。フロントエンドの方向性を決め、アジャイルプロセスを運営し、次に何を作るかをプロダクトチームと一緒に決めています。"
-    ],
-    "stats": [
-      {
-        "value": "10年+",
-        "label": "開発経験"
-      },
-      {
-        "value": "5",
-        "label": "業界"
-      },
-      {
-        "value": "5秒",
-        "label": "AIの応答時間（以前は10秒）"
-      },
-      {
-        "value": "+50%",
-        "label": "AIの回答への高評価率"
-      },
-      {
-        "value": "409→10",
-        "label": "バックログ項目をプロジェクトに整理"
-      }
+      "10年以上ソフトウェアを開発しています。Circadenceでは、実機上で本物のサイバー攻撃をシミュレートするAIプラットフォーム「RangeGPT」のUIを開発するチームを率い、フロントエンドの方向性を決めています。"
     ],
     "personalNote": "デスクを離れているときは、ヨガを教えたり、コロラドのトレイルをハイキングしたり、オレオ論争に決着をつけようとしています。",
     "inEnglish": "以下の詳細、職務経歴、推薦文は英語で掲載しています。"
@@ -74,7 +53,7 @@
     "messagePlaceholder": "ご用件は？",
     "send": "送信",
     "sending": "送信中…",
-    "successSub": "メッセージは送信されました。",
+    "successSub": "通常1日以内に返信します。",
     "sendAnother": "もう一度送る",
     "orReachOut": "または直接ご連絡ください",
     "fallbackError": "メッセージを送信できませんでした。もう一度お試しいただくか、下記のアドレスまでメールでご連絡ください。",
@@ -86,7 +65,7 @@
   "sections": {
     "experience": "経歴",
     "endorsements": "推薦の言葉",
-    "skills": "ツールと資格"
+    "skills": "スキルと資格"
   },
   "projects": {
     "heading": "このサイトができるまで",
@@ -109,7 +88,7 @@
     "degrees": "学歴"
   },
   "skills": {
-    "intro": "実際の開発で使ってきたツールと、その年数です。"
+    "intro": "実際の開発で使ってきたツールです。"
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -152,10 +131,20 @@
     }
   },
   "proof": {
-    "heading": "バックログの整理",
+    "heading": "最近の成果",
+    "caption": "2025年9月から、Circadenceにて。",
+    "results": [
+      {
+        "value": "5秒",
+        "label": "AIの応答時間（以前は10秒）"
+      },
+      {
+        "value": "+50%",
+        "label": "AIの回答への高評価率"
+      }
+    ],
     "before": "件のバックログ項目",
-    "after": "件の Linear プロジェクト",
-    "caption": "Circadence ではバックログを 10 件の Linear プロジェクトに整理し、チーム初の安定したスプリントとレトロスペクティブのリズムを作りました。"
+    "after": "件の Linear プロジェクト"
   },
   "painting": {
     "pause": "一時停止",

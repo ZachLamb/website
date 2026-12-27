@@ -92,7 +92,9 @@
     line-height: 1.15;
   }
   p,
-  li {
+  li,
+  dd,
+  blockquote {
     text-wrap: pretty;
   }
   a,
@@ -291,6 +293,8 @@
   }
   .figure {
     display: block;
+    font-size: clamp(4rem, min(17vw, 14svh), 7rem);
+    white-space: nowrap;
     font-family: var(--font-place), var(--font-sans);
     font-weight: 400;
     line-height: 0.6;
@@ -403,6 +407,10 @@
     margin-top: 0.5rem;
     font-size: 1.125rem;
     line-height: 1.4;
+    text-wrap: balance;
+    @media (max-width: 23.99rem) {
+      font-size: 1rem;
+    }
   }
   .choices {
     display: flex;
@@ -557,8 +565,8 @@ input[type='range']::-moz-range-thumb {
 .stage .wrap {
   position: relative;
 }
-/* One line, so all of it fits in the window while it is held there. */
-.stage h2:not(:lang(ja), :lang(zh)) {
+/* One line each: the first so all of it fits while it is held in the window, the second because it is one long word. */
+:is(.stage, #endorsements) h2:not(:lang(ja), :lang(zh)) {
   font-size: min(11.5vw, 4.25rem);
 }
 /* Not held still in windows too small for all of it: phones held sideways, and the narrowest ones. */
@@ -768,7 +776,7 @@ header nav [aria-current] {
     padding-block: var(--ramp);
   }
   .scene-experience ol {
-    gap: 16svh;
+    gap: 8svh;
     margin-top: 0;
   }
   /* The heading and resume link are too short for shade of their own, so the first job's reaches up behind it. */

@@ -62,7 +62,7 @@ test('header links stay on one line where the full menu begins', async ({ page }
   }
 });
 
-test('the backlog section is never cut off while it is held in view', async ({ page }) => {
+test('the results section is never cut off while it is held in view', async ({ page }) => {
   for (const [width, height] of [
     [320, 568],
     [375, 553],
@@ -80,6 +80,24 @@ test('the backlog section is never cut off while it is held in view', async ({ p
       expect(room, `${locale} at ${width} by ${height}`).toBeGreaterThanOrEqual(0);
     }
   }
+});
+
+test('changing language keeps the section being read', async ({ page }) => {
+  await page.goto('/en#skills');
+  await expect(page.locator('header nav a[href="#skills"]').first()).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+  await page.locator('[popovertarget=languages]').press('Enter');
+  await page.locator('[data-language=de]').press('Enter');
+  await expect(page).toHaveURL(/\/de#skills$/);
+});
+
+test('only the translated addresses say the policy is in English', async ({ page }) => {
+  await page.goto('/en/privacy');
+  await expect(page.locator('.policy [role=note]')).toHaveCount(0);
+  await page.goto('/de/privacy');
+  await expect(page.locator('.policy [role=note]')).toBeVisible();
 });
 
 test('has one h1 and skips no heading level', async ({ page }) => {
@@ -356,12 +374,16 @@ for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
   });
 }
 
-for (const width of [320, 393]) {
-  test(`skills, figures and place names are whole on a ${width} px phone`, async ({ page }) => {
+for (const width of [320, 393, 1024, 1440]) {
+  test(`skills, figures and place names are whole at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 659 });
     await page.goto('/en');
     const cut = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('#skills dl > div, #about dd, [data-choose] span')]
+      [
+        ...document.querySelectorAll<HTMLElement>(
+          '#skills dl > div, #endorsements h2, #proof .figure, [data-choose] span',
+        ),
+      ]
         .filter((el) => {
           const range = document.createRange();
           range.selectNodeContents(el);
@@ -375,7 +397,7 @@ for (const width of [320, 393]) {
     );
     expect(cut).toEqual([]);
     const tops = await page
-      .locator('#about dl:last-of-type > div')
+      .locator('#proof .figure')
       .evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)));
     expect(new Set(tops).size).toBe(2); // Four figures, two by two.
     // "Enchantments" in one piece: two lines at most, for its two words.

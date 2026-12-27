@@ -23,19 +23,23 @@ const { proof } = t;
       <div class="shade" aria-hidden="true"></div>
       <div class="wrap">
         <h2 class="max-w-[33rem]">{proof.heading}</h2>
-        <div class="mt-6 grid max-w-[33rem] grid-cols-[auto_minmax(0,max-content)] items-start justify-start gap-x-8 sm:gap-x-14">
+        <p class="mt-4 text-lg">{proof.caption}</p>
+        <div class="mt-6 grid max-w-[33rem] grid-cols-2 items-start gap-x-6 gap-y-7">
+          {proof.results.map(({ value, label }) => (
+            <p>
+              <strong class="figure">{value}</strong>
+              <span class="mt-3 block leading-snug">{label}</span>
+            </p>
+          ))}
           <p>
-            <strong class="figure text-[clamp(6rem,min(15vw,28svh),13rem)]">409</strong>
-            <span class="mt-4 block text-xl">{proof.before}</span>
+            <strong class="figure">409</strong>
+            <span class="mt-3 block leading-snug">{proof.before}</span>
           </p>
           <p>
-            <strong class="figure text-[clamp(6rem,min(15vw,28svh),13rem)] text-(--glow)">
-              10
-            </strong>
-            <span class="mt-4 block text-xl">{proof.after}</span>
+            <strong class="figure text-(--glow)">10</strong>
+            <span class="mt-3 block leading-snug">{proof.after}</span>
           </p>
         </div>
-        <p class="mt-7 max-w-[33rem] text-lg">{proof.caption}</p>
       </div>
     </div>
   </div>

@@ -17,8 +17,6 @@ export const getStaticPaths = () => locales.map((locale) => ({ params: { locale 
 
 const locale = Astro.params.locale as Locale;
 const t = getMessages(locale);
-// The last figure, 409 to 10, has a section of its own.
-const stats = t.about.stats.slice(0, -1);
 const mainSkills = skillCategories
   .flatMap(({ skills }) => skills.filter(({ main }) => main))
   .sort((a, b) => (b.years ?? 0) - (a.years ?? 0));
@@ -36,7 +34,13 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
         <div class="shade" aria-hidden="true"></div>
         <h1 translate="no">{t.hero.title}</h1>
         <p class="subheading">{t.hero.subtitle}</p>
-        <p class="line">{t.hero.lede}</p>
+        <p class="line">
+          {t.hero.lede}{' '}
+          {/* On the narrowest phones a line of its own would push the box over the falls. */}
+          <strong class="font-semibold min-[24rem]:mt-1 min-[24rem]:block">
+            {t.hero.availability}
+          </strong>
+        </p>
         <div class="choices">
           <a class="button" href="#contact">
             {t.hero.getInTouch}
@@ -70,14 +74,6 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
         <div>
           <dt class="text-xl font-semibold">{title}</dt>
           <dd class="mt-1 text-mist-dim">{description}</dd>
-        </div>
-      ))}
-    </dl>
-    <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12">
-      {stats.map(({ value, label }) => (
-        <div class="flex flex-col-reverse justify-end">
-          <dt class="mt-1 text-balance text-mist-dim">{label}</dt>
-          <dd class="font-place text-5xl leading-[0.8] sm:text-6xl">{value}</dd>
         </div>
       ))}
     </dl>
@@ -122,7 +118,8 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
             “{lead}”
           </blockquote>
           <figcaption class="mt-4">
-            <strong class="font-semibold text-(--glow)">{author}</strong>, {role}
+            <strong class="font-semibold text-(--glow)">{author}</strong>
+            {role && `, ${role}`}
             <span class="block text-mist-dim">{context}</span>
           </figcaption>
           <details class="mt-2">

@@ -11,8 +11,8 @@
   "nav": {
     "trailGuide": "Cómo lidero",
     "trailLog": "Experiencia",
-    "recommendations": "Lo que dicen",
-    "gear": "Herramientas",
+    "recommendations": "Recomendaciones",
+    "gear": "Competencias",
     "contact": "Contacto",
     "backToTop": "Zach Lamb – volver arriba",
     "openMenu": "Abrir menú",
@@ -23,6 +23,7 @@
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
     "lede": "Lidero el equipo de UI en Circadence y sigo entregando funcionalidades full-stack.",
+    "availability": "Abierto a trabajo remoto",
     "getInTouch": "Contactar",
     "learnMore": "Ver mi experiencia",
     "mapLegend": "Secciones de esta página"
@@ -30,29 +31,7 @@
   "about": {
     "heading": "Cómo lidero",
     "body": [
-      "En Circadence, mi equipo desarrolla la interfaz de RangeGPT, una plataforma de IA que simula ciberataques reales sobre hardware en funcionamiento. Marco la dirección del frontend, dirijo nuestro proceso ágil y ayudo a producto a decidir qué viene después."
-    ],
-    "stats": [
-      {
-        "value": "10+",
-        "label": "Años construyendo"
-      },
-      {
-        "value": "5",
-        "label": "Industrias"
-      },
-      {
-        "value": "5 s",
-        "label": "Respuesta de la IA, antes 10"
-      },
-      {
-        "value": "+50%",
-        "label": "Valoraciones positivas de la IA"
-      },
-      {
-        "value": "409→10",
-        "label": "Elementos de backlog a proyectos"
-      }
+      "Llevo más de diez años desarrollando software. En Circadence lidero el equipo que desarrolla la interfaz de RangeGPT, una plataforma de IA que simula ciberataques reales sobre hardware en funcionamiento, y marco la dirección del frontend."
     ],
     "personalNote": "Cuando no estoy en mi escritorio, enseño yoga, recorro los senderos de Colorado o intento resolver el debate de las Oreo de una vez por todas.",
     "inEnglish": "Los detalles siguientes, mi historial laboral y las citas están en inglés."
@@ -74,7 +53,7 @@
     "messagePlaceholder": "¿Qué tienes en mente?",
     "send": "Enviar mensaje",
     "sending": "Enviando…",
-    "successSub": "Tu mensaje está en camino.",
+    "successSub": "Normalmente respondo en un día.",
     "sendAnother": "Enviar otro",
     "orReachOut": "O escríbeme directamente",
     "fallbackError": "Tu mensaje no se envió. Inténtalo de nuevo o escríbeme a la dirección de abajo.",
@@ -85,8 +64,8 @@
   },
   "sections": {
     "experience": "Experiencia",
-    "endorsements": "Lo que dicen",
-    "skills": "Herramientas y credenciales"
+    "endorsements": "Recomendaciones",
+    "skills": "Competencias y credenciales"
   },
   "projects": {
     "heading": "Cómo se hizo este sitio",
@@ -109,7 +88,7 @@
     "degrees": "Formación"
   },
   "skills": {
-    "intro": "Herramientas con las que he entregado productos, y durante cuánto tiempo."
+    "intro": "Herramientas con las que he entregado productos."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -152,10 +131,20 @@
     }
   },
   "proof": {
-    "heading": "Backlog en orden",
+    "heading": "Resultados recientes",
+    "caption": "En Circadence, desde septiembre de 2025.",
+    "results": [
+      {
+        "value": "5 s",
+        "label": "Respuesta de la IA, antes 10"
+      },
+      {
+        "value": "+50%",
+        "label": "Valoraciones positivas de la IA"
+      }
+    ],
     "before": "elementos del backlog",
-    "after": "proyectos estructurados en Linear",
-    "caption": "En Circadence consolidé el backlog en diez proyectos de Linear y establecí la primera cadencia de sprints y retrospectivas fiable del equipo."
+    "after": "proyectos en Linear"
   },
   "painting": {
     "pause": "Pausar",

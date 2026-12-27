@@ -24,12 +24,13 @@ const LAST_UPDATED_ISO = '2026-12-26';
     <h1>{p.pageTitle}</h1>
     <p>{p.lastUpdated}</p>
 
-    <div role="note">
-      <strong>Legal content displayed in English. </strong>
-      This page is available at the same URL in every language but the policy itself is maintained
-      in English for accuracy. If you need this information in another language, please contact{' '}
-      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
-    </div>
+    {locale !== 'en' && (
+      <div role="note">
+        <strong>Legal content displayed in English. </strong>
+        The policy is maintained in English for accuracy. If you need this information in another
+        language, please contact <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+      </div>
+    )}
 
     <div>
       <section aria-labelledby="privacy-at-glance">

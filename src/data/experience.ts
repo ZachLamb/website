@@ -73,7 +73,7 @@ export const experiences: ExperienceEntry[] = [
     endDate: 'Feb 2023',
     ended: 'Company-wide layoff',
     description: [
-      'Acted as Agile Coach teaching Scrum practices to the team',
+      'Coached the team in Scrum',
       'Built the feature members use to choose a healthcare plan',
     ],
     techStack: ['React', 'Jest', 'SASS', 'Ruby on Rails'],
@@ -86,8 +86,8 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Nov 2020',
     endDate: 'Sep 2022',
     description: [
-      'Built multi-million dollar sale promotions powering major revenue events using Vue.js, YAML, SASS, Docker, and AWS',
-      'Created the order-history feature with React, Redux, a custom REST microservice, Commerce Tools, and AWS Cognito as part of a larger Purple customer-accounts initiative',
+      'Built promotions for multi-million-dollar sales with Vue.js, YAML, SASS, Docker, and AWS',
+      'Created the order-history feature with React, Redux, a custom REST microservice, Commerce Tools, and AWS Cognito as part of Purple’s wider customer-accounts project',
       'Built A/B tests for the cart and checkout with React, Redux, and the Google Places API',
       'Raised test coverage by 40% with Jest and React Testing Library',
     ],
@@ -101,10 +101,10 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Nov 2017',
     endDate: 'Nov 2020',
     description: [
-      'Contributed to a SPA powering award-winning corporate learning experiences alongside a small cross-disciplinary startup team',
+      'Helped build a single-page app for award-winning corporate training, on a small cross-disciplinary startup team',
       'Cut project load times from 6 seconds to 500 ms by integrating a new Python API',
-      'Met with clients alongside product owners to refine technical user requirements, reducing project scopes by 30% as measured by Agile story points',
-      'Used my UX background to bridge UX, Dev, and Product teams, driving a 20% productivity increase as measured by burndown charts',
+      'Refined technical requirements with clients and product owners, cutting project scope by 30% in story points',
+      'Used my UX background to help design, development, and product work together, raising productivity 20% on our burndown charts',
     ],
     techStack: ['React', 'Python', 'MobX'],
     featured: true,
@@ -116,7 +116,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Jul 2017',
     endDate: 'Nov 2017',
     description: [
-      'Developed a prototypical dashboard for automating tests on telecommunications equipment using React, Redux, and Webpack',
+      'Built a prototype dashboard for automating tests on telecommunications equipment using React, Redux, and Webpack',
       'Partnered with a backend engineer to wire the dashboard to live data via RethinkDB and WebSockets',
       'Conducted user testing that informed the product roadmap for the following six months',
     ],
@@ -131,7 +131,7 @@ export const experiences: ExperienceEntry[] = [
     endDate: 'Jul 2017',
     description: [
       'Helped clients with animation and UI design needs',
-      'Delivered polished visual assets and interactive prototypes',
+      'Made visual assets and interactive prototypes',
     ],
     techStack: [],
     featured: false,

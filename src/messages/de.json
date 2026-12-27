@@ -11,8 +11,8 @@
   "nav": {
     "trailGuide": "Wie ich führe",
     "trailLog": "Erfahrung",
-    "recommendations": "Stimmen",
-    "gear": "Werkzeuge",
+    "recommendations": "Empfehlungen",
+    "gear": "Kenntnisse",
     "contact": "Kontakt",
     "backToTop": "Zach Lamb – nach oben",
     "openMenu": "Menü öffnen",
@@ -23,6 +23,7 @@
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
     "lede": "Ich leite das UI-Team bei Circadence und entwickle weiterhin selbst Full-Stack-Features.",
+    "availability": "Offen für Remote-Arbeit",
     "getInTouch": "Kontakt aufnehmen",
     "learnMore": "Meine Erfahrung ansehen",
     "mapLegend": "Abschnitte dieser Seite"
@@ -30,29 +31,7 @@
   "about": {
     "heading": "Wie ich führe",
     "body": [
-      "Bei Circadence entwickelt mein Team die Oberfläche von RangeGPT, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich gebe die Richtung im Frontend vor, steuere unseren agilen Prozess und entscheide gemeinsam mit dem Produktteam, was als Nächstes kommt."
-    ],
-    "stats": [
-      {
-        "value": "10+",
-        "label": "Jahre Erfahrung"
-      },
-      {
-        "value": "5",
-        "label": "Branchen"
-      },
-      {
-        "value": "5 s",
-        "label": "KI-Antwortzeit, vorher 10"
-      },
-      {
-        "value": "+50%",
-        "label": "Positive Bewertungen der KI-Antworten"
-      },
-      {
-        "value": "409→10",
-        "label": "Backlog-Einträge zu Projekten"
-      }
+      "Ich entwickle seit mehr als zehn Jahren Software. Bei Circadence leite ich das Team, das die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert, und gebe die Richtung im Frontend vor."
     ],
     "personalNote": "Wenn ich nicht am Schreibtisch sitze, unterrichte ich Yoga, wandere auf Colorados Trails oder versuche, die Oreo-Debatte ein für alle Mal zu klären.",
     "inEnglish": "Die folgenden Details, mein Werdegang und die Zitate sind auf Englisch."
@@ -74,7 +53,7 @@
     "messagePlaceholder": "Was liegt dir auf dem Herzen?",
     "send": "Nachricht senden",
     "sending": "Wird gesendet…",
-    "successSub": "Deine Nachricht ist unterwegs.",
+    "successSub": "Ich antworte in der Regel innerhalb eines Tages.",
     "sendAnother": "Noch eine senden",
     "orReachOut": "Oder schreib mir direkt",
     "fallbackError": "Deine Nachricht wurde nicht gesendet. Versuche es erneut oder schreib mir an die E-Mail-Adresse unten.",
@@ -85,8 +64,8 @@
   },
   "sections": {
     "experience": "Erfahrung",
-    "endorsements": "Stimmen",
-    "skills": "Werkzeuge und Nachweise"
+    "endorsements": "Empfehlungen",
+    "skills": "Kenntnisse und Nachweise"
   },
   "projects": {
     "heading": "Wie diese Seite entstand",
@@ -109,7 +88,7 @@
     "degrees": "Ausbildung"
   },
   "skills": {
-    "intro": "Werkzeuge, mit denen ich Produkte ausgeliefert habe, und wie lange schon."
+    "intro": "Werkzeuge, mit denen ich Produkte ausgeliefert habe."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -152,10 +131,20 @@
     }
   },
   "proof": {
-    "heading": "Backlog aufgeräumt",
+    "heading": "Aktuelle Ergebnisse",
+    "caption": "Bei Circadence, seit September 2025.",
+    "results": [
+      {
+        "value": "5 s",
+        "label": "KI-Antwortzeit, vorher 10"
+      },
+      {
+        "value": "+50%",
+        "label": "Positive Bewertungen der KI-Antworten"
+      }
+    ],
     "before": "Backlog-Einträge",
-    "after": "strukturierte Projekte in Linear",
-    "caption": "Bei Circadence habe ich das Backlog in zehn Linear-Projekte überführt und den ersten verlässlichen Sprint-Rhythmus mit Retros im Team etabliert."
+    "after": "Projekte in Linear"
   },
   "painting": {
     "pause": "Anhalten",
