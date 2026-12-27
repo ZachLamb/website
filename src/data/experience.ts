@@ -73,7 +73,7 @@ export const experiences: ExperienceEntry[] = [
     endDate: 'Feb 2023',
     ended: 'Company-wide layoff',
     description: [
-      'Acted as Agile Coach teaching Scrum practices to the team',
+      'Served as Agile Coach, teaching the team Scrum practices',
       'Built the feature members use to choose a healthcare plan',
     ],
     techStack: ['React', 'Jest', 'SASS', 'Ruby on Rails'],
@@ -86,7 +86,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Nov 2020',
     endDate: 'Sep 2022',
     description: [
-      'Built multi-million dollar sale promotions powering major revenue events using Vue.js, YAML, SASS, Docker, and AWS',
+      'Built multi-million-dollar sale promotions with Vue.js, YAML, SASS, Docker, and AWS',
       'Created the order-history feature with React, Redux, a custom REST microservice, Commerce Tools, and AWS Cognito as part of a larger Purple customer-accounts initiative',
       'Built A/B tests for the cart and checkout with React, Redux, and the Google Places API',
       'Raised test coverage by 40% with Jest and React Testing Library',
@@ -101,7 +101,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Nov 2017',
     endDate: 'Nov 2020',
     description: [
-      'Contributed to a SPA powering award-winning corporate learning experiences alongside a small cross-disciplinary startup team',
+      'Worked in a small cross-disciplinary startup team on the single-page app behind award-winning corporate learning experiences',
       'Cut project load times from 6 seconds to 500 ms by integrating a new Python API',
       'Met with clients alongside product owners to refine technical user requirements, reducing project scopes by 30% as measured by Agile story points',
       'Used my UX background to bridge UX, Dev, and Product teams, driving a 20% productivity increase as measured by burndown charts',
@@ -116,7 +116,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Jul 2017',
     endDate: 'Nov 2017',
     description: [
-      'Developed a prototypical dashboard for automating tests on telecommunications equipment using React, Redux, and Webpack',
+      'Built a prototype dashboard for automating tests on telecommunications equipment using React, Redux, and Webpack',
       'Partnered with a backend engineer to wire the dashboard to live data via RethinkDB and WebSockets',
       'Conducted user testing that informed the product roadmap for the following six months',
     ],

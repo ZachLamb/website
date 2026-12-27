@@ -18,7 +18,7 @@ export const services: ServiceEntry[] = [
     title: 'Agile delivery',
     icon: 'repeat',
     description:
-      'I run sprints, retros, and the backlog. I’m a Certified ScrumMaster, and I’ve coached a team in Scrum.',
+      'I run sprints, retros, and the backlog, and I’m always looking for tools and processes that help my team move faster. I brought Claude Code and MCP into our daily work. I’m a Certified ScrumMaster, and I’ve coached a team in Scrum.',
   },
   {
     id: 'product-roadmap',
@@ -32,6 +32,6 @@ export const services: ServiceEntry[] = [
     title: 'Full-stack features',
     icon: 'code',
     description:
-      'I build features from the React front end through to the services behind them, including LLM-powered tools. I also brought Claude Code and MCP into the team’s daily work.',
+      'I build features from the React front end through to the services behind them, including LLM-powered tools.',
   },
 ];

@@ -176,7 +176,7 @@ EXPERIENCE = [
         "end": "Feb 2023",
         "bullets": [
             "Built the feature members use to choose a healthcare plan",
-            "Acted as Agile Coach teaching Scrum practices to the team",
+            "Served as Agile Coach, teaching the team Scrum practices",
             "Standardized testing to make code more reliable",
         ],
         "stack": "React · Jest · SASS · Ruby on Rails",
@@ -188,7 +188,7 @@ EXPERIENCE = [
         "start": "Nov 2020",
         "end": "Sep 2022",
         "bullets": [
-            "Built multi-million dollar sale promotions powering major revenue events using Vue.js, YAML, SASS, Docker, and AWS",
+            "Built multi-million-dollar sale promotions with Vue.js, YAML, SASS, Docker, and AWS",
             "Created the order-history feature with React, Redux, a custom REST microservice, Commerce Tools, and AWS Cognito as part of a larger Purple customer-accounts initiative",
             "Built A/B tests for the cart and checkout with React, Redux, and the Google Places API",
             "Raised test coverage by 40% with Jest and React Testing Library",
@@ -201,7 +201,7 @@ EXPERIENCE = [
         "start": "Nov 2017",
         "end": "Nov 2020",
         "bullets": [
-            "Contributed to a SPA powering award-winning corporate learning experiences alongside a small cross-disciplinary startup team",
+            "Worked in a small cross-disciplinary startup team on the single-page app behind award-winning corporate learning experiences",
             "Cut project load times from 6 seconds to 500 ms by integrating a new Python API",
             "Met with clients alongside product owners to refine technical user requirements, reducing project scopes by 30% as measured by Agile story points",
             "Used my UX background to bridge UX, Dev, and Product teams, driving a 20% productivity increase as measured by burndown charts",
