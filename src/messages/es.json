@@ -6,7 +6,7 @@
   "site": {
     "name": "Zach Lamb",
     "title": "Lead UI Developer",
-    "description": "Lead UI Developer en Circadence. Lidero el equipo de ingeniería de UI, dirijo nuestro proceso ágil, ayudo a definir el roadmap de producto y entrego funcionalidades full-stack en React y TypeScript."
+    "description": "Lead UI Developer en Circadence, donde mi equipo desarrolla la interfaz de RangeGPT, una plataforma de IA que simula ciberataques reales sobre hardware en funcionamiento. También entrego funcionalidades full-stack en React y TypeScript."
   },
   "notFound": {
     "heading": "Esta página no existe",
@@ -76,7 +76,7 @@
   },
   "projects": {
     "heading": "Cómo se hizo este sitio",
-    "text": "Son fotos mías, repintadas como cuadros vivos. La imagen nunca cambia; el agua se mueve porque cambian sus colores, como en los juegos de los años noventa. Un motor escrito en Rust la dibuja en tu tarjeta gráfica.",
+    "text": "Son fotos mías, repintadas para que el agua se mueva. Solo cambian los colores, como en los juegos de los años noventa. Un motor escrito en Rust lo dibuja todo en tu tarjeta gráfica.",
     "built": "El resto es HTML sencillo en seis idiomas, hecho con Astro. Se lee bien sin JavaScript y se queda quieto si has pedido menos movimiento. Lo construí con Claude Code.",
     "visit": "Ver los nueve lugares",
     "how": "Cómo funcionan las pinturas"

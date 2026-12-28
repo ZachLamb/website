@@ -33,7 +33,7 @@ export const subProcessors: readonly SubProcessor[] = [
     name: 'Vercel',
     url: 'https://vercel.com/legal/privacy-policy',
     purpose:
-      'hosts the site and provides privacy-preserving aggregate analytics. Aggregate metrics only; the script does not set cookies and does not build an individual profile of you.',
+      'hosts the site and counts page visits in aggregate. The script does not set cookies and does not build an individual profile of you.',
   },
   {
     id: 'resend',

@@ -6,7 +6,7 @@
   "site": {
     "name": "Zach Lamb",
     "title": "UI 开发负责人",
-    "description": "Circadence 的 UI 开发负责人。我带领 UI 工程团队，主持团队的敏捷流程，参与制定产品路线图，并使用 React 和 TypeScript 交付全栈功能。"
+    "description": "Circadence 的 UI 开发负责人。我的团队开发 RangeGPT 的界面，这是一个在真实硬件上模拟真实网络攻击的 AI 平台。我也使用 React 和 TypeScript 交付全栈功能。"
   },
   "notFound": {
     "heading": "此页面不存在",
@@ -76,7 +76,7 @@
   },
   "projects": {
     "heading": "这个网站是怎么做的",
-    "text": "这些是我自己拍的照片，重新绘制成会动的画。画面本身从不改变，水会流动是因为颜色在变化，就像上世纪九十年代的游戏那样。画面由 Rust 编写的引擎在你的显卡上绘制。",
+    "text": "这些是我自己拍的照片，重新绘制后水会流动。变化的只有颜色，就像上世纪九十年代的游戏那样。画面由 Rust 编写的引擎在你的显卡上绘制。",
     "built": "其余部分是用 Astro 构建的纯 HTML，提供六种语言。没有 JavaScript 也能正常阅读；如果你设置了减少动态效果，画面会保持静止。我用 Claude Code 构建了它。",
     "visit": "查看全部九个地点",
     "how": "画面的原理"

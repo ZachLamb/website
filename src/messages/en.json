@@ -6,7 +6,7 @@
   "site": {
     "name": "Zach Lamb",
     "title": "Lead UI Developer",
-    "description": "Lead UI Developer at Circadence. I lead the UI engineering team, run our agile process, help shape the product roadmap, and ship full-stack features in React and TypeScript."
+    "description": "Lead UI Developer at Circadence, where my team builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I also ship full-stack features in React and TypeScript."
   },
   "notFound": {
     "heading": "This page doesn’t exist",
@@ -76,7 +76,7 @@
   },
   "projects": {
     "heading": "How this site was made",
-    "text": "These are my own photos, repainted as living pictures. The image never changes; the water moves because its colors do, the way 1990s games did it. A Rust engine draws it on your graphics chip.",
+    "text": "These are my own photos, repainted so the water moves. Only the colors change, the way they did in 1990s games. A Rust engine draws it all on your graphics chip.",
     "built": "The rest is plain HTML in six languages, built with Astro. It reads fine without JavaScript, and it holds still if you’ve asked for less motion. I built it with Claude Code.",
     "visit": "See all nine places",
     "how": "How the paintings work"
@@ -99,7 +99,7 @@
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
-    "pageDescription": "How I handle information you share with this site — contact form data, analytics, and your rights under EU/UK privacy law.",
+    "pageDescription": "How I handle your contact form messages and page-visit analytics, and your rights under EU/UK privacy law.",
     "lastUpdated": "Last updated: 26 December 2026",
     "atGlance": {
       "heading": "At a glance",
@@ -117,7 +117,7 @@
     },
     "retention": {
       "heading": "How long I keep it",
-      "body": "Contact-form emails are retained for as long as our conversation is active and up to 24 months after the last reply, after which I delete them. You can ask for earlier deletion at any time. Vercel Analytics retains aggregate data per its own retention policy."
+      "body": "I keep contact-form emails while our conversation is active and for up to 24 months after the last reply, then delete them. You can ask for earlier deletion at any time. Vercel Analytics retains aggregate data per its own retention policy."
     },
     "rights": {
       "heading": "Your rights (EU/UK)",
@@ -125,7 +125,7 @@
     },
     "cookies": {
       "heading": "Cookies",
-      "body": "I set a single functional cookie — NEXT_LOCALE — to remember your language preference. I do not set tracking, advertising, or third-party analytics cookies."
+      "body": "I set one functional cookie, NEXT_LOCALE, to remember your language preference. I do not set tracking, advertising, or third-party analytics cookies."
     },
     "thirdParties": {
       "heading": "Third parties",
@@ -134,7 +134,7 @@
     },
     "contact": {
       "heading": "Privacy questions",
-      "body": "For any privacy-related question, the fastest path is email:"
+      "body": "For any privacy question, email is fastest:"
     }
   },
   "proof": {
