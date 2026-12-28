@@ -13,7 +13,7 @@
     "home": "Go to home page"
   },
   "nav": {
-    "trailGuide": "How I lead",
+    "trailGuide": "What I do",
     "trailLog": "Experience",
     "recommendations": "Recommendations",
     "gear": "Skills",
@@ -27,16 +27,18 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "I lead the UI team at Circadence, and I still ship full-stack features.",
+    "lede": "I lead a team that develops cybersecurity training tools for emerging threats around the world.",
+    "ledeShort": "I lead a team at Circadence that builds cybersecurity training for emerging threats worldwide.",
     "availability": "Open to remote",
     "getInTouch": "Get in touch",
     "learnMore": "See my experience",
     "mapLegend": "Sections on this page"
   },
   "about": {
-    "heading": "How I lead",
+    "heading": "What I do",
     "body": [
-      "I’ve been building software for more than ten years. At Circadence, I lead the team that builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware, and I set its frontend direction."
+      "I’ve been building software for more than ten years. At Circadence, I lead the team that builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I set its frontend direction, and I’m the lead technical contact for our partnership with NTT Data Japan.",
+      "RangeGPT’s needs are unique, so I’m always looking into the newest LLM techniques and tools. I’ve used Langfuse traces and prompt evals to improve its answers, and built custom MCP connections so clients can securely add their own context."
     ],
     "personalNote": "When I’m not at my desk, I’m teaching yoga, hiking Colorado’s trails, or trying to settle the Oreo debate once and for all.",
     "inEnglish": "The details below, my job history and the quotes are in English."

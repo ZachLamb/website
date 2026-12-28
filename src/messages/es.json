@@ -13,7 +13,7 @@
     "home": "Ir a la página de inicio"
   },
   "nav": {
-    "trailGuide": "Cómo lidero",
+    "trailGuide": "Qué hago",
     "trailLog": "Experiencia",
     "recommendations": "Recomendaciones",
     "gear": "Competencias",
@@ -27,16 +27,18 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "Lidero el equipo de UI en Circadence y sigo entregando funcionalidades full-stack.",
+    "lede": "Lidero un equipo que desarrolla herramientas de formación en ciberseguridad para amenazas emergentes en todo el mundo.",
+    "ledeShort": "En Circadence lidero un equipo de formación en ciberseguridad ante nuevas amenazas.",
     "availability": "Abierto a trabajo remoto",
     "getInTouch": "Contactar",
     "learnMore": "Ver mi experiencia",
     "mapLegend": "Secciones de esta página"
   },
   "about": {
-    "heading": "Cómo lidero",
+    "heading": "Qué hago",
     "body": [
-      "Llevo más de diez años desarrollando software. En Circadence lidero el equipo que desarrolla la interfaz de RangeGPT, una plataforma de IA que simula ciberataques reales sobre hardware en funcionamiento, y marco la dirección del frontend."
+      "Llevo más de diez años desarrollando software. En Circadence lidero el equipo que desarrolla la interfaz de RangeGPT, una plataforma de IA que simula ciberataques reales sobre hardware en funcionamiento. Marco la dirección del frontend y soy el contacto técnico principal en nuestra colaboración con NTT Data Japan.",
+      "Las necesidades de RangeGPT son únicas, así que siempre estoy explorando las técnicas y herramientas más nuevas para LLM. He usado trazas de Langfuse y evaluaciones de prompts para mejorar sus respuestas, y he creado conexiones MCP a medida para que los clientes añadan su propio contexto de forma segura."
     ],
     "personalNote": "Cuando no estoy en mi escritorio, enseño yoga, recorro los senderos de Colorado o intento resolver el debate de las Oreo de una vez por todas.",
     "inEnglish": "Los detalles siguientes, mi historial laboral y las citas están en inglés."

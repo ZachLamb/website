@@ -35,11 +35,10 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
         <h1 translate="no">{t.hero.title}</h1>
         <p class="subheading">{t.hero.subtitle}</p>
         <p class="line">
-          {t.hero.lede}{' '}
-          {/* On the narrowest phones a line of its own would push the box over the falls. */}
-          <strong class="font-semibold min-[24rem]:mt-1 min-[24rem]:block">
-            {t.hero.availability}
-          </strong>
+          {/* Phones get a shorter line, with this beside it, so the box stays below the falls. */}
+          <span class="sm:hidden">{t.hero.ledeShort}</span>
+          <span class="max-sm:hidden">{t.hero.lede}</span>{' '}
+          <strong class="font-semibold sm:mt-1 sm:block">{t.hero.availability}</strong>
         </p>
         <div class="choices">
           <a class="button" href="#contact">

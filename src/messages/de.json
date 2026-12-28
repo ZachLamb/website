@@ -13,7 +13,7 @@
     "home": "Zur Startseite"
   },
   "nav": {
-    "trailGuide": "Wie ich führe",
+    "trailGuide": "Was ich mache",
     "trailLog": "Erfahrung",
     "recommendations": "Empfehlungen",
     "gear": "Kenntnisse",
@@ -27,16 +27,18 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "Ich leite das UI-Team bei Circadence und entwickle weiterhin selbst Full-Stack-Features.",
+    "lede": "Ich leite ein Team, das Cybersicherheits-Trainingstools für neue Bedrohungen weltweit entwickelt.",
+    "ledeShort": "Bei Circadence leite ich ein Team für Cybersicherheitstraining.",
     "availability": "Offen für Remote-Arbeit",
     "getInTouch": "Kontakt aufnehmen",
     "learnMore": "Meine Erfahrung ansehen",
     "mapLegend": "Abschnitte dieser Seite"
   },
   "about": {
-    "heading": "Wie ich führe",
+    "heading": "Was ich mache",
     "body": [
-      "Ich entwickle seit mehr als zehn Jahren Software. Bei Circadence leite ich das Team, das die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert, und gebe die Richtung im Frontend vor."
+      "Ich entwickle seit mehr als zehn Jahren Software. Bei Circadence leite ich das Team, das die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich gebe die Richtung im Frontend vor und bin der wichtigste technische Ansprechpartner für unsere Partnerschaft mit NTT Data Japan.",
+      "RangeGPT stellt einzigartige Anforderungen, deshalb beschäftige ich mich ständig mit den neuesten LLM-Techniken und -Tools. Mit Langfuse-Traces und Prompt-Evals habe ich die Antworten verbessert und eigene MCP-Verbindungen entwickelt, über die Kunden ihren eigenen Kontext sicher einbinden können."
     ],
     "personalNote": "Wenn ich nicht am Schreibtisch sitze, unterrichte ich Yoga, wandere auf Colorados Trails oder versuche, die Oreo-Debatte ein für alle Mal zu klären.",
     "inEnglish": "Die folgenden Details, mein Werdegang und die Zitate sind auf Englisch."
