@@ -1,73 +1,41 @@
-export type Skill = {
-  name: string;
-  /** Left out for practices, where a count of years says little. */
-  years?: number;
-  /** The few to name first, with their years drawn. */
-  main?: true;
-};
-
 export type SkillCategory = {
   id: string;
   name: string;
-  skills: Skill[];
+  skills: string[];
+  /** Where it was used, or how. */
+  note?: string;
 };
 
-/**
- * Skills with years of professional experience (derived from work history).
- * Update years as your experience grows.
- */
+/** Only what is in use now or worth an interview question, newest work first. The resume has the older tools. */
 export const skillCategories: SkillCategory[] = [
   {
-    id: 'practices',
-    name: 'Leadership and practices',
-    skills: [
-      { name: 'Agile/Scrum' },
-      { name: 'Product Management' },
-      { name: 'Cross-functional Leadership' },
-      { name: 'Product Design' },
-      { name: 'UI/UX' },
-      { name: 'E2E Testing' },
-      { name: 'AI/LLM Integration' },
-    ],
+    id: 'ai',
+    name: 'AI and LLMs',
+    skills: ['Frontier models', 'Prompt evals', 'Langfuse', 'MCP', 'Claude Code', 'Agent configs'],
+    note: 'I experiment with every major frontier model I can get my hands on, and I’m always looking for new skills to improve what I get out of them.',
   },
   {
     id: 'frontend',
     name: 'Frontend',
-    skills: [
-      { name: 'React', years: 8, main: true },
-      { name: 'TypeScript', years: 4, main: true },
-      { name: 'Next.js', years: 2 },
-      { name: 'Vue.js', years: 2 },
-      { name: 'GraphQL', years: 2, main: true },
-      { name: 'Redux', years: 2 },
-      { name: 'HTML/CSS', years: 10 },
-      { name: 'SASS', years: 3 },
-      { name: 'Tailwind CSS', years: 3 },
-    ],
+    skills: ['React', 'TypeScript', 'Vite', 'GraphQL', 'Tailwind CSS', 'Design systems'],
+    note: 'React since 2017, most recently for an AI canvas that turns LLM responses into working UI.',
   },
   {
-    id: 'backend',
-    name: 'Backend',
-    skills: [
-      { name: 'Ruby on Rails', years: 1 },
-      { name: 'Python', years: 3, main: true },
-      { name: 'Django', years: 2 },
-      { name: 'Node.js', years: 4, main: true },
-    ],
+    id: 'backend-cloud',
+    name: 'Backend and cloud',
+    skills: ['Azure', 'Google Cloud', 'AWS', 'Docker', 'Node.js', 'Python'],
+    note: 'Mostly Azure today, with Google Cloud for some environments and for offline, air-gapped deployments.',
   },
   {
-    id: 'tools-infrastructure',
-    name: 'Tools and infrastructure',
-    skills: [
-      { name: 'Docker', years: 2 },
-      { name: 'AWS', years: 2, main: true },
-      { name: 'Git', years: 10 },
-      { name: 'Jest', years: 3 },
-      { name: 'Cypress', years: 1 },
-      { name: 'Webpack', years: 3 },
-    ],
+    id: 'quality',
+    name: 'Testing and performance',
+    skills: ['Playwright', 'Jest', 'End-to-end testing', 'Lighthouse'],
+    note: 'Built an end-to-end testing framework at StellarFi that caught two major bugs in account creation.',
+  },
+  {
+    id: 'leadership',
+    name: 'Leadership',
+    skills: ['Agile and Scrum', 'Roadmaps', 'Hiring processes', 'Cross-team delivery'],
+    note: 'Currently across two software teams and a hardware team, for our partnership with NTT Data Japan.',
   },
 ];
-
-/** Max years used for bar scale (for consistent infographic proportions) */
-export const maxYearsForScale = 10;

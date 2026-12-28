@@ -651,21 +651,6 @@ input[type='range']::-moz-range-thumb {
   padding-bottom: 0;
 }
 
-/* One pixel for each year. */
-.years {
-  display: flex;
-  align-items: center;
-}
-.years > span:first-child {
-  display: flex;
-  gap: 3px;
-}
-.years i {
-  width: clamp(6px, 2vw, 10px);
-  height: 14px;
-  background: var(--glow);
-}
-
 /* The painting. The still and the canvas share one box and one crop, so the change between them doesn't show. */
 .painting {
   position: fixed;
