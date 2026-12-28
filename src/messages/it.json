@@ -8,6 +8,10 @@
     "title": "Lead UI Developer",
     "description": "Lead UI Developer in Circadence. Guido il team di ingegneria UI, gestisco il nostro processo agile, contribuisco a definire la roadmap di prodotto e sviluppo funzionalità full-stack in React e TypeScript."
   },
+  "notFound": {
+    "heading": "Questa pagina non esiste",
+    "home": "Vai alla pagina iniziale"
+  },
   "nav": {
     "trailGuide": "Come guido",
     "trailLog": "Esperienza",

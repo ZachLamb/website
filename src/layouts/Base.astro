@@ -152,6 +152,9 @@ const person = toJsonLd({
         >
           <span class="sr-only">{t.nav.selectLanguage}:</span>
           {localeNames[locale]}
+          <svg viewBox="0 0 12 8" class="w-3" fill="currentColor" aria-hidden="true">
+            <path d="M0 0h4v2h4V0h4v3h-2v2H8v3H4V5H2V3H0z"></path>
+          </svg>
         </button>
         <button
           type="button"
@@ -250,7 +253,8 @@ const person = toJsonLd({
       <slot />
     </main>
 
-    <footer class="relative">
+    <footer class:list={['relative', pausable && 'over-painting']}>
+      {pausable && <div class="shade" aria-hidden="true" />}
       <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <p class="mr-auto py-2">
           &copy; {new Date().getFullYear()}&nbsp;<span translate="no">{t.site.name}</span>

@@ -8,6 +8,10 @@
     "title": "Lead UI Developer",
     "description": "Lead UI Developer at Circadence. I lead the UI engineering team, run our agile process, help shape the product roadmap, and ship full-stack features in React and TypeScript."
   },
+  "notFound": {
+    "heading": "This page doesn’t exist",
+    "home": "Go to home page"
+  },
   "nav": {
     "trailGuide": "How I lead",
     "trailLog": "Experience",

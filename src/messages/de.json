@@ -8,6 +8,10 @@
     "title": "Lead UI Developer",
     "description": "Lead UI Developer bei Circadence. Ich leite das UI-Engineering-Team, steuere unseren agilen Prozess, gestalte die Produkt-Roadmap mit und liefere Full-Stack-Features in React und TypeScript."
   },
+  "notFound": {
+    "heading": "Diese Seite gibt es nicht",
+    "home": "Zur Startseite"
+  },
   "nav": {
     "trailGuide": "Wie ich führe",
     "trailLog": "Erfahrung",
@@ -41,7 +45,7 @@
     "backToTop": "Nach oben",
     "resume": "Lebenslauf ansehen",
     "viewResume": "Lebenslauf ansehen (öffnet in neuem Tab)",
-    "privacy": "Privacy"
+    "privacy": "Datenschutz"
   },
   "contact": {
     "heading": "Kontakt aufnehmen",

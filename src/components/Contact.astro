@@ -1,10 +1,10 @@
 ---
 import { contactEmail as email, siteConfig } from '@/data/site';
 import { socialLinks } from '@/data/social';
-import type { Messages } from '@/lib/i18n';
+import type { Locale, Messages } from '@/lib/i18n';
 
-type Props = { t: Messages };
-const { t } = Astro.props;
+type Props = { t: Messages; locale: Locale };
+const { t, locale } = Astro.props;
 const c = t.contact;
 ---
 
@@ -59,7 +59,19 @@ const c = t.contact;
         placeholder={c.messagePlaceholder}
       ></textarea>
     </label>
-    <button class="button justify-self-start">{c.send}</button>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <button class="button">{c.send}</button>
+      {/* In a new tab, so that what is typed stays. */}
+      <a
+        class="link flex min-h-11 items-center"
+        href={`/${locale}/privacy`}
+        target="_blank"
+        rel="noopener"
+      >
+        {t.footer.privacy}
+        <span class="sr-only">&nbsp;({t.common.newTab})</span>
+      </a>
+    </div>
     <p role="status" class="note min-h-7 text-lg"></p>
   </form>
   <div data-sent hidden>

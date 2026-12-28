@@ -421,13 +421,30 @@
   }
 }
 
+/* The pixel letters are Latin only, and smaller than these. */
+.title-card .subheading:is(:lang(ja), :lang(zh)) {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* Shade that starts in dots and runs to the end of the page. */
+.over-painting {
+  --ink: var(--sky, #0f211f);
+  padding-top: var(--ramp);
+
+  .shade {
+    mask:
+      url('../assets/dither-down.png') top / var(--dot) var(--ramp) repeat-x,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--ramp)) no-repeat;
+  }
+}
+
 /* A place's name, in the open painting above the scene where it first appears. */
 .place {
   position: absolute;
   top: 5svh;
   left: max(1.25rem, 50vw - 34.75rem);
-  max-width: calc(100% - 2.5rem);
-  background: color-mix(in srgb, var(--ink) 85%, transparent);
+  max-width: min(100% - 2.5rem, 19rem);
   padding: 0.5rem 0.875rem 0.625rem;
   opacity: 0;
   visibility: hidden;
@@ -435,6 +452,33 @@
     opacity 0.4s,
     visibility 0.4s;
   z-index: 1; /* Above the next words' shade, which reaches up to it in low windows. */
+}
+@media (min-width: 64rem) {
+  .place {
+    max-width: none;
+  }
+}
+/* Corners one big pixel deep, like the buttons'. Apart from the plate, so no focus ring is cut off. */
+.place::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--ink) 85%, transparent);
+  clip-path: polygon(
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px),
+    0 4px,
+    4px 4px
+  );
+  content: '';
 }
 /* The whole plate can be tapped. */
 .whole-plate::after {
@@ -536,6 +580,19 @@ input[type='range']::-moz-range-thumb {
 @media (hover: hover) {
   input[type='range']:hover::-webkit-slider-thumb {
     background: var(--glow);
+  }
+}
+
+/* Windows' high contrast takes backgrounds away, and shows outlines that are otherwise clear. */
+@media (forced-colors: active) {
+  input[type='range'] {
+    appearance: auto;
+  }
+  [data-choose] img {
+    outline: none;
+  }
+  [data-choose][aria-pressed='true'] img {
+    outline: 4px solid Highlight;
   }
 }
 
@@ -797,8 +854,11 @@ header:has(#menu:popover-open) .menu-button .is-open {
     font-weight: 400;
     line-height: 0.85;
   }
+  h1 + p {
+    margin-top: 1rem;
+  }
   > * {
-    width: min(100% - 2.5rem, 44rem);
+    width: min(100% - 2.5rem, 36rem); /* About 70 letters. */
     margin-inline: auto;
   }
   section {

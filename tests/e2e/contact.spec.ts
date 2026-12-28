@@ -43,6 +43,17 @@ test("says it in the page's language after too many messages, and keeps what was
   await expect(page.locator('form button')).toBeEnabled();
 });
 
+test('takes a half-written message along to another language, once', async ({ page }) => {
+  await page
+    .locator('[popovertarget=languages]:visible, [popovertarget=menu]:visible')
+    .press('Enter');
+  await page.locator('[data-language=de]:visible').press('Enter');
+  await expect(page).toHaveURL(/\/de/);
+  await expect(page.locator('form [name=message]')).toHaveValue('Hello there');
+  await expect(page.locator('form [name=email]')).toHaveValue('ada@example.com');
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+});
+
 test('asks for a whole email address before sending', async ({ page }) => {
   let sent = false;
   await page.route('/api/contact', (route) => {
