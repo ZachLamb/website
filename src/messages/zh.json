@@ -8,6 +8,10 @@
     "title": "UI 开发负责人",
     "description": "Circadence 的 UI 开发负责人。我带领 UI 工程团队，主持团队的敏捷流程，参与制定产品路线图，并使用 React 和 TypeScript 交付全栈功能。"
   },
+  "notFound": {
+    "heading": "此页面不存在",
+    "home": "前往首页"
+  },
   "nav": {
     "trailGuide": "我的领导方式",
     "trailLog": "经历",
@@ -41,7 +45,7 @@
     "backToTop": "返回顶部",
     "resume": "查看简历",
     "viewResume": "查看简历（在新标签页中打开）",
-    "privacy": "Privacy"
+    "privacy": "隐私"
   },
   "contact": {
     "heading": "联系我",

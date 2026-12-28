@@ -1,6 +1,7 @@
 ---
 // Answers every address that has no page of its own: "/", links without a language, and mistakes.
 import Base from '@/layouts/Base.astro';
+import { defaultLocale, getMessages, isValidLocale } from '@/lib/i18n';
 import { redirectFor } from '@/lib/redirect';
 
 export const prerender = false;
@@ -12,14 +13,17 @@ const to = redirectFor(
 );
 if (to) return new Response(null, { status: 307, headers: { location: to } });
 Astro.response.status = 404;
+const segment = Astro.url.pathname.split('/')[1] ?? '';
+const locale = isValidLocale(segment) ? segment : defaultLocale;
+const t = getMessages(locale).notFound;
 ---
 
-<Base title="Page not found | Zach Lamb" description="This page doesn’t exist." noindex>
+<Base {locale} title={`${t.heading} | Zach Lamb`} description={t.heading} noindex>
   <section class="wrap min-h-[70vh] py-32">
-    <h1 class="font-place text-7xl leading-none">This page doesn’t exist</h1>
+    <h1 class="font-place text-7xl leading-none">{t.heading}</h1>
     <p class="mt-6 text-xl">
-      <a class="link" href="/en">
-        Go to home page
+      <a class="link inline-flex min-h-11 items-center" href={`/${locale}`}>
+        {t.home}
       </a>
     </p>
   </section>

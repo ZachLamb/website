@@ -128,10 +128,14 @@ const choices = await Promise.all(
             <p data-about={id} hidden={i > 0}>
               <span class="sr-only">{name}, </span>
               {where}
-              <FullScreen {t} {id} class="mt-1 flex w-fit" />
             </p>
           ))}
         </div>
+        {choices.map(({ id }, i) => (
+          <div data-about={id} hidden={i > 0}>
+            <FullScreen {t} {id} />
+          </div>
+        ))}
       </div>
     </div>
   </div>

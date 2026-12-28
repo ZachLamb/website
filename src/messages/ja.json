@@ -8,6 +8,10 @@
     "title": "リードUIデベロッパー",
     "description": "CircadenceのリードUIデベロッパー。UIエンジニアリングチームを率い、アジャイルプロセスを運営し、プロダクトロードマップの策定に関わりながら、ReactとTypeScriptでフルスタックの機能を開発しています。"
   },
+  "notFound": {
+    "heading": "このページは存在しません",
+    "home": "ホームページへ"
+  },
   "nav": {
     "trailGuide": "リードの仕方",
     "trailLog": "経歴",
@@ -41,7 +45,7 @@
     "backToTop": "トップへ戻る",
     "resume": "履歴書を見る",
     "viewResume": "履歴書を見る（新しいタブで開く）",
-    "privacy": "Privacy"
+    "privacy": "プライバシー"
   },
   "contact": {
     "heading": "お問い合わせ",

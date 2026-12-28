@@ -17,7 +17,28 @@ function check(field: HTMLInputElement | HTMLTextAreaElement): void {
   if (typeMismatch || patternMismatch) field.setCustomValidity(root.dataset.wholeEmail!);
   else if (field.value && !field.value.trim()) field.setCustomValidity(root.dataset.blank!);
 }
-for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field')) {
+const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field');
+
+/** What was typed goes along to the page in another language, and is forgotten as soon as it is there. */
+const DRAFT = 'draft';
+for (const link of document.querySelectorAll('[data-language]')) {
+  link.addEventListener('click', () => {
+    try {
+      sessionStorage.setItem(DRAFT, JSON.stringify([...fields].map(({ value }) => value)));
+    } catch (error) {
+      console.warn('The message could not be kept:', error); // Storage can be turned off.
+    }
+  });
+}
+try {
+  const draft: unknown = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null');
+  sessionStorage.removeItem(DRAFT);
+  if (Array.isArray(draft)) fields.forEach((field, i) => (field.value ||= String(draft[i] ?? '')));
+} catch (error) {
+  console.warn('The message could not be brought back:', error);
+}
+
+for (const field of fields) {
   field.addEventListener('input', () => check(field));
   check(field); // Browsers may bring back what was typed before a reload.
 }

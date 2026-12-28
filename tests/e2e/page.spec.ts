@@ -296,6 +296,24 @@ test('a missing page says so, and leads home', async ({ page }) => {
   await expect(page).toHaveURL(/\/en$/);
 });
 
+test('a missing page speaks the language of its address', async ({ page }) => {
+  await page.goto('/de/nope');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Diese Seite gibt es nicht');
+  await page.getByRole('link', { name: 'Zur Startseite' }).click();
+  await expect(page).toHaveURL(/\/de$/);
+});
+
+test('high contrast marks only the chosen place', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/en');
+  test.skip(!(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)));
+  const outlined = await page
+    .locator('[data-choose] img')
+    .evaluateAll((all) => all.filter((e) => getComputedStyle(e).outlineStyle !== 'none').length);
+  expect(outlined).toBe(1);
+});
+
 test('loads under its content policy, with little script before the painting', async ({ page }) => {
   const problems: string[] = [];
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
