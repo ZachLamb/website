@@ -434,6 +434,13 @@
   transition:
     opacity 0.4s,
     visibility 0.4s;
+  z-index: 1; /* Above the next words' shade, which reaches up to it in low windows. */
+}
+/* The whole plate can be tapped. */
+.whole-plate::after {
+  position: absolute;
+  inset: 0;
+  content: '';
 }
 /* The painting says where it is, so a name is never over another place. */
 .painting[data-place='avalanche-lake'] ~ * [data-at='avalanche-lake'],
@@ -535,8 +542,9 @@ input[type='range']::-moz-range-thumb {
 /* 409 pixels gather while this stays in view. */
 .scene-proof {
   position: relative;
-  height: 180svh;
-  padding-top: 20svh; /* Open painting, as above the other scenes. */
+  height: calc(180svh + 5rem);
+  /* Open painting, as above the other scenes, and more because these words nearly fill the window. */
+  padding-top: calc(20svh + 5rem);
 }
 .stage {
   position: sticky;
@@ -719,6 +727,63 @@ header nav [aria-current] {
   .menu a:hover {
     text-decoration: underline;
     text-underline-offset: 0.3em;
+  }
+}
+
+.menu-button .is-open,
+header:has(#menu:popover-open) .menu-button .is-closed {
+  display: none;
+}
+header:has(#menu:popover-open) .menu-button .is-open {
+  display: inline;
+}
+/* The menu on narrow windows: the header, drawn down over the painting. */
+.sheet {
+  position: fixed;
+  inset: 4rem 0 auto;
+  width: 100%;
+  max-height: calc(100dvh - 4rem);
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--sky, var(--color-ink));
+  padding-block: 0.25rem max(1rem, env(safe-area-inset-bottom));
+  color: #fff;
+
+  a,
+  button {
+    display: flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: left;
+  }
+  @media (hover: hover) {
+    :is(a, button):hover {
+      color: var(--glow);
+    }
+  }
+}
+.sheet-sections a {
+  font-family: var(--font-place), var(--font-sans);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.sheet-more,
+.sheet-languages {
+  margin-top: 0.75rem;
+  border-top: 2px solid rgb(255 255 255 / 0.25);
+  padding-top: 0.75rem;
+}
+.sheet-languages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  [aria-current] {
+    font-weight: 700;
+    text-decoration: underline 3px;
+    text-underline-offset: 0.45em;
   }
 }
 

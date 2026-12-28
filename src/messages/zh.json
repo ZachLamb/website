@@ -15,7 +15,8 @@
     "gear": "技能",
     "contact": "联系",
     "backToTop": "Zach Lamb – 返回顶部",
-    "openMenu": "打开菜单",
+    "menu": "菜单",
+    "paintings": "全屏欣赏画作",
     "selectLanguage": "选择语言",
     "thisSite": "关于本站"
   },
@@ -147,6 +148,7 @@
     "after": "个 Linear 项目"
   },
   "painting": {
+    "fullScreen": "全屏查看",
     "pause": "暂停",
     "play": "播放",
     "choose": "选择地点",

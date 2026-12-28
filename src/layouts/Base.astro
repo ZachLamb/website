@@ -5,6 +5,7 @@ import Analytics from '@vercel/analytics/astro';
 import { contactEmail, siteConfig } from '@/data/site';
 import { socialLinks } from '@/data/social';
 import { defaultLocale, getMessages, localeNames, locales, type Locale } from '@/lib/i18n';
+import { PLACES_SITE } from '@/painting/places';
 import { toJsonLd } from '@/lib/json-ld';
 
 type Props = {
@@ -136,7 +137,7 @@ const person = toJsonLd({
             data-pause={t.painting.pause}
             data-play={t.painting.play}
             aria-label={t.painting.pause}
-            class="pause size-11 shrink-0"
+            class="pause size-11 shrink-0 max-lg:hidden"
           >
             <svg viewBox="0 0 24 24" class="mx-auto size-6" fill="currentColor" aria-hidden="true">
               <path class="is-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" />
@@ -147,7 +148,7 @@ const person = toJsonLd({
         <button
           type="button"
           popovertarget="languages"
-          class="flex min-h-11 items-center gap-2 underline-offset-8 hover:underline"
+          class="hidden min-h-11 items-center gap-2 underline-offset-8 hover:underline lg:flex"
         >
           <span class="sr-only">{t.nav.selectLanguage}:</span>
           {localeNames[locale]}
@@ -155,17 +156,18 @@ const person = toJsonLd({
         <button
           type="button"
           popovertarget="menu"
-          aria-label={t.nav.openMenu}
-          class="-mr-2 flex size-11 items-center justify-center lg:hidden"
+          class="menu-button flex min-h-11 items-center gap-2.5 font-semibold lg:hidden"
         >
+          {t.nav.menu}
           <svg
             viewBox="0 0 24 24"
             class="size-6"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="3"
             aria-hidden="true"
           >
-            <path d="M3 7h18M3 12h18M3 17h18"></path>
+            <path class="is-closed" d="M3 7h18M3 16h18"></path>
+            <path class="is-open" d="M5 5l14 14M19 5L5 19"></path>
           </svg>
         </button>
       </div>
@@ -185,19 +187,63 @@ const person = toJsonLd({
           </li>
         ))}
       </ul>
-      <nav id="menu" popover class="menu" aria-label={t.hero.mapLegend}>
-        {sections.map(([id, label]) => (
-          <a href={`${home}#${id}`}>{label}</a>
-        ))}
-        <a
-          href={siteConfig.links.resume}
-          target="_blank"
-          rel="noopener"
-          aria-label={t.footer.viewResume}
-        >
-          {t.footer.resume}
-        </a>
-      </nav>
+      {/* On narrow windows, everything but the name is in here. */}
+      <div id="menu" popover class="sheet">
+        <div class="wrap">
+          <nav aria-label={t.hero.mapLegend} class="sheet-sections">
+            {sections.map(([id, label]) => (
+              <a href={`${home}#${id}`}>{label}</a>
+            ))}
+          </nav>
+          <div class="sheet-more">
+            <a
+              href={siteConfig.links.resume}
+              target="_blank"
+              rel="noopener"
+              aria-label={t.footer.viewResume}
+            >
+              {t.footer.resume}
+            </a>
+            <a href={PLACES_SITE} target="_blank" rel="noopener">
+              {t.nav.paintings}
+              <span class="sr-only">&nbsp;({t.common.newTab})</span>
+            </a>
+            {pausable && (
+              <button
+                type="button"
+                data-needs-engine
+                hidden
+                data-pause={t.painting.pause}
+                data-play={t.painting.play}
+                aria-label={t.painting.pause}
+                class="pause"
+              >
+                <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true">
+                  <path class="is-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" />
+                  <path class="is-play" d="M7 4h4v3h3v3h4v4h-4v3h-3v3H7z" />
+                </svg>
+                <span class="is-pause">{t.painting.pause}</span>
+                <span class="is-play">{t.painting.play}</span>
+              </button>
+            )}
+          </div>
+          <ul aria-label={t.nav.selectLanguage} class="sheet-languages">
+            {locales.map((loc) => (
+              <li>
+                <a
+                  href={pathIn(loc)}
+                  hreflang={loc}
+                  lang={loc}
+                  data-language={loc}
+                  aria-current={loc === locale ? 'true' : undefined}
+                >
+                  {localeNames[loc]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </header>
 
     <main id="main">
@@ -246,7 +292,7 @@ const person = toJsonLd({
     <script>
       const menu = document.querySelector<HTMLElement>('#menu');
       menu?.addEventListener('click', (event) => {
-        if (event.target instanceof HTMLAnchorElement) menu.hidePopover();
+        if ((event.target as Element).closest('a')) menu.hidePopover();
       });
       // Remembered for the next visit to "/", which sends people to their language.
       // Safari refuses a secure cookie over http, even from this computer.

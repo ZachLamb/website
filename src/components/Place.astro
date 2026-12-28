@@ -1,4 +1,5 @@
 ---
+import FullScreen from './FullScreen.astro';
 import type { Messages } from '@/lib/i18n';
 import { places, type PlaceId } from '@/painting/places';
 
@@ -13,4 +14,7 @@ const { name } = places.find((place) => place.id === id)!;
     {name}
   </p>
   <p class="text-base leading-snug">{t.painting.where[id]}</p>
+  <p>
+    <FullScreen {t} {id} class="whole-plate -mb-2" />
+  </p>
 </div>

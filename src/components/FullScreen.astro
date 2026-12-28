@@ -1,0 +1,31 @@
+---
+import type { Messages } from '@/lib/i18n';
+import { places, PLACES_SITE, type PlaceId } from '@/painting/places';
+
+/** Opens one painting by itself, filling the window. */
+type Props = { t: Messages; id: PlaceId; class?: string };
+const { t, id, class: className } = Astro.props;
+const { name } = places.find((place) => place.id === id)!;
+---
+
+<a
+  class:list={['link inline-flex min-h-11 items-center gap-2 font-semibold', className]}
+  href={`${PLACES_SITE}/${id}/`}
+  target="_blank"
+  rel="noopener"
+>
+  <svg
+    viewBox="0 0 24 24"
+    class="size-5 shrink-0"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    aria-hidden="true"
+  >
+    <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path>
+  </svg>
+  {t.painting.fullScreen}
+  <span class="sr-only">
+    &nbsp;{name} ({t.common.newTab})
+  </span>
+</a>
