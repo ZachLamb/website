@@ -34,4 +34,11 @@ export const services: ServiceEntry[] = [
     description:
       'I build across the whole product: the React front end, the backend services and LLM tools behind it, and the cloud architecture it runs on. I also work on our air-gapped deployments, where everything has to run with no internet connection. Claude Code is part of our daily work, and we share agent configs so everyone works from the same setup.',
   },
+  {
+    id: 'ai-approach',
+    title: 'How I use AI',
+    icon: 'pencil',
+    description:
+      'Tech has changed, and I’ve changed how I work with it. My rule for LLMs is to use them but be skeptical of them. I write my own idea or draft first, then have an LLM edit and improve it. That habit comes from reading research on AI, including a 2026 study called “Think First, ChatGPT Later.”',
+  },
 ];
