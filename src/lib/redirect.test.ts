@@ -1,3 +1,4 @@
+import { redirects } from '../../vercel.json';
 import { redirectFor } from './redirect';
 
 describe('redirectFor', () => {
@@ -32,5 +33,28 @@ describe('redirectFor', () => {
 
   it.each(['/llms.txt', '/favicon.ico', '/api/nope', '/en/nope'])('answers 404: %s', (path) => {
     expect(redirectFor(path, undefined, null)).toBeNull();
+  });
+});
+
+/** Vercel answers most visits to "/" itself, from the nearest city, and leaves the rest to redirectFor. */
+describe('the redirects in vercel.json', () => {
+  const answer = (header: string) =>
+    redirects.find(({ has }) => new RegExp(`^${has[0]!.value}$`).test(header))?.destination;
+
+  it.each(['en', 'en-US,en;q=0.9', 'de-DE,en;q=0.9', 'es;q=0.8', 'it', 'ja-JP', 'zh-CN,zh;q=0.9'])(
+    'agree with redirectFor: %s',
+    (header) => {
+      expect(answer(header)).toBe(redirectFor('/', undefined, header));
+    },
+  );
+
+  it.each(['fr,it;q=0.5', 'enm', '*', 'fr-FR'])('leave to redirectFor: %s', (header) => {
+    expect(answer(header)).toBeUndefined();
+  });
+
+  it('leave a remembered language to redirectFor', () => {
+    for (const { missing } of redirects) {
+      expect(missing).toEqual([{ type: 'cookie', key: 'NEXT_LOCALE' }]);
+    }
   });
 });

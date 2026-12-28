@@ -62,6 +62,26 @@ test('header links stay on one line where the full menu begins', async ({ page }
   }
 });
 
+test('header links stay where they are while the page loads', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const left = () =>
+    page
+      .locator('header nav a')
+      .first()
+      .evaluate((e) => e.getBoundingClientRect().left);
+  await page.route(/\/_astro\/.*\.js/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  await page.goto('/en', { waitUntil: 'commit' });
+  await page.locator('footer').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const before = await left();
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(300);
+  expect(await left()).toBe(before);
+});
+
 test('the results section is never cut off while it is held in view', async ({ page }) => {
   for (const [width, height] of [
     [320, 568],

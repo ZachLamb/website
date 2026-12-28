@@ -128,22 +128,29 @@ const person = toJsonLd({
             {t.footer.resume}
           </a>
         </nav>
-        {/* The painting moves behind every section, so this stays in reach. Hidden while nothing moves. */}
+        {/* The painting moves behind every section, so this stays in reach. Hidden while nothing moves, with its room kept so the links beside it never shift. */}
         {pausable && (
-          <button
-            type="button"
-            data-needs-engine
-            hidden
-            data-pause={t.painting.pause}
-            data-play={t.painting.play}
-            aria-label={t.painting.pause}
-            class="pause size-11 shrink-0 max-lg:hidden"
-          >
-            <svg viewBox="0 0 24 24" class="mx-auto size-6" fill="currentColor" aria-hidden="true">
-              <path class="is-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" />
-              <path class="is-play" d="M7 4h4v3h3v3h4v4h-4v3h-3v3H7z" />
-            </svg>
-          </button>
+          <div class="size-11 shrink-0 max-lg:hidden">
+            <button
+              type="button"
+              data-needs-engine
+              hidden
+              data-pause={t.painting.pause}
+              data-play={t.painting.play}
+              aria-label={t.painting.pause}
+              class="pause size-full"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="mx-auto size-6"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path class="is-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" />
+                <path class="is-play" d="M7 4h4v3h3v3h4v4h-4v3h-3v3H7z" />
+              </svg>
+            </button>
+          </div>
         )}
         <button
           type="button"

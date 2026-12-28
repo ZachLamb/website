@@ -45,7 +45,7 @@ export const painting = (page: Page) => page.locator('[data-painting]');
 export function watchEngine(page: Page): string[] {
   const asked: string[] = [];
   page.on('request', (request) => {
-    if (/\.(wasm|cycz)/.test(request.url())) asked.push(request.url());
+    if (/\.(wasm|br)$/.test(request.url())) asked.push(request.url());
   });
   return asked;
 }
