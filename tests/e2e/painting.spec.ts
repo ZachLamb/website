@@ -124,6 +124,7 @@ test('names each place clear of the words', async ({ page }) => {
 });
 
 test('the menu on a phone pauses the painting and plays it again', async ({ page }) => {
+  test.skip(!!process.env.CI, 'needs a graphics chip, to keep the painting moving');
   await page.setViewportSize(PHONE);
   await page.goto('/en');
   await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
