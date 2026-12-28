@@ -6,18 +6,19 @@
   "site": {
     "name": "Zach Lamb",
     "title": "Lead UI Developer",
-    "description": "Lead UI Developer in Circadence. Guido il team di ingegneria UI, gestisco il nostro processo agile, contribuisco a definire la roadmap di prodotto e sviluppo funzionalità full-stack in React e TypeScript."
+    "description": "Lead UI Developer in Circadence, dove il mio team sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione. Sviluppo anche funzionalità full-stack in React e TypeScript."
   },
   "notFound": {
     "heading": "Questa pagina non esiste",
     "home": "Vai alla pagina iniziale"
   },
   "nav": {
-    "trailGuide": "Come guido",
+    "trailGuide": "Cosa faccio",
     "trailLog": "Esperienza",
     "recommendations": "Raccomandazioni",
     "gear": "Competenze",
     "contact": "Contatto",
+    "resume": "Curriculum",
     "backToTop": "Zach Lamb – torna in alto",
     "menu": "Menu",
     "paintings": "Dipinti a schermo intero",
@@ -27,24 +28,27 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "Guido il team UI di Circadence e continuo a sviluppare funzionalità full-stack.",
-    "availability": "Disponibile al lavoro da remoto",
+    "lede": "Guido un team che sviluppa strumenti di formazione sulla cybersicurezza per le minacce emergenti in tutto il mondo.",
+    "ledeShort": "In Circadence guido un team che crea formazione sulla cybersicurezza.",
+    "availability": "Vivo a Denver, disponibile da remoto o ibrido",
     "getInTouch": "Contattami",
     "learnMore": "Vedi la mia esperienza",
     "mapLegend": "Sezioni di questa pagina"
   },
   "about": {
-    "heading": "Come guido",
+    "heading": "Cosa faccio",
     "body": [
-      "Sviluppo software da più di dieci anni. In Circadence guido il team che sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione, e definisco la direzione del frontend."
+      "Sviluppo software da più di dieci anni. In Circadence guido il team che sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione. Definisco la direzione del frontend e sono il referente tecnico principale per la nostra collaborazione con NTT Data Japan.",
+      "RangeGPT ha esigenze uniche, quindi sono sempre alla ricerca delle tecniche e degli strumenti più recenti per gli LLM. Ho usato i trace di Langfuse e le valutazioni dei prompt per migliorarne le risposte e ho creato connessioni MCP su misura che permettono ai clienti di aggiungere il proprio contesto in modo sicuro."
     ],
-    "personalNote": "Quando non sono alla scrivania, insegno yoga, percorro i sentieri del Colorado o cerco di risolvere una volta per tutte il dibattito sugli Oreo.",
+    "personalNote": "Quando non sono alla scrivania, sollevo pesi, gioco ai videogiochi, faccio escursioni nella natura o gioco a D&D.",
     "inEnglish": "I dettagli qui sotto, le mie esperienze di lavoro e le citazioni sono in inglese."
   },
   "footer": {
     "backToTop": "Torna in alto",
     "resume": "Vedi curriculum",
     "viewResume": "Vedi curriculum (si apre in nuova scheda)",
+    "printResume": "Stampa o salva come PDF",
     "privacy": "Privacy"
   },
   "contact": {
@@ -74,7 +78,7 @@
   },
   "projects": {
     "heading": "Com’è nato questo sito",
-    "text": "Sono mie fotografie, ridipinte come quadri viventi. L’immagine non cambia mai; l’acqua si muove perché cambiano i suoi colori, come nei giochi degli anni Novanta. Un motore scritto in Rust la disegna sul tuo chip grafico.",
+    "text": "Sono mie fotografie, ridipinte perché l’acqua si muova. Cambiano solo i colori, come nei giochi degli anni Novanta. Un motore scritto in Rust disegna tutto sul tuo chip grafico.",
     "built": "Il resto è semplice HTML in sei lingue, realizzato con Astro. Si legge bene anche senza JavaScript e resta fermo se hai chiesto meno movimento. L’ho costruito con Claude Code.",
     "visit": "Vedi tutti e nove i luoghi",
     "how": "Come funzionano i dipinti"
@@ -93,7 +97,7 @@
     "degrees": "Formazione"
   },
   "skills": {
-    "intro": "Strumenti con cui ho realizzato prodotti."
+    "intro": "Gli strumenti con cui lavoro e dove li ho usati."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",

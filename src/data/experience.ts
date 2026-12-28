@@ -23,8 +23,8 @@ export const experiences: ExperienceEntry[] = [
       'Raised the thumbs-up rate on LLM responses by 50%, using Langfuse traces and prompt evals to find and fix weak answers',
       'Built custom MCP connections that let clients securely add sensitive context to their on-premise deployments',
       'Organized a 409-item backlog into 10 Linear projects and set up the team’s first reliable sprints and retros',
-      'Serve as lead technical contact for the NTT Data Japan partnership, across two software teams and a hardware team',
-      'Introduced AI-augmented engineering practices: Claude Code in grooming, MCP tooling for roadmaps, shared agent configs across the team',
+      'Lead technical contact for the NTT Data Japan partnership, across two software teams and a hardware team',
+      'Brought AI into the team’s engineering work: Claude Code in grooming, MCP tooling for roadmaps, shared agent configs across the team',
     ],
     techStack: [
       'React',
@@ -118,7 +118,7 @@ export const experiences: ExperienceEntry[] = [
     description: [
       'Built a prototype dashboard for automating tests on telecommunications equipment using React, Redux, and Webpack',
       'Partnered with a backend engineer to wire the dashboard to live data via RethinkDB and WebSockets',
-      'Conducted user testing that informed the product roadmap for the following six months',
+      'Ran user tests that informed the next six months of the product roadmap',
     ],
     techStack: ['React', 'Redux', 'WebSockets', 'RethinkDB'],
     featured: false,
@@ -130,7 +130,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Jan 2017',
     endDate: 'Jul 2017',
     description: [
-      'Helped clients with animation and UI design needs',
+      'Helped clients with animation and UI design',
       'Made visual assets and interactive prototypes',
     ],
     techStack: [],
@@ -143,8 +143,8 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'May 2016',
     endDate: 'Aug 2016',
     description: [
-      'Implemented major product features on a MEAN-stack app in a pair-programming team',
-      'Collaborated with Product and QA to design the end-user interface',
+      'Built major features for a MEAN-stack app in a pair-programming team',
+      'Designed the end-user interface with Product and QA',
       'Wrote end-to-end tests with Mocha.js',
     ],
     techStack: ['MongoDB', 'Express', 'Angular', 'Node.js', 'Mocha.js'],
@@ -159,7 +159,7 @@ export const experiences: ExperienceEntry[] = [
     description: [
       'Developed lab website, Android app, and product website',
       'Created graphics for NSF proposals; every submitted grant was funded',
-      'Led marketing efforts for a university hackathon',
+      'Led marketing for a university hackathon',
     ],
     techStack: ['Jekyll', 'HTML', 'CSS', 'jQuery', 'Android'],
     featured: false,
@@ -171,7 +171,7 @@ export const experiences: ExperienceEntry[] = [
     startDate: 'Sep 2014',
     endDate: 'Apr 2016',
     description: [
-      'Improved scientific technology troubleshooting workflows',
+      'Improved workflows for troubleshooting scientific technology',
       'Developed a lab website and built a web app tracking department printer charges',
     ],
     techStack: ['HTML', 'CSS', 'Django', 'MySQL', 'Git'],

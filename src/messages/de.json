@@ -6,18 +6,19 @@
   "site": {
     "name": "Zach Lamb",
     "title": "Lead UI Developer",
-    "description": "Lead UI Developer bei Circadence. Ich leite das UI-Engineering-Team, steuere unseren agilen Prozess, gestalte die Produkt-Roadmap mit und liefere Full-Stack-Features in React und TypeScript."
+    "description": "Lead UI Developer bei Circadence, wo mein Team die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich entwickle auch Full-Stack-Features in React und TypeScript."
   },
   "notFound": {
     "heading": "Diese Seite gibt es nicht",
     "home": "Zur Startseite"
   },
   "nav": {
-    "trailGuide": "Wie ich führe",
+    "trailGuide": "Was ich mache",
     "trailLog": "Erfahrung",
     "recommendations": "Empfehlungen",
     "gear": "Kenntnisse",
     "contact": "Kontakt",
+    "resume": "Lebenslauf",
     "backToTop": "Zach Lamb – nach oben",
     "menu": "Menü",
     "paintings": "Bilder im Vollbild",
@@ -27,24 +28,27 @@
   "hero": {
     "title": "Zach Lamb",
     "subtitle": "Lead UI Developer",
-    "lede": "Ich leite das UI-Team bei Circadence und entwickle weiterhin selbst Full-Stack-Features.",
-    "availability": "Offen für Remote-Arbeit",
+    "lede": "Ich leite ein Team, das Cybersicherheits-Trainingstools für neue Bedrohungen weltweit entwickelt.",
+    "ledeShort": "Bei Circadence leite ich ein Team für Cybersicherheitstraining.",
+    "availability": "In Denver, offen für Remote und Hybrid",
     "getInTouch": "Kontakt aufnehmen",
     "learnMore": "Meine Erfahrung ansehen",
     "mapLegend": "Abschnitte dieser Seite"
   },
   "about": {
-    "heading": "Wie ich führe",
+    "heading": "Was ich mache",
     "body": [
-      "Ich entwickle seit mehr als zehn Jahren Software. Bei Circadence leite ich das Team, das die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert, und gebe die Richtung im Frontend vor."
+      "Ich entwickle seit mehr als zehn Jahren Software. Bei Circadence leite ich das Team, das die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich gebe die Richtung im Frontend vor und bin der wichtigste technische Ansprechpartner für unsere Partnerschaft mit NTT Data Japan.",
+      "RangeGPT stellt einzigartige Anforderungen, deshalb beschäftige ich mich ständig mit den neuesten LLM-Techniken und -Tools. Mit Langfuse-Traces und Prompt-Evals habe ich die Antworten verbessert und eigene MCP-Verbindungen entwickelt, über die Kunden ihren eigenen Kontext sicher einbinden können."
     ],
-    "personalNote": "Wenn ich nicht am Schreibtisch sitze, unterrichte ich Yoga, wandere auf Colorados Trails oder versuche, die Oreo-Debatte ein für alle Mal zu klären.",
+    "personalNote": "Wenn ich nicht am Schreibtisch sitze, stemme ich Gewichte, spiele Videospiele, wandere in der Natur oder spiele D&D.",
     "inEnglish": "Die folgenden Details, mein Werdegang und die Zitate sind auf Englisch."
   },
   "footer": {
     "backToTop": "Nach oben",
     "resume": "Lebenslauf ansehen",
     "viewResume": "Lebenslauf ansehen (öffnet in neuem Tab)",
+    "printResume": "Drucken oder als PDF speichern",
     "privacy": "Datenschutz"
   },
   "contact": {
@@ -74,7 +78,7 @@
   },
   "projects": {
     "heading": "Wie diese Seite entstand",
-    "text": "Das sind meine eigenen Fotos, neu gemalt als lebende Bilder. Das Bild selbst ändert sich nie; das Wasser bewegt sich, weil sich seine Farben ändern, wie in Spielen der 1990er. Eine in Rust geschriebene Engine zeichnet es auf deinem Grafikchip.",
+    "text": "Das sind meine eigenen Fotos, neu gemalt, damit sich das Wasser bewegt. Nur die Farben ändern sich, wie in Spielen der 1990er. Eine in Rust geschriebene Engine zeichnet alles auf deinem Grafikchip.",
     "built": "Der Rest ist einfaches HTML in sechs Sprachen, gebaut mit Astro. Die Seite lässt sich auch ohne JavaScript gut lesen und hält still, wenn du weniger Bewegung eingestellt hast. Gebaut habe ich sie mit Claude Code.",
     "visit": "Alle neun Orte ansehen",
     "how": "So funktionieren die Bilder"
@@ -93,7 +97,7 @@
     "degrees": "Ausbildung"
   },
   "skills": {
-    "intro": "Werkzeuge, mit denen ich Produkte ausgeliefert habe."
+    "intro": "Womit ich arbeite und wo ich es eingesetzt habe."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",

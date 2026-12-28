@@ -17,10 +17,6 @@ export const getStaticPaths = () => locales.map((locale) => ({ params: { locale 
 
 const locale = Astro.params.locale as Locale;
 const t = getMessages(locale);
-const mainSkills = skillCategories
-  .flatMap(({ skills }) => skills.filter(({ main }) => main))
-  .sort((a, b) => (b.years ?? 0) - (a.years ?? 0));
-const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitDisplay: 'long' });
 ---
 
 <Base {locale} title={`${t.site.name} | ${t.site.title}`} description={t.site.description} pausable>
@@ -35,11 +31,10 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
         <h1 translate="no">{t.hero.title}</h1>
         <p class="subheading">{t.hero.subtitle}</p>
         <p class="line">
-          {t.hero.lede}{' '}
-          {/* On the narrowest phones a line of its own would push the box over the falls. */}
-          <strong class="font-semibold min-[24rem]:mt-1 min-[24rem]:block">
-            {t.hero.availability}
-          </strong>
+          {/* Phones get a shorter line, with this beside it, so the box stays below the falls. */}
+          <span class="sm:hidden">{t.hero.ledeShort}</span>
+          <span class="max-sm:hidden">{t.hero.lede}</span>{' '}
+          <strong class="font-semibold sm:mt-1 sm:block">{t.hero.availability}</strong>
         </p>
         <div class="choices">
           <a class="button" href="#contact">
@@ -94,7 +89,7 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
     seasons="3 -0.6"
   >
     <Place slot="place" {t} id="enchantments" />
-    <Experience {t} />
+    <Experience {t} {locale} />
   </Scene>
 
   <Scene
@@ -155,38 +150,15 @@ const years = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitD
   >
     <h2>{t.sections.skills}</h2>
     <p class="mt-5 max-w-[40rem] text-lg text-mist-dim">{t.skills.intro}</p>
-    <div class="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
-      <dl class="grid content-start gap-1">
-        {mainSkills.map(({ name, years: count = 0 }) => (
-          <div class="flex items-center gap-4">
-            <dt lang="en" class="mr-auto text-xl font-semibold">
-              {name}
-            </dt>
-            <dd class="years">
-              <span aria-hidden="true">
-                {Array.from({ length: count }, () => (
-                  <i />
-                ))}
-              </span>
-              <span class="w-20 text-right text-mist-dim tabular-nums">{years.format(count)}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div lang="en" class="grid content-start gap-6">
-        {skillCategories.map(({ name, skills }) => (
-          <div>
-            <h3 class="text-xl font-semibold">{name}</h3>
-            <p class="mt-1">
-              {skills
-                .filter(({ main }) => !main)
-                .map((skill) => skill.name)
-                .join(', ')}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
+    <dl lang="en" class="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+      {skillCategories.map(({ name, skills, note }) => (
+        <div>
+          <dt class="text-xl font-semibold">{name}</dt>
+          <dd class="mt-1 text-lg">{skills.join(', ')}</dd>
+          {note && <dd class="mt-1 text-mist-dim">{note}</dd>}
+        </div>
+      ))}
+    </dl>
     <div class="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
       <div>
         <h3 class="text-xl font-semibold">{t.education.degrees}</h3>

@@ -38,8 +38,9 @@ describe('redirectFor', () => {
 
 /** Vercel answers most visits to "/" itself, from the nearest city, and leaves the rest to redirectFor. */
 describe('the redirects in vercel.json', () => {
+  const byLanguage = redirects.filter(({ source }) => source === '/');
   const answer = (header: string) =>
-    redirects.find(({ has }) => new RegExp(`^${has[0]!.value}$`).test(header))?.destination;
+    byLanguage.find(({ has }) => new RegExp(`^${has![0]!.value}$`).test(header))?.destination;
 
   it.each(['en', 'en-US,en;q=0.9', 'de-DE,en;q=0.9', 'es;q=0.8', 'it', 'ja-JP', 'zh-CN,zh;q=0.9'])(
     'agree with redirectFor: %s',
@@ -52,8 +53,13 @@ describe('the redirects in vercel.json', () => {
     expect(answer(header)).toBeUndefined();
   });
 
+  it('send links to the old PDF to the resume page', () => {
+    const old = redirects.find(({ source }) => source === '/zach-lamb-resume.pdf');
+    expect(old?.destination).toBe('/en/resume');
+  });
+
   it('leave a remembered language to redirectFor', () => {
-    for (const { missing } of redirects) {
+    for (const { missing } of byLanguage) {
       expect(missing).toEqual([{ type: 'cookie', key: 'NEXT_LOCALE' }]);
     }
   });

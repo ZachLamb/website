@@ -13,7 +13,7 @@ type Props = {
   description: string;
   locale?: Locale;
   /** The page's own part of the address after the language; empty for the home page. */
-  page?: '' | 'privacy';
+  page?: '' | 'privacy' | 'resume';
   noindex?: boolean;
   /** Whether the page has the moving painting. */
   pausable?: boolean;
@@ -30,8 +30,8 @@ const t = getMessages(locale);
 
 const pathIn = (loc: Locale) => (page ? `/${loc}/${page}` : `/${loc}`);
 const absolute = (path: string) => new URL(path, Astro.site).href;
-// The policy is the same English text at every address.
-const canonical = absolute(pathIn(page === 'privacy' ? defaultLocale : locale));
+// The policy and the resume are the same English text at every address.
+const canonical = absolute(pathIn(page ? defaultLocale : locale));
 const home = page || noindex ? `/${locale}` : '';
 
 const sections = [
@@ -42,6 +42,8 @@ const sections = [
   ['contact', t.nav.contact],
   ['projects', t.nav.thisSite],
 ] as const;
+// The wide header has only what a recruiter looks for. The rest is a scroll away, and in the menu on narrow windows.
+const inHeader = sections.filter(([id]) => ['experience', 'skills', 'contact'].includes(id));
 
 const person = toJsonLd({
   '@context': 'https://schema.org',
@@ -99,7 +101,7 @@ const person = toJsonLd({
     >
       {t.common.skipToContent}
     </a>
-    <header class="sky sticky top-0 z-10">
+    <header class="sky sticky top-0 z-10 print:hidden">
       <div class="wrap flex h-16 items-center gap-1.5 sm:gap-6">
         <a
           href={home || '#top'}
@@ -110,7 +112,7 @@ const person = toJsonLd({
           {t.site.name}
         </a>
         <nav aria-label={t.hero.mapLegend} class="hidden gap-6 lg:flex">
-          {sections.map(([id, label]) => (
+          {inHeader.map(([id, label]) => (
             <a
               href={`${home}#${id}`}
               class="flex min-h-11 items-center underline-offset-8 hover:underline"
@@ -119,13 +121,13 @@ const person = toJsonLd({
             </a>
           ))}
           <a
-            href={siteConfig.links.resume}
+            href={`/${locale}/resume`}
             target="_blank"
             rel="noopener"
             aria-label={t.footer.viewResume}
-            class="hidden min-h-11 items-center underline-offset-8 hover:underline xl:flex"
+            class="flex min-h-11 items-center underline-offset-8 hover:underline"
           >
-            {t.footer.resume}
+            {t.nav.resume}
           </a>
         </nav>
         {/* The painting moves behind every section, so this stays in reach. Hidden while nothing moves, with its room kept so the links beside it never shift. */}
@@ -207,7 +209,7 @@ const person = toJsonLd({
           </nav>
           <div class="sheet-more">
             <a
-              href={siteConfig.links.resume}
+              href={`/${locale}/resume`}
               target="_blank"
               rel="noopener"
               aria-label={t.footer.viewResume}
@@ -260,7 +262,7 @@ const person = toJsonLd({
       <slot />
     </main>
 
-    <footer class:list={['relative', pausable && 'over-painting']}>
+    <footer class:list={['relative print:hidden', pausable && 'over-painting']}>
       {pausable && <div class="shade" aria-hidden="true" />}
       <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <p class="mr-auto py-2">
@@ -287,7 +289,7 @@ const person = toJsonLd({
           ))}
         <a
           class="flex min-h-11 items-center hover:underline"
-          href={siteConfig.links.resume}
+          href={`/${locale}/resume`}
           target="_blank"
           rel="noopener"
           aria-label={t.footer.viewResume}

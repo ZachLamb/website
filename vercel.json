@@ -3,6 +3,11 @@
   "framework": "astro",
   "redirects": [
     {
+      "source": "/zach-lamb-resume.pdf",
+      "destination": "/en/resume",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
