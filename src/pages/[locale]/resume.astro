@@ -1,0 +1,107 @@
+---
+import { certifications, education } from '@/data/education';
+import { experiences } from '@/data/experience';
+import { siteConfig } from '@/data/site';
+import { skillCategories } from '@/data/skills';
+import { socialLinks } from '@/data/social';
+import Base from '@/layouts/Base.astro';
+import { getMessages, locales, type Locale } from '@/lib/i18n';
+
+// The resume, from the same data as the home page. In English at every address, like the job history.
+export const getStaticPaths = () => locales.map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const t = getMessages(locale);
+const en = getMessages('en');
+const links = [siteConfig.url, ...socialLinks.map(({ url }) => url)];
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+---
+
+{/* The title is also the name a browser gives the saved PDF. */}
+<Base {locale} page="resume" title="Zach Lamb Resume" description={en.site.description}>
+  <div class="wrap py-8 print:hidden">
+    <button type="button" class="button" data-print hidden>
+      {t.footer.printResume}
+    </button>
+  </div>
+  <article class="resume" lang="en">
+    <header>
+      <h1>{siteConfig.name}</h1>
+      <p>
+        <strong>{siteConfig.title}</strong>. {en.hero.availability}
+      </p>
+      <p class="links">
+        {links.map((url) => (
+          <a href={url}>{bare(url)}</a>
+        ))}
+      </p>
+    </header>
+    <section>
+      <h2>Summary</h2>
+      {en.about.body.map((text) => (
+        <p>{text}</p>
+      ))}
+    </section>
+    <section>
+      <h2>{en.sections.experience}</h2>
+      {experiences.map(
+        ({ company, position, startDate, endDate, ended, description, techStack }) => (
+          <div class="entry">
+            <div class="head">
+              <h3>
+                {position}
+                {company !== position && `, ${company}`}
+              </h3>
+              <p class="when">
+                {startDate} – {endDate}
+                {ended && ` (${ended.toLowerCase()})`}
+              </p>
+            </div>
+            <ul>
+              {description.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            {techStack.length > 0 && <p class="tools">{techStack.join(', ')}</p>}
+          </div>
+        ),
+      )}
+    </section>
+    <section>
+      <h2>{en.nav.gear}</h2>
+      {skillCategories.map(({ name, skills }) => (
+        <p>
+          <strong>{name}:</strong> {skills.join(', ')}
+        </p>
+      ))}
+    </section>
+    <section>
+      <h2>{en.education.degrees}</h2>
+      {education.map(({ institution, degree, field, startYear, endYear }) => (
+        <p>
+          <strong>
+            {degree}
+            {field && `, ${field}`}
+          </strong>
+          , {institution}, {startYear}–{endYear}
+        </p>
+      ))}
+    </section>
+    <section>
+      <h2>{en.education.certifications}</h2>
+      {certifications.map(({ name, issuer, issuedDate }) => (
+        <p>
+          <strong>{name}</strong>, {issuer}
+          {issuedDate && `, ${issuedDate}`}
+        </p>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  // Hidden without its script, which it needs.
+  const button = document.querySelector<HTMLButtonElement>('[data-print]')!;
+  button.hidden = false;
+  button.addEventListener('click', () => print());
+</script>

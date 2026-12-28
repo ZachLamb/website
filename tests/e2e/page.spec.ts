@@ -123,7 +123,7 @@ test('only the translated addresses say the policy is in English', async ({ page
 });
 
 test('has one h1 and skips no heading level', async ({ page }) => {
-  for (const path of ['/en', '/en/privacy']) {
+  for (const path of ['/en', '/en/privacy', '/en/resume']) {
     await page.goto(path);
     const levels = await page
       .locator('h1,h2,h3,h4,h5,h6')
@@ -254,6 +254,17 @@ test('the menu offers the resume and marks the section being read', async ({ pag
   await expect(current).toHaveText('Experience');
   await page.getByRole('button', { name: /menu/i }).click();
   await expect(page.locator('#menu').getByRole('link', { name: /resume/i })).toBeVisible();
+});
+
+test('the resume prints as the page alone, dark on white', async ({ page }) => {
+  await page.goto('/en/resume');
+  await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('body > header')).toBeHidden();
+  await expect(page.locator('footer')).toBeHidden();
+  await expect(page.locator('[data-print]')).toBeHidden();
+  await expect(page.locator('.resume')).toContainText('Circadence');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
 });
 
 test('the language menu opens under its button on a wide window', async ({ page }) => {

@@ -1,5 +1,5 @@
 ---
-import { contactEmail as email, siteConfig } from '@/data/site';
+import { contactEmail as email } from '@/data/site';
 import { socialLinks } from '@/data/social';
 import type { Locale, Messages } from '@/lib/i18n';
 
@@ -102,7 +102,7 @@ const c = t.contact;
   <li>
     <a
       class="link inline-flex min-h-11 items-center"
-      href={siteConfig.links.resume}
+      href={`/${locale}/resume`}
       target="_blank"
       rel="noopener"
       aria-label={t.footer.viewResume}

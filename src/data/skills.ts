@@ -24,7 +24,7 @@ export const skillCategories: SkillCategory[] = [
     id: 'backend-cloud',
     name: 'Backend and cloud',
     skills: ['Azure', 'Google Cloud', 'AWS', 'Docker', 'Node.js', 'Python'],
-    note: 'Mostly Azure today, with Google Cloud for some environments and for offline, air-gapped deployments.',
+    note: 'Cloud and air-gapped deployments.',
   },
   {
     id: 'quality',
