@@ -29,9 +29,9 @@ export const services: ServiceEntry[] = [
   },
   {
     id: 'fullstack-features',
-    title: 'Full-stack features',
+    title: 'Full-stack and cloud',
     icon: 'code',
     description:
-      'I still write code alongside the team, from the React front end through to the services behind it, including LLM-powered tools. Claude Code is part of our daily work, and we share agent configs so everyone works from the same setup.',
+      'I build across the whole product: the React front end, the backend services and LLM tools behind it, and the cloud architecture it runs on. I also work on our air-gapped deployments, where everything has to run with no internet connection. Claude Code is part of our daily work, and we share agent configs so everyone works from the same setup.',
   },
 ];
