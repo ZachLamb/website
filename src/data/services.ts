@@ -11,7 +11,7 @@ export const services: ServiceEntry[] = [
     title: 'Team leadership',
     icon: 'users',
     description:
-      'I review the team’s code and clear blockers so engineers can ship. I’ve also designed hiring processes that were adopted company-wide.',
+      'I joined Circadence as the team was just forming, and took it upon myself to get us organized. I sorted the backlog into clear projects and set up a steady routine for planning and reviewing our work. I still write code alongside the team, and I’ve designed hiring processes that were adopted company-wide.',
   },
   {
     id: 'agile-delivery',
