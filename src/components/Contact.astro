@@ -1,4 +1,5 @@
 ---
+import Availability from './Availability.astro';
 import { contactEmail as email } from '@/data/site';
 import { socialLinks } from '@/data/social';
 import type { Locale, Messages } from '@/lib/i18n';
@@ -10,7 +11,9 @@ const c = t.contact;
 
 <h2>{c.heading}</h2>
 <p class="mt-4 max-w-[34rem] text-lg">{c.intro}</p>
-<p class="mt-2 text-lg font-semibold">{t.hero.availability}</p>
+<p class="mt-2 text-lg">
+  <Availability {t} />
+</p>
 {/* The form needs its script, which shows it. Without one, the email link below is the way. */}
 <div
   data-contact

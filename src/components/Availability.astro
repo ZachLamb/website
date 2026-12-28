@@ -1,0 +1,27 @@
+---
+import type { Messages } from '@/lib/i18n';
+
+type Props = { t: Messages };
+const { t } = Astro.props;
+// The city, with its comma, so that the pin is never left at the end of a line without it.
+const [city, rest] = t.hero.availability.split(/(?<=[,、，])(.*)/);
+---
+
+{/* On the narrowest phones it runs on from the words before it, so the box at the top stays below the falls. */}
+<strong class="font-semibold min-[24rem]:block sm:mt-1">
+  <span class="whitespace-nowrap">
+    <svg
+      viewBox="4 2 16 20"
+      class="mr-[0.25em] inline-block h-[0.95em] align-[-0.1em]"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M8 2h8v2h2v2h2v6h-2v3h-2v3h-2v3h-1v1h-2v-1h-1v-3H8v-3H6v-3H4V6h2V4h2zM10 7v4h4V7z"
+      ></path>
+    </svg>
+    {city}
+  </span>
+  {rest}
+</strong>

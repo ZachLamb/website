@@ -1,4 +1,5 @@
 ---
+import Availability from '@/components/Availability.astro';
 import Base from '@/layouts/Base.astro';
 import Painting from '@/components/Painting.astro';
 import Place from '@/components/Place.astro';
@@ -33,8 +34,7 @@ const t = getMessages(locale);
         <p class="line">
           {/* Phones get a shorter line, with this beside it, so the box stays below the falls. */}
           <span class="sm:hidden">{t.hero.ledeShort}</span>
-          <span class="max-sm:hidden">{t.hero.lede}</span>{' '}
-          <strong class="font-semibold sm:mt-1 sm:block">{t.hero.availability}</strong>
+          <span class="max-sm:hidden">{t.hero.lede}</span> <Availability {t} />
         </p>
         <div class="choices">
           <a class="button" href="#contact">
