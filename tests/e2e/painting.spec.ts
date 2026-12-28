@@ -61,7 +61,7 @@ test.describe('the opening', () => {
   test('has a picture, its words and its buttons before anything else arrives', async ({
     page,
   }) => {
-    await page.route(/\/(_astro|places)\/.*\.(avif|cycz|js)/, () => {}); // Never answered.
+    await page.route(/\/_astro\/.*\.(avif|br|js)/, () => {}); // Never answered.
     await page.goto('/en', { waitUntil: 'commit' });
     const first = painting(page).locator('.first img');
     await expect
@@ -75,7 +75,7 @@ test.describe('the opening', () => {
   });
 
   test('does not stir when the engine is late', async ({ page }) => {
-    await page.route('**/*.cycz', async (route) => {
+    await page.route('**/*.scene.*.br', async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 2500));
       await route.continue();
     });
@@ -146,11 +146,11 @@ test('ends on a morning, not a night', async ({ page }) => {
 test('stays still when less motion is asked for while it loads', async ({ page }) => {
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
-  await page.route('**/*.cycz', async (route) => {
+  await page.route('**/*.scene.*.br', async (route) => {
     await held;
     await route.continue();
   });
-  const asked = page.waitForRequest('**/*.cycz');
+  const asked = page.waitForRequest('**/*.scene.*.br');
   await page.goto('/en');
   await asked;
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -263,7 +263,7 @@ test.describe('moves', () => {
   test('to the last place chosen, when an earlier one arrives late', async ({ page }) => {
     let release = () => {};
     const held = new Promise<void>((resolve) => (release = resolve));
-    await page.route('**/enchantments/wide.cycz', async (route) => {
+    await page.route('**/enchantments-wide.scene.*.br', async (route) => {
       await held;
       await route.continue();
     });
@@ -274,7 +274,7 @@ test.describe('moves', () => {
     await page.waitForTimeout(800);
     const beside = { clip: { x: 1000, y: 100, width: 400, height: 400 } }; // The painting without words.
     const fitzRoy = await page.screenshot(beside);
-    const late = page.waitForResponse('**/enchantments/wide.cycz');
+    const late = page.waitForResponse('**/enchantments-wide.scene.*.br');
     release();
     await (await late).finished();
     await page.waitForTimeout(400);
@@ -293,7 +293,7 @@ test.describe('moves', () => {
   test('to the next place while paused, once its picture arrives', async ({ page }) => {
     let release = () => {};
     const held = new Promise<void>((resolve) => (release = resolve));
-    await page.route('**/fitz-roy/wide.cycz', async (route) => {
+    await page.route('**/fitz-roy-wide.scene.*.br', async (route) => {
       await held;
       await route.continue();
     });
@@ -316,7 +316,7 @@ test.describe('moves', () => {
 
   test('where it is when a picture fails to load, until another is chosen', async ({ page }) => {
     let asked = 0;
-    await page.route('**/enchantments/wide.cycz', (route) => {
+    await page.route('**/enchantments-wide.scene.*.br', (route) => {
       asked++;
       return route.abort();
     });
@@ -330,7 +330,7 @@ test.describe('moves', () => {
 
   test('after a second try, when the first picture fails to load', async ({ page }) => {
     let asked = 0;
-    await page.route('**/avalanche-lake/*.cycz', (route) =>
+    await page.route('**/avalanche-lake-*.scene.*.br', (route) =>
       ++asked === 1 ? route.abort() : route.continue(),
     );
     await page.reload();
@@ -341,7 +341,7 @@ test.describe('moves', () => {
   test('to the upright picture on a narrow window, in the same place', async ({ page }) => {
     await page.getByRole('button', place('Fitz Roy')).click();
     await expect(painting(page)).toHaveAttribute('data-place', 'fitz-roy');
-    const upright = page.waitForResponse('**/fitz-roy/upright.cycz');
+    const upright = page.waitForResponse('**/fitz-roy-upright.scene.*.br');
     await page.setViewportSize(PHONE);
     await upright;
     await expect(painting(page)).toHaveAttribute('data-state', 'moving');

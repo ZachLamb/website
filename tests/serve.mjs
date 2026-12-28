@@ -22,6 +22,7 @@ const TYPES = {
   txt: 'text/plain',
   xml: 'application/xml',
   pdf: 'application/pdf',
+  br: 'application/octet-stream',
 };
 
 /** Safari would look for this server's files over https, which it doesn't have. */
@@ -41,11 +42,12 @@ createServer(async (req, res) => {
     // Read each time: a new build has new hashes, and with the old ones its styles would be blocked.
     const { routes } = JSON.parse(readFileSync(`${out}/config.json`, 'utf8'));
     const policy = routes.find((route) => route.src === pathname)?.headers ?? {};
-    const text = /text|xml/.test(type);
+    const text = /text|xml|wasm/.test(type);
     res.writeHead(200, {
       'content-type': type,
       ...overHttp(policy),
       ...(text && { 'content-encoding': 'gzip' }),
+      ...(file.endsWith('.br') && { 'content-encoding': 'br' }), // As vercel.json does.
     });
     res.end(text ? gzipSync(readFileSync(file)) : readFileSync(file));
     return;

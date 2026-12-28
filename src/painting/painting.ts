@@ -1,5 +1,13 @@
 import type { Engine } from './engine/cycle_web.js';
+import wasm from './engine/cycle_web_bg.wasm?url';
 import { places, type PlaceId, type Shape } from './places';
+
+/** The addresses carry a hash of what is in them, so browsers keep the files for good. */
+const scenesAt = import.meta.glob<string>('/src/assets/places/*.scene.br', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
 
 /** The engine's number for "as painted". There are six, and after the last comes the first. */
 const SEASON = 3;
@@ -207,10 +215,11 @@ function fetchScene(name: string): Promise<Uint8Array> {
   const known = files.get(name);
   if (known) return known.arriving;
   const arriving = (async () => {
-    const response = await fetch(`/places/${name}.cycz`, { priority: 'low' });
-    if (!response.ok || !response.body) throw new Error(`${name} did not load: ${response.status}`);
-    const scene = response.body.pipeThrough(new DecompressionStream('gzip'));
-    return new Uint8Array(await new Response(scene).arrayBuffer());
+    const address = scenesAt[`/src/assets/places/${name.replace('/', '-')}.scene.br`]!;
+    const response = await fetch(address, { priority: 'low' });
+    if (!response.ok) throw new Error(`${name} did not load: ${response.status}`);
+    // The browser has unpacked it already; see the content-encoding in vercel.json.
+    return new Uint8Array(await response.arrayBuffer());
   })();
   const file: File = { arriving };
   files.set(name, file);
@@ -285,20 +294,27 @@ const { gpu, connection } = navigator as {
 };
 const mayMove = !!gpu && !stillness.matches && !connection?.saveData;
 
+async function startEngine() {
+  const [{ default: init, Engine }, code] = await Promise.all([
+    import('./engine/cycle_web.js'),
+    fetch(wasm),
+  ]);
+  await init({ module_or_path: code });
+  return Engine;
+}
+
 async function start(): Promise<void> {
   if (!mayMove || !(await gpu!.requestAdapter())) return setState('still');
 
-  const [{ default: init, Engine }, { default: wasm }] = await Promise.all([
-    import('./engine/cycle_web.js'),
-    import('./engine/cycle_web_bg.wasm?url'),
-  ]);
-  await init({ module_or_path: fetch(wasm) });
   const name = `${spot.scene.dataset.place}/${shape()}`;
-  const scene = await fetchScene(name).catch(async (error: unknown) => {
-    warn(error);
-    await new Promise((resolve) => setTimeout(resolve, RETRY + 100));
-    return fetchScene(name);
-  });
+  const fetchFirst = () =>
+    fetchScene(name).catch(async (error: unknown) => {
+      warn(error);
+      await new Promise((resolve) => setTimeout(resolve, RETRY + 100));
+      return fetchScene(name);
+    });
+  // All at once: one after another, each would wait for the one before to cross the network.
+  const [Engine, scene] = await Promise.all([startEngine(), fetchFirst()]);
 
   fit();
   const started = await Engine.create(canvas, scene, ...optionsFor(name));

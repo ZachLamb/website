@@ -62,7 +62,8 @@ let frame = 0;
 const wake = () => {
   frame ||= requestAnimationFrame(() => {
     frame = 0;
-    draw();
+    const { top, bottom } = stage.getBoundingClientRect();
+    if (bottom > 0 && top < innerHeight) draw(); // Every scroll of the page comes by here.
   });
 };
 new ResizeObserver(() => {
