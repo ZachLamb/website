@@ -29,4 +29,4 @@ GitHub's machines have no graphics chip, so they skip the browser tests of the m
 
 ## Deployment
 
-Hosted on [Vercel](https://vercel.com/).
+Hosted on [Vercel](https://vercel.com/). Merging to `main` puts the site live. Other branches and pull requests get no preview by themselves; to make one, check out the branch and run `npx vercel deploy`, which prints its address.
