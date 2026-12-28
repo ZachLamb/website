@@ -42,6 +42,8 @@ const sections = [
   ['contact', t.nav.contact],
   ['projects', t.nav.thisSite],
 ] as const;
+// The wide header has only what a recruiter looks for. The rest is a scroll away, and in the menu on narrow windows.
+const inHeader = sections.filter(([id]) => ['experience', 'skills', 'contact'].includes(id));
 
 const person = toJsonLd({
   '@context': 'https://schema.org',
@@ -110,7 +112,7 @@ const person = toJsonLd({
           {t.site.name}
         </a>
         <nav aria-label={t.hero.mapLegend} class="hidden gap-6 lg:flex">
-          {sections.map(([id, label]) => (
+          {inHeader.map(([id, label]) => (
             <a
               href={`${home}#${id}`}
               class="flex min-h-11 items-center underline-offset-8 hover:underline"
@@ -123,9 +125,9 @@ const person = toJsonLd({
             target="_blank"
             rel="noopener"
             aria-label={t.footer.viewResume}
-            class="hidden min-h-11 items-center underline-offset-8 hover:underline xl:flex"
+            class="flex min-h-11 items-center underline-offset-8 hover:underline"
           >
-            {t.footer.resume}
+            {t.nav.resume}
           </a>
         </nav>
         {/* The painting moves behind every section, so this stays in reach. Hidden while nothing moves, with its room kept so the links beside it never shift. */}

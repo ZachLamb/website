@@ -38,7 +38,11 @@ for (const viewport of SIZES) {
     test('header links land clear of the header', async ({ page }) => {
       await page.goto('/en');
       const menu = page.getByRole('button', { name: /menu/i });
-      for (const id of ['about', 'experience', 'endorsements', 'skills', 'contact', 'projects']) {
+      // The menu has every section; the wide header only the three a recruiter looks for.
+      const ids = (await menu.isVisible())
+        ? ['about', 'experience', 'endorsements', 'skills', 'contact', 'projects']
+        : ['experience', 'skills', 'contact'];
+      for (const id of ids) {
         if (await menu.isVisible()) await menu.click();
         await page.locator(`header a[href="#${id}"]:visible`).click();
         await expect
