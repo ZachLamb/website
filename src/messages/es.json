@@ -15,7 +15,8 @@
     "gear": "Competencias",
     "contact": "Contacto",
     "backToTop": "Zach Lamb – volver arriba",
-    "openMenu": "Abrir menú",
+    "menu": "Menú",
+    "paintings": "Pinturas a pantalla completa",
     "selectLanguage": "Seleccionar idioma",
     "thisSite": "Este sitio"
   },
@@ -147,6 +148,7 @@
     "after": "proyectos en Linear"
   },
   "painting": {
+    "fullScreen": "Ver a pantalla completa",
     "pause": "Pausar",
     "play": "Reproducir",
     "choose": "Elige un lugar",

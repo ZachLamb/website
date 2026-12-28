@@ -29,7 +29,8 @@ const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
 const tools = document.querySelectorAll<HTMLElement>('[data-needs-engine]');
 const bar = find<HTMLMetaElement>('meta[name=theme-color]');
 const links = document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="#"]');
-const pause = find<HTMLButtonElement>('[data-pause]');
+/** One in the header, and on narrow windows one in the menu. */
+const pauses = document.querySelectorAll<HTMLButtonElement>('[data-pause]');
 const upright = matchMedia('(max-aspect-ratio: 1/1)');
 const stillness = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -371,13 +372,17 @@ only.addEventListener('click', () => {
   only.ariaPressed = String(only.ariaPressed !== 'true');
   wake();
 });
-pause.addEventListener('click', () => {
-  playing = !playing;
-  pause.ariaLabel = (playing ? pause.dataset.pause : pause.dataset.play)!;
-  pause.toggleAttribute('data-paused', !playing);
-  root.toggleAttribute('data-moving', playing);
-  wake();
-});
+for (const pause of pauses) {
+  pause.addEventListener('click', () => {
+    playing = !playing;
+    for (const each of pauses) {
+      each.ariaLabel = (playing ? each.dataset.pause : each.dataset.play)!;
+      each.toggleAttribute('data-paused', !playing);
+    }
+    root.toggleAttribute('data-moving', playing);
+    wake();
+  });
+}
 document.addEventListener('visibilitychange', wake);
 stillness.addEventListener('change', () => {
   if (stillness.matches) giveUp('the visitor asked for less motion');

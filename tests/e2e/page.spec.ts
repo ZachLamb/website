@@ -88,8 +88,10 @@ test('changing language keeps the section being read', async ({ page }) => {
     'aria-current',
     'location',
   );
-  await page.locator('[popovertarget=languages]').press('Enter');
-  await page.locator('[data-language=de]').press('Enter');
+  await page
+    .locator('[popovertarget=languages]:visible, [popovertarget=menu]:visible')
+    .press('Enter');
+  await page.locator('[data-language=de]:visible').press('Enter');
   await expect(page).toHaveURL(/\/de#skills$/);
 });
 
@@ -226,7 +228,7 @@ test('the menu closes with Escape and gives focus back', async ({ page, browserN
 test('the menu offers the resume and marks the section being read', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto('/en');
-  const current = page.locator('#menu [aria-current]');
+  const current = page.locator('#menu nav [aria-current]');
   await expect(current).toHaveCount(0);
   await page.locator('#experience').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
   await expect(current).toHaveText('Experience');
@@ -245,7 +247,33 @@ test('the language menu opens under its button on a wide window', async ({ page 
   expect(menu.x + menu.width).toBeGreaterThan(x);
 });
 
+test('on a phone the header is one button, and the menu has the rest', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/en');
+  await expect(painting(page)).toHaveAttribute('data-state', /moving|still/);
+  await expect(page.locator('header .wrap').first().locator('button:visible')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const menu = page.locator('#menu');
+  await expect(menu.getByRole('link', { name: 'Paintings in full screen' })).toHaveAttribute(
+    'href',
+    'https://places.snacks-account.workers.dev',
+  );
+  await menu.getByRole('link', { name: 'Deutsch' }).click();
+  await expect(page).toHaveURL(/\/de$/);
+});
+
+test('each place named on the way opens its own painting full screen', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/en');
+  const plate = page.locator('.scene-experience .place');
+  await plate.evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  const link = plate.getByRole('link', { name: /View full screen\s+The Enchantments/ });
+  await expect(link).toBeVisible({ timeout: 20_000 });
+  await expect(link).toHaveAttribute('href', /workers\.dev\/enchantments\/$/);
+});
+
 test('choosing a language is remembered', async ({ page, context }) => {
+  await page.setViewportSize(LAPTOP);
   await page.goto('/en');
   await page.getByRole('button', { name: 'English' }).click();
   await page.locator('#languages').getByRole('link', { name: 'Deutsch' }).click();

@@ -4,6 +4,9 @@ export type PlaceId = 'avalanche-lake' | 'columbine-lake' | 'enchantments' | 'fi
 /** Which part of each picture stays in view is in global.css, shared by the stills and the engine. */
 export type Place = { id: PlaceId; name: string; effectsOff: string[]; effectsOn: string[] };
 
+/** Every painting on its own, filling the window. */
+export const PLACES_SITE = 'https://places.snacks-account.workers.dev';
+
 // All have calm water or ground at the lower left, where the name goes.
 export const places: readonly Place[] = [
   {

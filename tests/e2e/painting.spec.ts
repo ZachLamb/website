@@ -123,6 +123,17 @@ test('names each place clear of the words', async ({ page }) => {
   }
 });
 
+test('the menu on a phone pauses the painting and plays it again', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/en');
+  await expect(painting(page)).toHaveAttribute('data-state', 'moving', { timeout: 20_000 });
+  await page.getByRole('button', place('Menu')).click();
+  await page.getByRole('button', place('Pause')).click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-moving');
+  await page.getByRole('button', place('Play')).click();
+  await expect(page.locator('html')).toHaveAttribute('data-moving');
+});
+
 test('ends on a morning, not a night', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en');

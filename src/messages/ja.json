@@ -15,7 +15,8 @@
     "gear": "スキル",
     "contact": "お問い合わせ",
     "backToTop": "Zach Lamb – トップへ戻る",
-    "openMenu": "メニューを開く",
+    "menu": "メニュー",
+    "paintings": "絵を全画面で見る",
     "selectLanguage": "言語を選択",
     "thisSite": "このサイト"
   },
@@ -147,6 +148,7 @@
     "after": "件の Linear プロジェクト"
   },
   "painting": {
+    "fullScreen": "全画面で見る",
     "pause": "一時停止",
     "play": "再生",
     "choose": "場所を選ぶ",

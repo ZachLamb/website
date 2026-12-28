@@ -15,7 +15,8 @@
     "gear": "Kenntnisse",
     "contact": "Kontakt",
     "backToTop": "Zach Lamb – nach oben",
-    "openMenu": "Menü öffnen",
+    "menu": "Menü",
+    "paintings": "Bilder im Vollbild",
     "selectLanguage": "Sprache wählen",
     "thisSite": "Diese Seite"
   },
@@ -147,6 +148,7 @@
     "after": "Projekte in Linear"
   },
   "painting": {
+    "fullScreen": "Im Vollbild ansehen",
     "pause": "Anhalten",
     "play": "Abspielen",
     "choose": "Ort wählen",

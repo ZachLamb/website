@@ -1,13 +1,13 @@
 ---
+import FullScreen from './FullScreen.astro';
 import Place from './Place.astro';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Messages } from '@/lib/i18n';
-import { places } from '@/painting/places';
+import { places, PLACES_SITE } from '@/painting/places';
 
 type Props = { t: Messages };
 const { t } = Astro.props;
-const SITE = 'https://places.snacks-account.workers.dev';
 /** Dawn. On the page it is the next day's, so that time runs on from the night before it. */
 const HOUR = 6.5;
 
@@ -41,13 +41,18 @@ const choices = await Promise.all(
         <p class="mt-5 text-lg">{t.projects.text}</p>
         <p class="mt-4 text-lg">{t.projects.built}</p>
         <p class="mt-3 flex flex-wrap gap-x-7">
-          <a class="link flex min-h-11 items-center" href={SITE} target="_blank" rel="noopener">
+          <a
+            class="link flex min-h-11 items-center"
+            href={PLACES_SITE}
+            target="_blank"
+            rel="noopener"
+          >
             {t.projects.visit}
             <span class="sr-only">&nbsp;({t.common.newTab})</span>
           </a>
           <a
             class="link flex min-h-11 items-center"
-            href={`${SITE}/how`}
+            href={`${PLACES_SITE}/how`}
             target="_blank"
             rel="noopener"
           >
@@ -123,6 +128,7 @@ const choices = await Promise.all(
             <p data-about={id} hidden={i > 0}>
               <span class="sr-only">{name}, </span>
               {where}
+              <FullScreen {t} {id} class="mt-1 flex w-fit" />
             </p>
           ))}
         </div>
