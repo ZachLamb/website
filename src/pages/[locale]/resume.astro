@@ -15,6 +15,11 @@ const t = getMessages(locale);
 const en = getMessages('en');
 const links = [siteConfig.url, ...socialLinks.map(({ url }) => url)];
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+/** Longer than the home page's, which has the rest of the page to say it. */
+const summary = [
+  'I’ve been building software for more than ten years. At Circadence, I lead the team that builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I set its frontend direction, and I’m the lead technical contact for our partnership with NTT Data Japan.',
+  'RangeGPT’s needs are unique, so I’m always looking into the newest LLM techniques and tools. I’ve used Langfuse traces and prompt evals to improve its answers, and built custom MCP connections so clients can securely add their own context.',
+];
 ---
 
 {/* The title is also the name a browser gives the saved PDF. */}
@@ -38,7 +43,7 @@ const bare = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
     </header>
     <section>
       <h2>Summary</h2>
-      {en.about.body.map((text) => (
+      {summary.map((text) => (
         <p>{text}</p>
       ))}
     </section>

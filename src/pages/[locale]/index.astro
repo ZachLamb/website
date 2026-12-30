@@ -2,15 +2,16 @@
 import Availability from '@/components/Availability.astro';
 import Base from '@/layouts/Base.astro';
 import Painting from '@/components/Painting.astro';
-import Place from '@/components/Place.astro';
+import JobNav from '@/components/JobNav.astro';
+import AllJobs from '@/components/AllJobs.astro';
+import Portrait from '@/components/Portrait.astro';
 import Work from '@/components/Work.astro';
-import Experience from '@/components/Experience.astro';
 import Contact from '@/components/Contact.astro';
 import Scene from '@/components/Scene.astro';
 import Tally from '@/components/Tally.astro';
 import { certifications, education } from '@/data/education';
 import { endorsements } from '@/data/endorsements';
-import { services } from '@/data/services';
+import { highlighted } from '@/data/experience';
 import { skillCategories } from '@/data/skills';
 import { getMessages, locales, type Locale } from '@/lib/i18n';
 
@@ -18,6 +19,15 @@ export const getStaticPaths = () => locales.map((locale) => ({ params: { locale 
 
 const locale = Astro.params.locale as Locale;
 const t = getMessages(locale);
+/** Where to look for each job, clear of its box. */
+const views = [
+  { view: '0.2 0.5 0.5', viewUpright: '0.4 0.4 0.62' },
+  { view: '0.68 0.3 0.5', viewUpright: '0.65 0.3 0.6' },
+  { view: '0.1 0.2 0.5', viewUpright: '0.3 0.24 0.6' },
+  { view: '0.55 0.85 0.5', viewUpright: '0.5 0.72 0.65' },
+];
+const degree = education[0]!;
+const certificate = certifications[0]!;
 ---
 
 <Base {locale} title={`${t.site.name} | ${t.site.title}`} description={t.site.description} pausable>
@@ -27,7 +37,7 @@ const t = getMessages(locale);
   <section id="top" class="scene-top" data-scene data-place="avalanche-lake" data-hour="6.5">
     <div class="wrap">
       {/* A dialog box from a game of the time, in the corner the header leaves free. */}
-      <div class="patch title-card" data-words>
+      <div class="title-card" data-words>
         <div class="shade" aria-hidden="true"></div>
         <h1 translate="no">{t.hero.title}</h1>
         <p class="subheading">{t.hero.subtitle}</p>
@@ -48,85 +58,82 @@ const t = getMessages(locale);
     </div>
   </section>
 
-  {/* Past the trees to the falls, then down to the water. */}
+  {/* Past the trees, to the falls. */}
   <Scene
     id="about"
     place="avalanche-lake"
+    named={t}
     hour={9}
-    from="0.25 0.34 0.5"
-    view="0.3 0.74 0.5"
-    fromUpright="0.4 0.38 0.55"
-    viewUpright="0.42 0.56 0.6"
+    view="0.32 0.42 0.55"
+    viewUpright="0.42 0.42 0.6"
+    side="right"
+    size="portrait"
   >
-    <Place slot="place" {t} id="avalanche-lake" />
-    <h2>{t.about.heading}</h2>
-    {t.about.body.map((text) => (
-      <p class="mt-8 text-[clamp(1.25rem,1rem+0.9vw,1.625rem)] leading-snug">{text}</p>
-    ))}
-    {locale !== 'en' && <p class="mt-12 text-mist-dim">{t.about.inEnglish}</p>}
-    <dl class="mt-12 grid gap-8" lang="en">
-      {services.map(({ title, description }) => (
-        <div>
-          <dt class="text-xl font-semibold">{title}</dt>
-          <dd class="mt-1 text-mist-dim">{description}</dd>
-        </div>
-      ))}
-    </dl>
-    <p class="mt-12">{t.about.personalNote}</p>
+    <Portrait alt={t.about.photo} />
+    <div>
+      <h2>{t.about.heading}</h2>
+      <p class="mt-4 text-lg leading-snug">{t.about.body}</p>
+      <p class="mt-4 text-lg leading-snug">{t.about.personalNote}</p>
+      {locale !== 'en' && <p class="mt-4 leading-snug text-mist-dim">{t.about.inEnglish}</p>}
+    </div>
   </Scene>
 
   <Tally {t} />
+  <AllJobs {t} {locale} />
 
-  {/* The further back in time, the further round the year: autumn, summer, spring, winter. */}
-  <Scene
-    id="experience"
-    place="enchantments"
-    hour={16}
-    from="0.66 0.5 0.62"
-    view="0.95 0.62 0.62"
-    fromUpright="0.3 0.4 0.72"
-    viewUpright="0.7 0.44 0.72"
-    seasons="3 -0.6"
-  >
-    <Place slot="place" {t} id="enchantments" />
-    <Experience {t} {locale} />
-  </Scene>
+  {/* The further back in time, the further round the year: summer, spring, winter, autumn. */}
+  {highlighted.map(({ id, company, position, startDate, endDate, highlight }, i) => (
+    <Scene
+      {id}
+      ink="experience"
+      place="enchantments"
+      named={i === 0 ? t : undefined}
+      hour={15 + i * 0.9}
+      season={2 - i}
+      lang="en"
+      {...views[i]!}
+    >
+      <h3 class="company">{company}</h3>
+      <p class="mt-2 leading-snug">
+        <strong class="font-semibold">{position}</strong>
+        <span class="block text-mist-dim">
+          {startDate} – {endDate}
+        </span>
+      </p>
+      <p class="mt-6">
+        <strong class="figure">
+          {highlight.from && <small>{highlight.from}</small>} {highlight.figure}
+        </strong>
+        <span class="mt-4 block text-lg leading-snug font-semibold">{highlight.label}</span>
+      </p>
+      <p class="mt-2 leading-snug text-mist-dim">{highlight.note}</p>
+      <JobNav {t} at={i + 1} lang={locale} />
+    </Scene>
+  ))}
 
   <Scene
     id="endorsements"
     place="fitz-roy"
+    named={t}
     hour={18.7}
-    view="0.35 0.32 0.72"
-    viewUpright="0.6 0.4 0.72"
+    view="0.25 0.35 0.62"
+    viewUpright="0.5 0.42 0.62"
     side="right"
+    size="wide"
   >
-    <Place slot="place" {t} id="fitz-roy" />
     <h2>{t.sections.endorsements}</h2>
-    <p class="mt-5 text-lg text-mist-dim">{t.endorsements.intro}</p>
-    <div class="swipe mt-12 grid gap-12">
-      {endorsements.map(({ lead, quote, author, role, context }) => (
-        <figure>
-          <blockquote
-            lang="en"
-            class="text-[clamp(1.375rem,1.1rem+0.9vw,1.75rem)] leading-snug font-semibold"
-          >
-            “{lead}”
-          </blockquote>
-          <figcaption class="mt-4">
-            <strong class="font-semibold text-(--glow)">{author}</strong>
-            {role && `, ${role}`}
-            <span class="block text-mist-dim">{context}</span>
-          </figcaption>
-          <details class="mt-2">
-            <summary class="link min-h-11 w-fit py-2">{t.endorsements.readFull}</summary>
-            <blockquote lang="en" class="mt-2 text-lg">
-              “{quote}”
-            </blockquote>
-          </details>
-        </figure>
-      ))}
-    </div>
-    <p class="mt-10">
+    {endorsements.slice(0, 2).map(({ lead, author, role, context }) => (
+      <figure class="mt-5" lang="en">
+        <blockquote class="text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] leading-tight font-semibold">
+          “{lead}”
+        </blockquote>
+        <figcaption class="mt-2 leading-snug">
+          <strong class="font-semibold text-(--glow)">{author}</strong>
+          <span class="block text-mist-dim">{role ?? context}</span>
+        </figcaption>
+      </figure>
+    ))}
+    <p class="mt-3">
       <a
         class="link inline-flex min-h-11 items-center"
         href="https://www.linkedin.com/in/lambzachary/"
@@ -144,54 +151,37 @@ const t = getMessages(locale);
     id="skills"
     place="fitz-roy"
     hour={20.4}
-    view="0.68 0.8 0.5"
-    viewUpright="0.65 0.7 0.7"
-    side="all"
+    view="0.7 0.72 0.5"
+    viewUpright="0.65 0.66 0.65"
+    size="wide"
   >
     <h2>{t.sections.skills}</h2>
-    <p class="mt-5 max-w-[40rem] text-lg text-mist-dim">{t.skills.intro}</p>
-    <dl lang="en" class="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
-      {skillCategories.map(({ name, skills, note }) => (
-        <div>
-          <dt class="text-xl font-semibold">{name}</dt>
-          <dd class="mt-1 text-lg">{skills.join(', ')}</dd>
-          {note && <dd class="mt-1 text-mist-dim">{note}</dd>}
+    <dl class="mt-4 grid gap-x-6 gap-y-3 leading-snug sm:grid-cols-2">
+      {skillCategories.map(({ name, skills }) => (
+        <div lang="en">
+          <dt class="font-semibold">{name}</dt>
+          <dd class="text-mist-dim">{skills.join(', ')}</dd>
         </div>
       ))}
+      <div>
+        <dt class="font-semibold">{t.education.degrees}</dt>
+        <dd class="text-mist-dim" lang="en">
+          {degree.degree}, {degree.field}
+          <span class="block">
+            {degree.institution}, {degree.startYear}–{degree.endYear}
+          </span>
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t.education.certifications}</dt>
+        <dd class="text-mist-dim" lang="en">
+          {certificate.name}
+          <span class="block">
+            {certificate.issuer}, {certificate.issuedDate}
+          </span>
+        </dd>
+      </div>
     </dl>
-    <div class="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
-      <div>
-        <h3 class="text-xl font-semibold">{t.education.degrees}</h3>
-        <ul lang="en" class="mt-4 grid gap-4">
-          {education.map(({ institution, degree, field, startYear, endYear }) => (
-            <li>
-              {degree}
-              {field && `, ${field}`}
-              <span class="block text-mist-dim tabular-nums">
-                {institution},{' '}
-                <span class="whitespace-nowrap">
-                  {startYear}–{endYear}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3 class="text-xl font-semibold">{t.education.certifications}</h3>
-        <ul lang="en" class="mt-4 grid gap-4">
-          {certifications.map(({ name, issuer, issuedDate }) => (
-            <li>
-              {name}
-              <span class="block text-mist-dim">
-                {issuer}
-                {issuedDate && `, ${issuedDate}`}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
   </Scene>
 
   {/* And up again, to the stars. */}
@@ -199,9 +189,10 @@ const t = getMessages(locale);
     id="contact"
     place="fitz-roy"
     hour={22.5}
-    view="0.3 0.2 0.66"
+    view="0.32 0.2 0.66"
     viewUpright="0.6 0.36 0.72"
     side="right"
+    size="wide"
   >
     <Contact {t} {locale} />
   </Scene>

@@ -5,15 +5,15 @@
   },
   "site": {
     "name": "Zach Lamb",
-    "title": "リードUIデベロッパー",
-    "description": "CircadenceのリードUIデベロッパー。実機上で本物のサイバー攻撃をシミュレートするAIプラットフォーム「RangeGPT」のUIを開発するチームを率い、ReactとTypeScriptでフルスタックの機能も開発しています。"
+    "title": "リードフルスタックデベロッパー",
+    "description": "Circadenceのリードフルスタックデベロッパー。実機上で本物のサイバー攻撃をシミュレートするAIプラットフォーム「RangeGPT」のUIを開発するチームを率い、ReactとTypeScriptでフルスタックの機能も開発しています。"
   },
   "notFound": {
     "heading": "このページは存在しません",
     "home": "ホームページへ"
   },
   "nav": {
-    "trailGuide": "仕事内容",
+    "trailGuide": "自己紹介",
     "trailLog": "経歴",
     "recommendations": "推薦の言葉",
     "gear": "スキル",
@@ -27,22 +27,20 @@
   },
   "hero": {
     "title": "Zach Lamb",
-    "subtitle": "リードUIデベロッパー",
-    "lede": "世界中の新たな脅威に備えるサイバーセキュリティ訓練ツールの開発チームを率いています。",
-    "ledeShort": "Circadenceで、セキュリティ訓練の開発チームを率いています。",
+    "subtitle": "リードフルスタックデベロッパー",
+    "lede": "Reactのフロントエンドから、それが動くクラウドまで、AIとサイバーセキュリティのツールを開発しています。",
+    "ledeShort": "AIとセキュリティのツールを、フロントエンドからクラウドまで開発しています。",
     "availability": "デンバー、リモート・ハイブリッド勤務可",
     "getInTouch": "お問い合わせ",
     "learnMore": "経歴を見る",
     "mapLegend": "このページのセクション"
   },
   "about": {
-    "heading": "仕事内容",
-    "body": [
-      "10年以上ソフトウェアを開発しています。Circadenceでは、実機上で本物のサイバー攻撃をシミュレートするAIプラットフォーム「RangeGPT」のUIを開発するチームを率いています。フロントエンドの方向性を決め、NTT Data Japanとのパートナーシップでは技術面の主担当を務めています。",
-      "RangeGPTには特有の要件があるため、LLMの最新の手法やツールを常に追いかけています。Langfuseのトレースとプロンプト評価で回答の質を改善し、顧客が独自のコンテキストを安全に追加できるカスタムMCP接続も開発しました。"
-    ],
+    "heading": "自己紹介",
+    "body": "こんにちは、Zachです。10年以上ソフトウェアを開発しています。Circadenceでは、実機上で本物のサイバー攻撃をシミュレートするAIプラットフォーム「RangeGPT」のUIを開発するチームを率いています。",
     "personalNote": "デスクを離れているときは、筋トレをしたり、ビデオゲームをしたり、自然の中をハイキングしたり、D&Dで遊んだりしています。",
-    "inEnglish": "以下の詳細、職務経歴、推薦文は英語で掲載しています。"
+    "inEnglish": "職務経歴と推薦文は英語で掲載しています。",
+    "photo": "丸い眼鏡と黒いシャツ姿で微笑むZach Lamb"
   },
   "footer": {
     "backToTop": "トップへ戻る",
@@ -53,7 +51,7 @@
   },
   "contact": {
     "heading": "お問い合わせ",
-    "intro": "採用のご相談、プロジェクトのご依頼、フロントエンドチームの運営についてのご質問など、お気軽にメッセージをお送りください。通常1日以内に返信します。",
+    "intro": "採用のご相談、プロジェクトのご依頼、ご質問など、お気軽にメッセージをお送りください。通常1日以内に返信します。",
     "name": "お名前",
     "email": "メールアドレス",
     "message": "メッセージ",
@@ -79,25 +77,17 @@
   "projects": {
     "heading": "このサイトができるまで",
     "text": "自分で撮った写真を、水が動いて見えるように描き直しました。1990年代のゲームと同じように、変わるのは色だけです。描画しているのは、Rustで書いたエンジンです。",
-    "built": "それ以外は、Astroで作った6言語のシンプルなHTMLです。JavaScriptがなくても読むことができ、動きを減らす設定にしている場合は静止画になります。Claude Codeを使って作りました。",
+    "built": "それ以外は、Astroで作った6言語のシンプルなHTMLです。",
     "visit": "9つの場所をすべて見る",
     "how": "絵のしくみ"
   },
   "endorsements": {
-    "intro": "上司や同僚が、私との仕事について語ってくれたこと。",
     "viewAllOnLinkedIn": "LinkedInで全ての推薦を見る",
-    "viewAllOnLinkedInAria": "LinkedInで全ての推薦を見る（新しいタブで開く）",
-    "readFull": "推薦文の全文を読む"
-  },
-  "experience": {
-    "viewFullHistory": "すべての経歴を表示"
+    "viewAllOnLinkedInAria": "LinkedInで全ての推薦を見る（新しいタブで開く）"
   },
   "education": {
     "certifications": "認定資格＆トレーニング",
     "degrees": "学歴"
-  },
-  "skills": {
-    "intro": "使っている技術と、その活用例です。"
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -140,20 +130,23 @@
     }
   },
   "proof": {
-    "heading": "最近の成果",
-    "caption": "2025年9月から、Circadenceにて。",
     "results": [
       {
+        "from": "10秒から",
         "value": "5秒",
-        "label": "AIの応答時間（以前は10秒）"
+        "label": "AIの応答時間"
       },
       {
         "value": "+50%",
         "label": "AIの回答への高評価率"
+      },
+      {
+        "from": "409件から",
+        "value": "10件",
+        "label": "バックログ項目をプロジェクトに整理"
       }
     ],
-    "before": "件のバックログ項目",
-    "after": "件の Linear プロジェクト"
+    "text": "3人のメンバーを率いて、RangeGPTのAIキャンバスを作り直しました。バックエンドやLLMツールの開発にも携わり、顧客が自社のデータを安全に追加できるカスタムMCP接続も開発しました。"
   },
   "painting": {
     "fullScreen": "全画面で見る",
@@ -169,5 +162,12 @@
     "hour": "時刻",
     "only": "動いている色だけを表示",
     "palette": "今この瞬間のパレット"
+  },
+  "experience": {
+    "previous": "前へ",
+    "next": "次へ",
+    "all": "すべて見る",
+    "close": "閉じる",
+    "linkedIn": "LinkedInですべて見る"
   }
 }

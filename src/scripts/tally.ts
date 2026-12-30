@@ -29,8 +29,8 @@ function draw(): void {
   // Ten stacks across the room beside the words, or above them on a phone.
   const across = wide ? 3 : 4;
   const margin = (wide ? 40 : 20) * scale;
-  // Where the shade behind the words ends; see .veil-left in global.css.
-  const from = wide ? (Math.max(0, canvas.clientWidth / 2 - 576) + 584 + 160) * scale : margin;
+  // Clear of the box of words, which is 35rem wide; see .plate-wide in global.css.
+  const from = wide ? (Math.max(0, canvas.clientWidth / 2 - 576) + 624) * scale : margin;
   const space = width - margin - from;
   const step = Math.min(space / (STACKS * (across + 0.8)), 16 * scale);
   const size = Math.round(step * 0.78);

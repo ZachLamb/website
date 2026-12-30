@@ -256,14 +256,18 @@ function giveUp(error: unknown): void {
 }
 
 /** What changes with the scene in words, colour and stills. The engine sees to the painting itself. */
+const leadsTo = (scene: HTMLElement) => (link: HTMLAnchorElement) =>
+  scene.matches(link.hash) || !!scene.querySelector(link.hash);
+
 function travel(): void {
   const { scene, index } = spot;
   const ink = getComputedStyle(scene).getPropertyValue('--ink').trim();
   root.style.setProperty('--sky', ink);
   bar.content = ink; // Phones colour the bar above the page to match.
+  // Scenes without a link of their own, such as each job, belong to the last one that has.
+  const section = scenes.slice(0, index + 1).findLast((one) => [...links].some(leadsTo(one)));
   for (const link of links) {
-    const current = scene.querySelector(link.hash);
-    if (current) link.ariaCurrent = 'location';
+    if (section && leadsTo(section)(link)) link.ariaCurrent = 'location';
     else link.removeAttribute('aria-current');
   }
   if (!engine) {

@@ -1,0 +1,38 @@
+---
+import { experiences, highlighted } from '@/data/experience';
+import type { Messages } from '@/lib/i18n';
+
+/** From one job to the next, or to the list of them all, for people in a hurry. */
+type Props = { t: Messages; at: number; lang?: string };
+const { t, at, lang } = Astro.props;
+const stops = [
+  { id: 'experience', company: experiences[0]!.company },
+  ...highlighted.map(({ id, company }) => ({ id, company })),
+];
+const ways = [
+  { label: t.experience.previous, stop: stops[at - 1] },
+  { label: t.experience.next, stop: stops[at + 1] },
+];
+---
+
+<p class="mt-3 flex flex-wrap gap-x-5 font-semibold" {lang}>
+  {ways.map(({ label, stop }) =>
+    stop ? (
+      <a
+        class="link inline-flex min-h-11 items-center"
+        href={`#${stop.id}`}
+        aria-label={`${label}: ${stop.company}`}
+      >
+        {label}
+      </a>
+    ) : (
+      // Its room is kept, so that the other stays under the pointer from job to job.
+      <span class="inline-flex min-h-11 items-center opacity-50" aria-hidden="true">
+        {label}
+      </span>
+    ),
+  )}
+  <button type="button" popovertarget="jobs" class="link min-h-11 font-semibold">
+    {t.experience.all}
+  </button>
+</p>

@@ -5,15 +5,15 @@
   },
   "site": {
     "name": "Zach Lamb",
-    "title": "UI 开发负责人",
-    "description": "Circadence 的 UI 开发负责人。我的团队开发 RangeGPT 的界面，这是一个在真实硬件上模拟真实网络攻击的 AI 平台。我也使用 React 和 TypeScript 交付全栈功能。"
+    "title": "全栈开发负责人",
+    "description": "Circadence 的 全栈开发负责人。我的团队开发 RangeGPT 的界面，这是一个在真实硬件上模拟真实网络攻击的 AI 平台。我也使用 React 和 TypeScript 交付全栈功能。"
   },
   "notFound": {
     "heading": "此页面不存在",
     "home": "前往首页"
   },
   "nav": {
-    "trailGuide": "我的工作",
+    "trailGuide": "关于我",
     "trailLog": "经历",
     "recommendations": "推荐语",
     "gear": "技能",
@@ -27,22 +27,20 @@
   },
   "hero": {
     "title": "Zach Lamb",
-    "subtitle": "UI 开发负责人",
-    "lede": "我带领团队开发网络安全培训工具，应对全球不断出现的新威胁。",
-    "ledeShort": "我在 Circadence 带领团队开发网络安全培训工具。",
+    "subtitle": "全栈开发负责人",
+    "lede": "我开发 AI 和网络安全工具，从 React 前端到其运行的云端。",
+    "ledeShort": "我开发 AI 和网络安全工具，从前端到云端。",
     "availability": "丹佛，接受远程或混合办公",
     "getInTouch": "联系我",
     "learnMore": "查看我的经历",
     "mapLegend": "本页章节"
   },
   "about": {
-    "heading": "我的工作",
-    "body": [
-      "我从事软件开发已有十多年。在 Circadence，我带领团队开发 RangeGPT 的界面。RangeGPT 是一个在真实硬件上模拟真实网络攻击的 AI 平台。我负责制定前端方向，也是我们与 NTT Data Japan 合作项目的主要技术联系人。",
-      "RangeGPT 的需求独一无二，因此我一直在关注最新的 LLM 技术和工具。我利用 Langfuse 追踪和提示词评估改进了它的回答，还开发了定制的 MCP 连接，让客户能够安全地添加自己的上下文。"
-    ],
+    "heading": "关于我",
+    "body": "你好，我是 Zach。我从事软件开发已有十多年。在 Circadence，我带领团队开发 RangeGPT 的界面。RangeGPT 是一个在真实硬件上模拟真实网络攻击的 AI 平台。",
     "personalNote": "不在办公桌前时，我会举重、玩电子游戏、在大自然中徒步，或者玩 D&D。",
-    "inEnglish": "以下详情、工作经历和推荐语均为英文。"
+    "inEnglish": "工作经历和推荐语均为英文。",
+    "photo": "Zach Lamb 微笑着，戴圆框眼镜，穿黑色衬衫"
   },
   "footer": {
     "backToTop": "返回顶部",
@@ -53,7 +51,7 @@
   },
   "contact": {
     "heading": "联系我",
-    "intro": "有职位、项目，或者关于带领前端团队的问题？给我留言，我通常会在一天内回复。",
+    "intro": "有职位、项目或问题？给我留言，我通常会在一天内回复。",
     "name": "姓名",
     "email": "邮箱",
     "message": "留言",
@@ -79,25 +77,17 @@
   "projects": {
     "heading": "这个网站是怎么做的",
     "text": "这些是我自己拍的照片，重新绘制后水会流动。变化的只有颜色，就像上世纪九十年代的游戏那样。画面由 Rust 编写的引擎在你的显卡上绘制。",
-    "built": "其余部分是用 Astro 构建的纯 HTML，提供六种语言。没有 JavaScript 也能正常阅读；如果你设置了减少动态效果，画面会保持静止。我用 Claude Code 构建了它。",
+    "built": "其余部分是用 Astro 构建的纯 HTML，提供六种语言。",
     "visit": "查看全部九个地点",
     "how": "画面的原理"
   },
   "endorsements": {
-    "intro": "上司和同事对与我共事的评价。",
     "viewAllOnLinkedIn": "在 LinkedIn 上查看全部推荐",
-    "viewAllOnLinkedInAria": "在 LinkedIn 上查看全部推荐（在新标签页中打开）",
-    "readFull": "阅读推荐语全文"
-  },
-  "experience": {
-    "viewFullHistory": "查看完整经历"
+    "viewAllOnLinkedInAria": "在 LinkedIn 上查看全部推荐（在新标签页中打开）"
   },
   "education": {
     "certifications": "认证与培训",
     "degrees": "教育背景"
-  },
-  "skills": {
-    "intro": "我使用的技术，以及用在了哪里。"
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -140,20 +130,23 @@
     }
   },
   "proof": {
-    "heading": "近期成果",
-    "caption": "2025 年 9 月至今，于 Circadence。",
     "results": [
       {
+        "from": "10 秒降至",
         "value": "5 秒",
-        "label": "AI 响应时间，原为 10 秒"
+        "label": "AI 响应时间"
       },
       {
         "value": "+50%",
         "label": "AI 回答的好评率"
+      },
+      {
+        "from": "409 项归为",
+        "value": "10 个",
+        "label": "待办事项整理成项目"
       }
     ],
-    "before": "个待办事项",
-    "after": "个 Linear 项目"
+    "text": "我带领三名同事重建了 RangeGPT 的 AI 画布。我也参与后端和 LLM 工具的开发，并开发了定制的 MCP 连接，让客户能够安全地添加自己的数据。"
   },
   "painting": {
     "fullScreen": "全屏查看",
@@ -169,5 +162,12 @@
     "hour": "一天中的时间",
     "only": "只显示流动的颜色",
     "palette": "此刻的调色板"
+  },
+  "experience": {
+    "previous": "上一个",
+    "next": "下一个",
+    "all": "查看全部",
+    "close": "关闭",
+    "linkedIn": "在 LinkedIn 上查看全部"
   }
 }

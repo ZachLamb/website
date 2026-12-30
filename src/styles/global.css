@@ -129,14 +129,95 @@
     padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
   }
 
-  /* The painting is open between the scenes' words, and beside them on wide screens. */
-  .scene {
+  /* A screen of painting with a small box of words at its foot. */
+  .stop {
     position: relative;
-    padding-block: 20svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100svh - 4rem);
+    align-items: end;
+    padding-block: 18svh 4rem;
   }
-  .veil {
+  /* Room above the words for the name of the place. */
+  .stop:has(> .place),
+  .scene-projects {
+    padding-top: calc(5svh + 10.5rem);
+  }
+  /* The opening's dialog box, but solid, as these words stay on screen while they are read. */
+  .plate {
     position: relative;
-    padding-block: var(--ramp);
+    container-type: inline-size;
+    width: min(100% - 8px, 27rem);
+    margin: 4px;
+    background: color-mix(in srgb, var(--ink) 93%, transparent);
+    box-shadow:
+      0 -4px #fff,
+      0 4px #fff,
+      -4px 0 #fff,
+      4px 0 #fff;
+    padding: 1.25rem clamp(1rem, 4vw, 1.5rem) 1.375rem;
+
+    h2,
+    .company {
+      font-size: clamp(1.5rem, 12.5cqi, 3.25rem);
+      line-height: 0.9;
+    }
+    h2:is(:lang(ja), :lang(zh)) {
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+    /* "6 s to 500 ms" on one line. */
+    .figure {
+      font-size: min(6.25rem, 25cqi);
+    }
+  }
+  .plate-wide {
+    width: min(100% - 8px, 35rem);
+  }
+  .company {
+    color: var(--glow);
+    font-family: var(--font-place), var(--font-sans);
+    font-weight: 400;
+  }
+  /* The words on the left and the portrait on the right. On phones the words run around it. */
+  .plate-portrait {
+    width: min(100% - 8px, 47rem);
+    padding: 1rem;
+
+    .photo {
+      position: relative;
+      float: right;
+      width: clamp(6rem, 33vw, 8rem);
+      aspect-ratio: 2 / 3;
+      margin: 0 0 0.5rem 0.875rem;
+    }
+    .photo :is(img, canvas) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      image-rendering: pixelated;
+    }
+    .photo canvas[hidden] {
+      display: none;
+    }
+    .photo canvas[data-across='512'] {
+      image-rendering: auto;
+    }
+    @media (min-width: 48rem) {
+      display: grid;
+      grid-template-columns: 1fr 16rem;
+      align-items: center;
+      gap: 1.5rem;
+      padding-left: 1.5rem;
+
+      .photo {
+        order: 1;
+        width: auto;
+        margin: 0;
+      }
+    }
   }
   /*
    * Shade that breaks up into pixels where it meets the painting, the way pictures with few colours
@@ -157,54 +238,6 @@
     background: color-mix(in srgb, var(--ink) var(--shade), transparent);
     content: '';
   }
-  @media (min-width: 64rem) {
-    .veil-left .words,
-    .veil-right .words {
-      max-width: 33rem;
-    }
-    .veil-right .words {
-      margin-left: auto;
-    }
-    .veil-left .shade::before,
-    .veil-right .shade::before {
-      right: auto;
-      /* As far as the words go, then the ramp. */
-      width: calc(max(0px, 50vw - 36rem) + 36.5rem + 160px);
-      mask:
-        linear-gradient(#000 0 0) left / calc(100% - 159px) 100% no-repeat,
-        url('../assets/dither-across.png') right / 160px 32px repeat-y;
-    }
-    .veil-right .shade::before {
-      right: 0;
-      left: auto;
-      transform: scaleX(-1);
-    }
-  }
-
-  .veil-upper {
-    margin-bottom: 44svh;
-  }
-  @media (min-width: 64rem) {
-    .veil-upper {
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-    .veil-lower {
-      padding-top: 1.5rem;
-    }
-    /* One column, so no ramps where the two meet. */
-    .veil-upper .shade {
-      mask:
-        url('../assets/dither-down.png') top / var(--dot) var(--ramp) repeat-x,
-        linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--ramp)) no-repeat;
-    }
-    .veil-lower .shade {
-      mask:
-        linear-gradient(#000 0 0) top / 100% calc(100% - var(--ramp)) no-repeat,
-        url('../assets/dither-up.png') bottom / var(--dot) var(--ramp) repeat-x;
-    }
-  }
-
   .link {
     color: #fff;
     text-decoration: underline;
@@ -299,6 +332,12 @@
     font-weight: 400;
     line-height: 0.6;
     font-variant-numeric: tabular-nums;
+
+    /* What it was before. */
+    small {
+      color: var(--glow);
+      font-size: 0.4em;
+    }
   }
 }
 
@@ -599,43 +638,75 @@ input[type='range']::-moz-range-thumb {
 /* 409 pixels gather while this stays in view. */
 .scene-proof {
   position: relative;
-  height: calc(180svh + 5rem);
-  /* Open painting, as above the other scenes, and more because these words nearly fill the window. */
-  padding-top: calc(20svh + 5rem);
+  height: calc(150svh + 10.5rem);
+  padding-top: calc(5svh + 10.5rem);
 }
 .stage {
   position: sticky;
   top: 4rem;
-  display: flex;
   height: calc(100svh - 4rem);
-  align-items: end;
-}
-.stage-words {
-  position: relative;
-  width: 100%;
-  padding-block: calc(var(--ramp) * 0.9) var(--ramp);
-}
-@media (min-width: 64rem) {
-  .stage-words {
-    position: static;
+
+  > .wrap {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 1.25rem 4rem; /* Its box stops where the other jobs' do. */
   }
 }
 .stage canvas {
   position: absolute;
   inset: 0;
-  z-index: -1; /* Under the shade, so no pixel lands on a word. */
+  z-index: -1; /* Under the box, so no pixel lands on a word. */
   width: 100%;
   height: 100%;
 }
-.stage .wrap {
-  position: relative;
+.label {
+  width: fit-content;
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  padding: 0.625rem 0.875rem 0.75rem;
+
+  h2 {
+    font-size: clamp(2.25rem, 2rem + 1.6vw, 3.5rem);
+  }
 }
-/* One line each: the first so all of it fits while it is held in the window, the second because it is one long word. */
-:is(.stage, #endorsements) h2:not(:lang(ja), :lang(zh)) {
-  font-size: min(11.5vw, 4.25rem);
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 1rem;
+  margin-top: 1.5rem;
+
+  .plate & .figure {
+    font-size: min(4.25rem, 13cqi);
+  }
+  .figure small {
+    font-size: max(0.4em, 1.125rem);
+  }
+  p:last-child {
+    grid-column: 1 / -1;
+  }
 }
-/* Not held still in windows too small for all of it: phones held sideways, and the narrowest ones. */
-@media (prefers-reduced-motion: reduce), (max-height: 30rem), (max-width: 22rem) {
+/* Every job on one card. */
+.jobs {
+  width: min(100% - 2.5rem, 38rem);
+  max-height: calc(100dvh - 3rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 4px solid #fff;
+  background: var(--ink);
+  padding: 1rem clamp(1rem, 4vw, 1.5rem) 1.25rem;
+  color: #fff;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+/* Not held still in windows too small for all of it. */
+@media (prefers-reduced-motion: reduce), (max-height: 48rem), (max-width: 22rem) {
   .scene-proof {
     height: auto;
   }
@@ -643,12 +714,26 @@ input[type='range']::-moz-range-thumb {
     position: relative;
     top: 0;
     height: auto;
-    min-height: calc(100svh - 4rem);
+
+    > .wrap {
+      min-height: calc(100svh - 4rem);
+      gap: 7rem;
+    }
   }
 }
 
+/* On a phone the painting is open above the controls, so that what they do shows. */
+.controls {
+  margin-top: 44svh;
+  padding-bottom: 4rem;
+}
+@media (min-width: 64rem) {
+  .controls {
+    margin-top: 1rem;
+  }
+}
 .scene-projects {
-  padding-bottom: 0;
+  position: relative;
 }
 
 /* The painting. The still and the canvas share one box and one crop, so the change between them doesn't show. */
@@ -965,41 +1050,6 @@ header:has(#menu:popover-open) .menu-button .is-open {
   }
 }
 
-@media (max-width: 63.99rem) {
-  /* Each job has its own patch of shade, so the painting and its seasons show between them. */
-  .scene-experience .veil > .shade {
-    display: none;
-  }
-  .scene-experience :is(.patch, li.role) {
-    position: relative;
-    padding-block: var(--ramp);
-  }
-  .scene-experience ol {
-    gap: 8svh;
-    margin-top: 0;
-  }
-  /* The heading and resume link are too short for shade of their own, so the first job's reaches up behind it. */
-  .scene-experience .patch:first-child {
-    padding-bottom: 0;
-  }
-  .scene-experience .patch:first-child > .shade,
-  .scene-experience details .shade {
-    display: none;
-  }
-  .scene-experience .wrap ol:not(details ol) > li.role:first-child {
-    padding-top: 2.5rem;
-  }
-  .scene-experience .wrap ol:not(details ol) > li.role:first-child > .shade {
-    top: calc(-7.25rem - var(--ramp));
-  }
-  .scene-experience details li.role {
-    padding-block: 0;
-  }
-  .scene-experience details ol {
-    gap: 3.5rem;
-    margin-top: 2rem;
-  }
-}
 /* On touch screens, a row to swipe, with the next one showing. Others can't always scroll it with the keyboard. */
 @media (max-width: 63.99rem) and (pointer: coarse) {
   .swipe {
@@ -1024,12 +1074,4 @@ header:has(#menu:popover-open) .menu-button .is-open {
     margin-top: 0;
     scroll-snap-align: start;
   }
-}
-@media (min-width: 64rem) {
-  .scene-experience :is(.patch, li.role) > .shade {
-    display: none;
-  }
-}
-.scene-experience :is(.patch, li.role) > .shade {
-  inset-inline: calc(50% - 50vw);
 }

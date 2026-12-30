@@ -1,18 +1,14 @@
 /** The words of each section enter once, as they come into the window. Without this script they are simply there. */
-const words = document.querySelectorAll<HTMLElement>(
-  '[data-scene] h2, .words > :not(h2, ol, .patch), .role > :not(.shade), .patch:not(.title-card) > :not(h2, .shade)',
-);
+const words = document.querySelectorAll<HTMLElement>('[data-scene] h2, .plate > :not(h2, .photo)');
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      (target as HTMLElement).dataset.enter = 'now';
-      observer.unobserve(target);
-    }
-  },
-  { rootMargin: '0px 0px -10% 0px' },
-);
+// No margin: what sits at the foot of a window that is held still would wait for ever.
+const observer = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    (target as HTMLElement).dataset.enter = 'now';
+    observer.unobserve(target);
+  }
+});
 
 for (const element of words) {
   // What can already be seen stays, or it would blink. So does what was scrolled past.

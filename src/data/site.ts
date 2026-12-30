@@ -7,9 +7,9 @@ interface SiteConfigShape {
 
 export const siteConfig = {
   name: 'Zach Lamb',
-  title: 'Lead UI Developer',
+  title: 'Lead Full-Stack Dev',
   description:
-    'Lead UI Developer at Circadence, where my team builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I also ship full-stack features in React and TypeScript.',
+    'Lead Full-Stack Dev at Circadence, where my team builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I also ship full-stack features in React and TypeScript.',
   url: 'https://zachlamb.io',
 } as const satisfies SiteConfigShape;
 
