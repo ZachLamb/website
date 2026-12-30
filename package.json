@@ -63,7 +63,7 @@
     "domutils": "^4.1.2",
     "css-select": "^7.0.0",
     "path-to-regexp": "^6.3.0",
-    "tar": "^8.2.1"
+    "tar": "^8.2.3"
   },
   "lint-staged": {
     "*.{ts,mjs,astro}": [
