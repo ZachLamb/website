@@ -5,15 +5,15 @@
   },
   "site": {
     "name": "Zach Lamb",
-    "title": "Lead UI Developer",
-    "description": "Lead UI Developer at Circadence, where my team builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I also ship full-stack features in React and TypeScript."
+    "title": "Lead Full-Stack Dev",
+    "description": "Lead Full-Stack Dev at Circadence, where my team builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I also ship full-stack features in React and TypeScript."
   },
   "notFound": {
     "heading": "This page doesn’t exist",
     "home": "Go to home page"
   },
   "nav": {
-    "trailGuide": "What I do",
+    "trailGuide": "About me",
     "trailLog": "Experience",
     "recommendations": "Recommendations",
     "gear": "Skills",
@@ -27,22 +27,20 @@
   },
   "hero": {
     "title": "Zach Lamb",
-    "subtitle": "Lead UI Developer",
-    "lede": "I lead a team that develops cybersecurity training tools for emerging threats around the world.",
-    "ledeShort": "I lead a team at Circadence that builds cybersecurity training.",
+    "subtitle": "Lead Full-Stack Dev",
+    "lede": "I build AI and cybersecurity tools, from the React front end to the cloud they run on.",
+    "ledeShort": "I build AI and cybersecurity tools, front end to cloud.",
     "availability": "Denver, open to remote and hybrid",
     "getInTouch": "Get in touch",
     "learnMore": "See my experience",
     "mapLegend": "Sections on this page"
   },
   "about": {
-    "heading": "What I do",
-    "body": [
-      "I’ve been building software for more than ten years. At Circadence, I lead the team that builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware. I set its frontend direction, and I’m the lead technical contact for our partnership with NTT Data Japan.",
-      "RangeGPT’s needs are unique, so I’m always looking into the newest LLM techniques and tools. I’ve used Langfuse traces and prompt evals to improve its answers, and built custom MCP connections so clients can securely add their own context."
-    ],
+    "heading": "About me",
+    "body": "Hi, I’m Zach. I’ve been building software for more than ten years. At Circadence, I lead the team that builds the interface for RangeGPT, an AI platform that simulates real cyberattacks on live hardware.",
     "personalNote": "When I’m not at my desk, I’m lifting weights, playing video games, hiking in nature, or playing D&D.",
-    "inEnglish": "The details below, my job history and the quotes are in English."
+    "inEnglish": "My job history and the quotes are in English.",
+    "photo": "Zach Lamb, smiling, in round glasses and a black shirt"
   },
   "footer": {
     "backToTop": "Back to top",
@@ -53,7 +51,7 @@
   },
   "contact": {
     "heading": "Get in touch",
-    "intro": "Have a role, a project, or a question about leading frontend teams? Send a note. I usually reply within a day.",
+    "intro": "Have a role, a project, or a question? Send a note. I usually reply within a day.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
@@ -79,25 +77,17 @@
   "projects": {
     "heading": "How this site was made",
     "text": "These are my own photos, repainted so the water moves. Only the colors change, the way they did in 1990s games. A Rust engine draws it all on your graphics chip.",
-    "built": "The rest is plain HTML in six languages, built with Astro. It reads fine without JavaScript, and it holds still if you’ve asked for less motion. I built it with Claude Code.",
+    "built": "The rest is plain HTML in six languages, built with Astro.",
     "visit": "See all nine places",
     "how": "How the paintings work"
   },
   "endorsements": {
-    "intro": "What managers and teammates have said about working with me.",
     "viewAllOnLinkedIn": "View all recommendations on LinkedIn",
-    "viewAllOnLinkedInAria": "View all recommendations on LinkedIn (opens in new tab)",
-    "readFull": "Read the full recommendation"
-  },
-  "experience": {
-    "viewFullHistory": "View earlier roles"
+    "viewAllOnLinkedInAria": "View all recommendations on LinkedIn (opens in new tab)"
   },
   "education": {
     "certifications": "Certifications and training",
     "degrees": "Education"
-  },
-  "skills": {
-    "intro": "What I work with, and where I’ve used it."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -140,20 +130,23 @@
     }
   },
   "proof": {
-    "heading": "Recent results",
-    "caption": "At Circadence, since September 2025.",
     "results": [
       {
+        "from": "10 s to",
         "value": "5 s",
-        "label": "AI response time, down from 10"
+        "label": "AI response time"
       },
       {
         "value": "+50%",
         "label": "Thumbs-up rate on AI answers"
+      },
+      {
+        "from": "409 to",
+        "value": "10",
+        "label": "Backlog items, grouped into projects"
       }
     ],
-    "before": "backlog items",
-    "after": "projects in Linear"
+    "text": "I led three teammates in rebuilding RangeGPT’s AI canvas. I also work on its backend and LLM tools, and I built custom MCP connections so clients can securely add their own data."
   },
   "painting": {
     "fullScreen": "View full screen",
@@ -169,5 +162,12 @@
     "hour": "Time of day",
     "only": "Show only the colors that move",
     "palette": "The palette right now"
+  },
+  "experience": {
+    "previous": "Previous",
+    "next": "Next",
+    "all": "See all",
+    "close": "Close",
+    "linkedIn": "See all on LinkedIn"
   }
 }

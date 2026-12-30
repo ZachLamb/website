@@ -1,55 +1,59 @@
 ---
+import Place from './Place.astro';
+import type { Messages } from '@/lib/i18n';
 import type { PlaceId } from '@/painting/places';
 
-/** One stop on the day's walk. The painting behind the page travels to it; see painting.ts. */
+/** One stop on the day's walk: a screen of painting, and a small box of words. The painting travels to it; see painting.ts. */
 type Props = {
   id: string;
+  /** The scene whose colours it has, if not its own. */
+  ink?: string;
   place: PlaceId;
+  /** Names the place, where it first comes into view. */
+  named?: Messages;
   /** Hour of the day, 0 to 24. */
   hour: number;
   /** Where to look: the middle, across and down, then how much of the width to show, all from 0 to 1. */
-  view?: string;
-  /** Where the look starts, for a scene that keeps moving all the way through. */
-  from?: string;
-  /** The same two for the upright painting. */
-  viewUpright?: string;
-  fromUpright?: string;
-  /** Season at the start and the end. */
-  seasons?: string;
-  /** Which side the words are on; the painting has the other. */
-  side?: 'left' | 'right' | 'all';
+  view: string;
+  /** The same for the upright painting. */
+  viewUpright: string;
+  season?: number;
+  /** Which side the box is on; the painting has the other. */
+  side?: 'left' | 'right';
+  /** The size of the box, where one job's is not enough. */
+  size?: 'wide' | 'portrait';
+  lang?: string;
 };
 const {
   id,
+  ink = id,
   place,
+  named,
   hour,
   view,
-  from,
   viewUpright,
-  fromUpright,
-  seasons,
+  season,
   side = 'left',
+  size,
+  lang,
 } = Astro.props;
 ---
 
 <section
-  class:list={['scene', `scene-${id}`]}
+  {id}
+  {lang}
+  class:list={['stop', `scene-${ink}`]}
   data-scene
   data-place={place}
   data-hour={hour}
   data-view={view}
-  data-from={from}
   data-view-upright={viewUpright}
-  data-from-upright={fromUpright}
-  data-seasons={seasons}
+  data-seasons={season}
 >
-  <slot name="place" />
-  <div id={id} class:list={['veil', `veil-${side}`]}>
-    <div class="shade" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="words">
-        <slot />
-      </div>
+  {named && <Place t={named} id={place} />}
+  <div class="wrap">
+    <div class:list={['plate', size && `plate-${size}`, side === 'right' && 'ml-auto']}>
+      <slot />
     </div>
   </div>
 </section>

@@ -5,15 +5,15 @@
   },
   "site": {
     "name": "Zach Lamb",
-    "title": "Lead UI Developer",
-    "description": "Lead UI Developer in Circadence, dove il mio team sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione. Sviluppo anche funzionalità full-stack in React e TypeScript."
+    "title": "Lead Full-Stack Dev",
+    "description": "Lead Full-Stack Dev in Circadence, dove il mio team sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione. Sviluppo anche funzionalità full-stack in React e TypeScript."
   },
   "notFound": {
     "heading": "Questa pagina non esiste",
     "home": "Vai alla pagina iniziale"
   },
   "nav": {
-    "trailGuide": "Cosa faccio",
+    "trailGuide": "Chi sono",
     "trailLog": "Esperienza",
     "recommendations": "Raccomandazioni",
     "gear": "Competenze",
@@ -27,22 +27,20 @@
   },
   "hero": {
     "title": "Zach Lamb",
-    "subtitle": "Lead UI Developer",
-    "lede": "Guido un team che sviluppa strumenti di formazione sulla cybersicurezza per le minacce emergenti in tutto il mondo.",
-    "ledeShort": "In Circadence guido un team che crea formazione sulla cybersicurezza.",
+    "subtitle": "Lead Full-Stack Dev",
+    "lede": "Sviluppo strumenti di IA e cybersicurezza, dal frontend in React al cloud su cui girano.",
+    "ledeShort": "Sviluppo strumenti di IA e cybersicurezza, dal frontend al cloud.",
     "availability": "Denver, disponibile da remoto o ibrido",
     "getInTouch": "Contattami",
     "learnMore": "Vedi la mia esperienza",
     "mapLegend": "Sezioni di questa pagina"
   },
   "about": {
-    "heading": "Cosa faccio",
-    "body": [
-      "Sviluppo software da più di dieci anni. In Circadence guido il team che sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione. Definisco la direzione del frontend e sono il referente tecnico principale per la nostra collaborazione con NTT Data Japan.",
-      "RangeGPT ha esigenze uniche, quindi sono sempre alla ricerca delle tecniche e degli strumenti più recenti per gli LLM. Ho usato i trace di Langfuse e le valutazioni dei prompt per migliorarne le risposte e ho creato connessioni MCP su misura che permettono ai clienti di aggiungere il proprio contesto in modo sicuro."
-    ],
+    "heading": "Chi sono",
+    "body": "Ciao, sono Zach. Sviluppo software da più di dieci anni. In Circadence guido il team che sviluppa l’interfaccia di RangeGPT, una piattaforma di IA che simula attacchi informatici reali su hardware in funzione.",
     "personalNote": "Quando non sono alla scrivania, sollevo pesi, gioco ai videogiochi, faccio escursioni nella natura o gioco a D&D.",
-    "inEnglish": "I dettagli qui sotto, le mie esperienze di lavoro e le citazioni sono in inglese."
+    "inEnglish": "Le mie esperienze di lavoro e le citazioni sono in inglese.",
+    "photo": "Zach Lamb, sorridente, con occhiali rotondi e camicia nera"
   },
   "footer": {
     "backToTop": "Torna in alto",
@@ -53,7 +51,7 @@
   },
   "contact": {
     "heading": "Contattami",
-    "intro": "Hai un ruolo, un progetto o una domanda su come guidare team frontend? Scrivimi. Di solito rispondo entro un giorno.",
+    "intro": "Hai un ruolo, un progetto o una domanda? Scrivimi. Di solito rispondo entro un giorno.",
     "name": "Nome",
     "email": "Email",
     "message": "Messaggio",
@@ -79,25 +77,17 @@
   "projects": {
     "heading": "Com’è nato questo sito",
     "text": "Sono mie fotografie, ridipinte perché l’acqua si muova. Cambiano solo i colori, come nei giochi degli anni Novanta. Un motore scritto in Rust disegna tutto sul tuo chip grafico.",
-    "built": "Il resto è semplice HTML in sei lingue, realizzato con Astro. Si legge bene anche senza JavaScript e resta fermo se hai chiesto meno movimento. L’ho costruito con Claude Code.",
+    "built": "Il resto è semplice HTML in sei lingue, realizzato con Astro.",
     "visit": "Vedi tutti e nove i luoghi",
     "how": "Come funzionano i dipinti"
   },
   "endorsements": {
-    "intro": "Cosa hanno detto manager e colleghi del lavorare con me.",
     "viewAllOnLinkedIn": "Vedi tutte le raccomandazioni su LinkedIn",
-    "viewAllOnLinkedInAria": "Vedi tutte le raccomandazioni su LinkedIn (si apre in nuova scheda)",
-    "readFull": "Leggi la raccomandazione completa"
-  },
-  "experience": {
-    "viewFullHistory": "Mostra tutto il percorso"
+    "viewAllOnLinkedInAria": "Vedi tutte le raccomandazioni su LinkedIn (si apre in nuova scheda)"
   },
   "education": {
     "certifications": "Certificazioni e Formazione",
     "degrees": "Formazione"
-  },
-  "skills": {
-    "intro": "Gli strumenti con cui lavoro e dove li ho usati."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -140,20 +130,23 @@
     }
   },
   "proof": {
-    "heading": "Risultati recenti",
-    "caption": "In Circadence, da settembre 2025.",
     "results": [
       {
+        "from": "Da 10 s a",
         "value": "5 s",
-        "label": "Risposta dell’IA, prima 10"
+        "label": "Risposta dell’IA"
       },
       {
         "value": "+50%",
         "label": "Valutazioni positive dell’IA"
+      },
+      {
+        "from": "Da 409 a",
+        "value": "10",
+        "label": "Elementi del backlog, raggruppati in progetti"
       }
     ],
-    "before": "elementi del backlog",
-    "after": "progetti in Linear"
+    "text": "Ho guidato tre colleghi nel rifacimento del canvas IA di RangeGPT. Lavoro anche sul backend e sugli strumenti LLM, e ho creato connessioni MCP su misura che permettono ai clienti di aggiungere i propri dati in modo sicuro."
   },
   "painting": {
     "fullScreen": "Vedi a schermo intero",
@@ -169,5 +162,12 @@
     "hour": "Ora del giorno",
     "only": "Mostra solo i colori che si muovono",
     "palette": "La tavolozza in questo momento"
+  },
+  "experience": {
+    "previous": "Precedente",
+    "next": "Successivo",
+    "all": "Vedi tutte",
+    "close": "Chiudi",
+    "linkedIn": "Vedi tutte su LinkedIn"
   }
 }

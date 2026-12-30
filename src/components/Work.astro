@@ -29,17 +29,16 @@ const choices = await Promise.all(
 ---
 
 {/* The painting itself, to play with. The controls sit beside it, or on a phone below it, so that what they do shows. */}
-<section class="scene scene-projects" data-scene data-place={places[0]!.id} data-hour={24 + HOUR}>
+<section class="scene-projects" data-scene data-place={places[0]!.id} data-hour={24 + HOUR}>
   {places.map(({ id }) => (
     <Place {t} {id} />
   ))}
-  <div id="projects" class="veil veil-left veil-upper">
-    <div class="shade" aria-hidden="true"></div>
+  <div id="projects">
     <div class="wrap">
-      <div class="words">
+      <div class="plate plate-wide">
         <h2>{t.projects.heading}</h2>
-        <p class="mt-5 text-lg">{t.projects.text}</p>
-        <p class="mt-4 text-lg">{t.projects.built}</p>
+        <p class="mt-4 leading-snug">{t.projects.text}</p>
+        <p class="mt-3 leading-snug">{t.projects.built}</p>
         <p class="mt-3 flex flex-wrap gap-x-7">
           <a
             class="link flex min-h-11 items-center"
@@ -63,10 +62,9 @@ const choices = await Promise.all(
       </div>
     </div>
   </div>
-  <div class="veil veil-left veil-lower">
-    <div class="shade" aria-hidden="true"></div>
+  <div class="controls">
     <div class="wrap">
-      <div class="words">
+      <div class="plate plate-wide">
         {/* First, so that on a phone the open painting is in view above it. */}
         <div data-needs-engine hidden class="mb-6 grid grid-cols-1 justify-items-start gap-3">
           <canvas
@@ -115,7 +113,7 @@ const choices = await Promise.all(
                 class="aspect-[16/9] w-full object-cover outline-4 -outline-offset-4 outline-transparent transition-[outline-color] duration-150 group-hover:outline-white/50 group-aria-pressed:outline-white"
               />
               <span
-                class="font-place mt-2 block text-2xl leading-none group-hover:underline sm:text-xl sm:leading-none"
+                class="font-place mt-2 block text-[min(1.5rem,8.4cqi)] leading-none group-hover:underline sm:text-xl sm:leading-none"
                 translate="no"
               >
                 {name}

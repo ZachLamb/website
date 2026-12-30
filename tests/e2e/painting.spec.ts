@@ -112,7 +112,7 @@ test('names each place clear of the words', async ({ page }) => {
       all
         .filter((place) => {
           const a = place.getBoundingClientRect();
-          const words = place.parentElement!.querySelector('.stage-words, .words')!;
+          const words = place.parentElement!.querySelector('.label, .plate')!;
           const b = words.getBoundingClientRect();
           return a.bottom > b.top || a.right > innerWidth;
         })
@@ -202,11 +202,11 @@ test.describe('moves', () => {
   test('from place to place as the page scrolls, and back', async ({ page }) => {
     const walk = [
       ['about', 'avalanche-lake'],
-      ['proof', 'columbine-lake'],
-      ['experience', 'enchantments'],
+      ['experience', 'columbine-lake'],
+      ['starbucks', 'enchantments'],
       ['contact', 'fitz-roy'],
       ['projects', 'avalanche-lake'],
-      ['experience', 'enchantments'],
+      ['starbucks', 'enchantments'],
       ['about', 'avalanche-lake'],
     ];
     for (const [id, there] of walk) {
@@ -298,7 +298,7 @@ test.describe('moves', () => {
     });
     const go = (id: string) =>
       page.locator(id).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
-    await go('#experience'); // Asks for the next place ahead of time.
+    await go('#regis-company'); // Asks for the next place ahead of time.
     await expect(painting(page)).toHaveAttribute('data-place', 'enchantments');
     await page.getByRole('button', place('Pause')).click();
     await go('#contact');

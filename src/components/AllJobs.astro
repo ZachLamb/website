@@ -1,0 +1,84 @@
+---
+/* eslint-disable astro/jsx-a11y/no-autofocus -- It only takes effect when the list is opened, as a dialog should. */
+import { experiences, highlighted } from '@/data/experience';
+import { socialLinks } from '@/data/social';
+import type { Locale, Messages } from '@/lib/i18n';
+
+/** Every job on one card. Opened by the buttons in JobNav.astro. */
+type Props = { t: Messages; locale: Locale };
+const { t, locale } = Astro.props;
+const linkedIn = socialLinks.find(({ icon }) => icon === 'linkedin')!.url;
+const [first] = t.proof.results;
+const stops: Record<string, string> = {
+  circadence: 'experience',
+  ...Object.fromEntries(highlighted.map(({ id }) => [id, id])),
+};
+const jobs = experiences.map((job, i) => ({
+  ...job,
+  stop: stops[job.id],
+  highlight: i === 0 ? { ...first!, figure: first!.value } : job.highlight,
+}));
+---
+
+<div id="jobs" popover role="dialog" aria-labelledby="jobs-title" class="jobs scene-experience">
+  <div class="flex items-center justify-between gap-4">
+    <h2 id="jobs-title">{t.sections.experience}</h2>
+    <button
+      type="button"
+      popovertarget="jobs"
+      popovertargetaction="hide"
+      autofocus
+      class="link min-h-11 font-semibold"
+    >
+      {t.experience.close}
+    </button>
+  </div>
+  {/* First, so that it is never below the fold. */}
+  <p class="flex flex-wrap gap-x-6 font-semibold">
+    <a
+      class="link inline-flex min-h-11 items-center"
+      href={`/${locale}/resume`}
+      target="_blank"
+      rel="noopener"
+      aria-label={t.footer.viewResume}
+    >
+      {t.footer.resume}
+    </a>
+    <a
+      class="link inline-flex min-h-11 items-center"
+      href={linkedIn}
+      target="_blank"
+      rel="noopener"
+    >
+      {t.experience.linkedIn}
+      <span class="sr-only">&nbsp;({t.common.newTab})</span>
+    </a>
+  </p>
+  <ol class="mt-2 grid gap-3 leading-snug">
+    {jobs.map(({ company, position, startDate, endDate, stop, highlight }, i) => (
+      <li lang="en">
+        <span class="flex flex-wrap justify-between gap-x-4">
+          {stop ? (
+            <a class="link font-semibold" href={`#${stop}`}>
+              {company}
+            </a>
+          ) : (
+            <strong class="font-semibold">{company}</strong>
+          )}
+          <span class="text-mist-dim tabular-nums">
+            {startDate} – {endDate}
+          </span>
+        </span>
+        {position !== company && <span class="block">{position}</span>}
+        {highlight && (
+          <span class="block text-mist-dim" lang={i === 0 ? locale : undefined}>
+            <strong class="font-semibold text-(--glow)">
+              {highlight.from} {highlight.figure}
+            </strong>{' '}
+            {highlight.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</div>

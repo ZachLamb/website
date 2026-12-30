@@ -5,15 +5,15 @@
   },
   "site": {
     "name": "Zach Lamb",
-    "title": "Lead UI Developer",
-    "description": "Lead UI Developer bei Circadence, wo mein Team die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich entwickle auch Full-Stack-Features in React und TypeScript."
+    "title": "Lead Full-Stack Dev",
+    "description": "Lead Full-Stack Dev bei Circadence, wo mein Team die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich entwickle auch Full-Stack-Features in React und TypeScript."
   },
   "notFound": {
     "heading": "Diese Seite gibt es nicht",
     "home": "Zur Startseite"
   },
   "nav": {
-    "trailGuide": "Was ich mache",
+    "trailGuide": "Über mich",
     "trailLog": "Erfahrung",
     "recommendations": "Empfehlungen",
     "gear": "Kenntnisse",
@@ -27,22 +27,20 @@
   },
   "hero": {
     "title": "Zach Lamb",
-    "subtitle": "Lead UI Developer",
-    "lede": "Ich leite ein Team, das Cybersicherheits-Trainingstools für neue Bedrohungen weltweit entwickelt.",
-    "ledeShort": "Bei Circadence leite ich ein Team für Cybersicherheitstraining.",
+    "subtitle": "Lead Full-Stack Dev",
+    "lede": "Ich entwickle KI- und Cybersicherheits-Tools, vom React-Frontend bis zur Cloud, in der sie laufen.",
+    "ledeShort": "Ich entwickle KI- und Cybersicherheits-Tools, vom Frontend bis zur Cloud.",
     "availability": "Denver, offen für Remote und Hybrid",
     "getInTouch": "Kontakt aufnehmen",
     "learnMore": "Meine Erfahrung ansehen",
     "mapLegend": "Abschnitte dieser Seite"
   },
   "about": {
-    "heading": "Was ich mache",
-    "body": [
-      "Ich entwickle seit mehr als zehn Jahren Software. Bei Circadence leite ich das Team, das die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert. Ich gebe die Richtung im Frontend vor und bin der wichtigste technische Ansprechpartner für unsere Partnerschaft mit NTT Data Japan.",
-      "RangeGPT stellt einzigartige Anforderungen, deshalb beschäftige ich mich ständig mit den neuesten LLM-Techniken und -Tools. Mit Langfuse-Traces und Prompt-Evals habe ich die Antworten verbessert und eigene MCP-Verbindungen entwickelt, über die Kunden ihren eigenen Kontext sicher einbinden können."
-    ],
+    "heading": "Über mich",
+    "body": "Hallo, ich bin Zach. Ich entwickle seit mehr als zehn Jahren Software. Bei Circadence leite ich das Team, das die Oberfläche von RangeGPT entwickelt, einer KI-Plattform, die echte Cyberangriffe auf realer Hardware simuliert.",
     "personalNote": "Wenn ich nicht am Schreibtisch sitze, stemme ich Gewichte, spiele Videospiele, wandere in der Natur oder spiele D&D.",
-    "inEnglish": "Die folgenden Details, mein Werdegang und die Zitate sind auf Englisch."
+    "inEnglish": "Mein Werdegang und die Zitate sind auf Englisch.",
+    "photo": "Zach Lamb, lächelnd, mit runder Brille und schwarzem Hemd"
   },
   "footer": {
     "backToTop": "Nach oben",
@@ -53,7 +51,7 @@
   },
   "contact": {
     "heading": "Kontakt aufnehmen",
-    "intro": "Eine Stelle, ein Projekt oder eine Frage zur Leitung von Frontend-Teams? Schreib mir eine Nachricht. Ich antworte in der Regel innerhalb eines Tages.",
+    "intro": "Hast du eine Stelle, ein Projekt oder eine Frage? Schreib mir. Ich antworte in der Regel innerhalb eines Tages.",
     "name": "Name",
     "email": "E-Mail",
     "message": "Nachricht",
@@ -79,25 +77,17 @@
   "projects": {
     "heading": "Wie diese Seite entstand",
     "text": "Das sind meine eigenen Fotos, neu gemalt, damit sich das Wasser bewegt. Nur die Farben ändern sich, wie in Spielen der 1990er. Eine in Rust geschriebene Engine zeichnet alles auf deinem Grafikchip.",
-    "built": "Der Rest ist einfaches HTML in sechs Sprachen, gebaut mit Astro. Die Seite lässt sich auch ohne JavaScript gut lesen und hält still, wenn du weniger Bewegung eingestellt hast. Gebaut habe ich sie mit Claude Code.",
+    "built": "Der Rest ist einfaches HTML in sechs Sprachen, gebaut mit Astro.",
     "visit": "Alle neun Orte ansehen",
     "how": "So funktionieren die Bilder"
   },
   "endorsements": {
-    "intro": "Was Vorgesetzte und Teammitglieder über die Zusammenarbeit mit mir gesagt haben.",
     "viewAllOnLinkedIn": "Alle Empfehlungen auf LinkedIn ansehen",
-    "viewAllOnLinkedInAria": "Alle Empfehlungen auf LinkedIn ansehen (öffnet in neuem Tab)",
-    "readFull": "Ganze Empfehlung lesen"
-  },
-  "experience": {
-    "viewFullHistory": "Vollständigen Werdegang anzeigen"
+    "viewAllOnLinkedInAria": "Alle Empfehlungen auf LinkedIn ansehen (öffnet in neuem Tab)"
   },
   "education": {
     "certifications": "Zertifizierungen & Weiterbildung",
     "degrees": "Ausbildung"
-  },
-  "skills": {
-    "intro": "Womit ich arbeite und wo ich es eingesetzt habe."
   },
   "privacy": {
     "pageTitle": "Privacy Policy",
@@ -140,20 +130,23 @@
     }
   },
   "proof": {
-    "heading": "Aktuelle Ergebnisse",
-    "caption": "Bei Circadence, seit September 2025.",
     "results": [
       {
+        "from": "10 s auf",
         "value": "5 s",
-        "label": "KI-Antwortzeit, vorher 10"
+        "label": "KI-Antwortzeit"
       },
       {
         "value": "+50%",
         "label": "Positive Bewertungen der KI-Antworten"
+      },
+      {
+        "from": "409 auf",
+        "value": "10",
+        "label": "Backlog-Einträge, zu Projekten gebündelt"
       }
     ],
-    "before": "Backlog-Einträge",
-    "after": "Projekte in Linear"
+    "text": "Mit drei Teammitgliedern habe ich unter meiner Leitung das KI-Canvas von RangeGPT neu gebaut. Ich arbeite auch am Backend und an den LLM-Tools und habe eigene MCP-Verbindungen entwickelt, über die Kunden ihre Daten sicher einbinden können."
   },
   "painting": {
     "fullScreen": "Im Vollbild ansehen",
@@ -169,5 +162,12 @@
     "hour": "Tageszeit",
     "only": "Nur die bewegten Farben zeigen",
     "palette": "Die Palette in diesem Moment"
+  },
+  "experience": {
+    "previous": "Zurück",
+    "next": "Weiter",
+    "all": "Alle ansehen",
+    "close": "Schließen",
+    "linkedIn": "Alle auf LinkedIn ansehen"
   }
 }

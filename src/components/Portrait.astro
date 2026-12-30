@@ -1,0 +1,22 @@
+---
+import painted from '@/assets/portrait/painted.png';
+import photo from '@/assets/portrait/photo.webp';
+
+type Props = { alt: string };
+const { alt } = Astro.props;
+---
+
+<div class="photo">
+  <img src={painted.src} width={painted.width} height={painted.height} {alt} fetchpriority="low" />
+  <canvas
+    data-portrait={photo.src}
+    width={photo.width}
+    height={photo.height}
+    aria-hidden="true"
+    hidden
+  ></canvas>
+</div>
+
+<script>
+  import '@/scripts/portrait';
+</script>

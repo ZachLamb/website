@@ -1,4 +1,5 @@
 import { gzipSync } from 'node:zlib';
+import type { Page } from '@playwright/test';
 import { expect, hasMoved, LAPTOP, painting, PHONE, test } from './helpers';
 
 const LOCALES = ['en', 'es', 'de', 'it', 'ja', 'zh'];
@@ -17,9 +18,6 @@ for (const viewport of SIZES) {
     for (const locale of LOCALES) {
       test(`${locale} fits, and opens with the name, role and first step`, async ({ page }) => {
         await page.goto(`/${locale}`);
-        await page
-          .locator('details')
-          .evaluateAll((all: HTMLDetailsElement[]) => all.forEach((d) => (d.open = true)));
         // Less motion hides the painting's controls, but they have to fit too.
         await page
           .locator('[data-needs-engine]')
@@ -98,8 +96,13 @@ test('the results section is never cut off while it is held in view', async ({ p
     for (const locale of LOCALES) {
       await page.goto(`/${locale}`);
       const room = await page.locator('.stage').evaluate((stage) => {
-        const top = stage.querySelector('h2')!.getBoundingClientRect().top;
-        return top - stage.getBoundingClientRect().top;
+        // From the heading's foot to the box, and from the box's foot to the stage's.
+        const box = stage.querySelector('.plate')!.getBoundingClientRect();
+        const heading = stage.querySelector('h2')!.getBoundingClientRect();
+        return Math.min(
+          box.top - heading.bottom,
+          stage.getBoundingClientRect().bottom - box.bottom,
+        );
       });
       expect(room, `${locale} at ${width} by ${height}`).toBeGreaterThanOrEqual(0);
     }
@@ -256,6 +259,9 @@ test('the menu offers the resume and marks the section being read', async ({ pag
   await expect(current).toHaveCount(0);
   await page.locator('#experience').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
   await expect(current).toHaveText('Experience');
+  // Each job is a scene of its own, but still that section.
+  await page.locator('#purple').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+  await expect(current).toHaveText('Experience');
   await page.getByRole('button', { name: /menu/i }).click();
   await expect(page.locator('#menu').getByRole('link', { name: /resume/i })).toBeVisible();
 });
@@ -300,7 +306,7 @@ test('on a phone the header is one button, and the menu has the rest', async ({ 
 test('each place named on the way opens its own painting full screen', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto('/en');
-  const plate = page.locator('.scene-experience .place');
+  const plate = page.locator('#starbucks .place');
   await plate.evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
   const link = plate.getByRole('link', { name: /View full screen\s+The Enchantments/ });
   await expect(link).toBeVisible({ timeout: 20_000 });
@@ -373,13 +379,16 @@ test('loads under its content policy, with little script before the painting', a
 const SCENES = [
   '#top',
   '#about',
-  '#proof',
   '#experience',
+  '#starbucks',
+  '#stellarfi',
+  '#purple',
+  '#regis-company',
   '#endorsements',
   '#skills',
   '#contact',
   '#projects',
-  '.veil-lower',
+  '.controls',
 ];
 for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
   test(`every scene's words are legible at ${viewport.width} px`, async ({ page }) => {
@@ -395,7 +404,7 @@ for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
     const show = (opacity: string) =>
       page.evaluate((value) => {
         // The words, but not the shade behind them.
-        const words = '.wrap:not(:has(.shade)), :is(.patch, .role) > :not(.shade), .place > p';
+        const words = '.plate > *, .label > *, .title-card > :not(.shade), .place > p';
         for (const e of document.querySelectorAll<HTMLElement>(words)) e.style.opacity = value;
       }, opacity);
     for (const id of SCENES) {
@@ -405,6 +414,8 @@ for (const viewport of [LAPTOP, { width: 1024, height: 700 }, PHONE]) {
         [...scene.querySelectorAll('h1, h2, h3, p, dt, dd, li, label, a.link')].flatMap((word) => {
           const text = document.createRange();
           text.selectNodeContents(word);
+          const unseen = word.querySelector('.sr-only');
+          if (unseen) text.setEndBefore(unseen);
           const { x, y, width, height } = text.getBoundingClientRect();
           const style = getComputedStyle(word);
           // Under the header, off the screen, or only for screen readers.
@@ -462,7 +473,7 @@ for (const width of [320, 393, 1024, 1440]) {
     const cut = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          '#skills dl > div, #endorsements h2, #proof .figure, [data-choose] span',
+          '#skills dl > div, .plate h2, .company, .figure, [data-choose] span',
         ),
       ]
         .filter((el) => {
@@ -478,9 +489,9 @@ for (const width of [320, 393, 1024, 1440]) {
     );
     expect(cut).toEqual([]);
     const tops = await page
-      .locator('#proof .figure')
+      .locator('#experience .figure')
       .evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)));
-    expect(new Set(tops).size).toBe(2); // Four figures, two by two.
+    expect(new Set(tops).size).toBe(2); // Two figures, and one below them.
     // "Enchantments" in one piece: two lines at most, for its two words.
     const name = page.locator('[data-choose=enchantments] span');
     const lines = await name.evaluate(
@@ -490,16 +501,121 @@ for (const width of [320, 393, 1024, 1440]) {
   });
 }
 
-test('the shade behind a job is there before its words are', async ({ page }) => {
+test('the box of a job is there before its words are', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 659 });
   await page.goto('/en');
-  const role = page.locator('.role').first();
-  await expect(role.locator('h3')).toHaveCSS('opacity', '0');
-  await expect(role).toHaveCSS('opacity', '1');
+  const box = page.locator('#starbucks .plate');
+  await expect(box.locator('h3')).toHaveCSS('opacity', '0');
+  await expect(box).toHaveCSS('opacity', '1');
 });
 
 test("the browser's own bar takes the header's colour", async ({ page }) => {
   await page.goto('/en');
   await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
   await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#070f24');
+});
+
+test.describe('the portrait', () => {
+  const portrait = '[data-portrait]';
+  const middle = (page: Page) =>
+    page
+      .locator('.photo')
+      .evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
+
+  test('sharpens into the photo while its box is pointed at', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', "Playwright's WebKit on macOS never delivers the mouse");
+    await page.setViewportSize(LAPTOP);
+    await page.goto('/en');
+    test.skip(await page.evaluate(() => matchMedia('(hover: none)').matches));
+    await expect(page.locator(portrait)).toHaveAttribute('data-across', '4');
+    await middle(page);
+    await expect(page.locator(portrait)).toBeHidden(); // The painted picture is whole.
+    await page.locator('#about h2').hover();
+    await expect(page.locator(portrait)).toHaveAttribute('data-across', '512');
+    await expect(page.locator(portrait)).toBeVisible();
+    await page.mouse.move(5, 300);
+    await expect(page.locator(portrait)).toBeHidden();
+  });
+
+  test.describe('on a touch screen', () => {
+    test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
+    test.skip(({ browserName }) => browserName === 'firefox', 'Firefox has no phone to imitate');
+
+    test('sharpens in the middle of the window, and at a tap', async ({ page }) => {
+      await page.goto('/en');
+      await middle(page);
+      await expect(page.locator(portrait)).toHaveAttribute('data-across', '512');
+      await page.locator('.photo').tap();
+      await expect(page.locator(portrait)).toBeHidden();
+      await page.locator('.photo').tap();
+      await expect(page.locator(portrait)).toBeVisible();
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await expect(page.locator(portrait)).toBeHidden();
+    });
+
+    test('sharpens on a phone held sideways', async ({ page }) => {
+      await page.setViewportSize({ width: 844, height: 390 });
+      await page.goto('/en');
+      await middle(page);
+      await expect(page.locator(portrait)).toHaveAttribute('data-across', '512');
+    });
+  });
+
+  test('stays as painted when the photo fails to load', async ({ page }) => {
+    await page.setViewportSize(LAPTOP);
+    await page.route(/\/photo\..*webp$/, (route) => route.abort());
+    await page.goto('/en');
+    await expect(page.locator(portrait)).toHaveAttribute('data-across', '4');
+    // What pointing at it does, in browsers where the tests have no mouse.
+    await page.locator('#about .plate').dispatchEvent('pointerenter', { pointerType: 'mouse' });
+    await middle(page);
+    await expect(page.locator(portrait)).toBeHidden();
+    await page.waitForTimeout(500);
+    await expect(page.locator(portrait)).toBeHidden();
+  });
+
+  test('swaps without the steps in between with less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/en');
+    await expect(page.locator(portrait)).toBeHidden();
+    await expect(page.locator('.photo img')).toBeVisible();
+  });
+});
+
+test('goes from job to job, and lists them all at once', async ({ page }) => {
+  await page.setViewportSize(LAPTOP);
+  await page.goto('/en');
+  const near = (id: string) =>
+    expect
+      .poll(() => page.locator(id).evaluate((e) => Math.abs(e.getBoundingClientRect().top)))
+      .toBeLessThan(100);
+  await page.locator('#experience').getByRole('link', { name: 'Next: Starbucks' }).click();
+  await near('#starbucks');
+  await page.locator('#starbucks').getByRole('link', { name: 'Previous: Circadence' }).click();
+  await near('#experience');
+  await page.locator('#experience').getByRole('button', { name: 'See all' }).click();
+  const all = page.getByRole('dialog', { name: 'Experience' });
+  await expect(all.getByRole('button', { name: 'Close' })).toBeFocused();
+  await expect(all.getByRole('listitem')).toHaveCount(11);
+  await expect(all.getByRole('link', { name: 'See all on LinkedIn' })).toHaveAttribute(
+    'href',
+    /linkedin\.com\/in\/lambzachary/,
+  );
+  await all.getByRole('link', { name: 'Purple' }).click();
+  await expect(all).toBeHidden();
+  await near('#purple');
+});
+
+test('shows every word of a job that is held in view, down to its buttons', async ({ page }) => {
+  for (const [width, height] of [
+    [768, 1024],
+    [1920, 1080],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/en');
+    await page.locator('#experience').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+    const all = page.locator('#experience').getByRole('button', { name: 'See all' });
+    await expect(all).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#experience .plate > p').last()).toHaveCSS('opacity', '1');
+  }
 });

@@ -87,7 +87,7 @@ const person = toJsonLd({
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Zach Lamb, Lead UI Developer, over a painting of Avalanche Lake"
+      content="Zach Lamb, Lead Full-Stack Dev, over a painting of Avalanche Lake"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-figtree" preload />
@@ -303,10 +303,11 @@ const person = toJsonLd({
     </footer>
     <Analytics />
     <script>
-      const menu = document.querySelector<HTMLElement>('#menu');
-      menu?.addEventListener('click', (event) => {
-        if ((event.target as Element).closest('a')) menu.hidePopover();
-      });
+      for (const sheet of document.querySelectorAll<HTMLElement>('[popover]')) {
+        sheet.addEventListener('click', (event) => {
+          if ((event.target as Element).closest('a')) sheet.hidePopover();
+        });
+      }
       // Remembered for the next visit to "/", which sends people to their language.
       // Safari refuses a secure cookie over http, even from this computer.
       const secure = location.protocol === 'https:' ? '; secure' : '';

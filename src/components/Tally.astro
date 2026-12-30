@@ -1,10 +1,12 @@
 ---
+import JobNav from './JobNav.astro';
 import Place from './Place.astro';
+import { experiences } from '@/data/experience';
 import type { Messages } from '@/lib/i18n';
 
 type Props = { t: Messages };
 const { t } = Astro.props;
-const { proof } = t;
+const { company, position, startDate, endDate } = experiences[0]!;
 ---
 
 {/* 409 pixels gather into ten stacks as the page scrolls; see tally.ts. The words say the same. */}
@@ -17,29 +19,32 @@ const { proof } = t;
   data-view-upright="0.6 0.45 0.85"
 >
   <Place {t} id="columbine-lake" />
-  <div id="proof" class="stage veil-left">
+  <div id="experience" class="stage">
     <canvas data-tally aria-hidden="true"></canvas>
-    <div class="stage-words">
-      <div class="shade" aria-hidden="true"></div>
-      <div class="wrap">
-        <h2 class="max-w-[33rem]">{proof.heading}</h2>
-        <p class="mt-4 text-lg">{proof.caption}</p>
-        <div class="mt-6 grid max-w-[33rem] grid-cols-2 items-start gap-x-6 gap-y-7">
-          {proof.results.map(({ value, label }) => (
+    <div class="wrap">
+      <div class="label">
+        <h2>{t.sections.experience}</h2>
+      </div>
+      <div class="plate plate-wide">
+        <h3 class="company">{company}</h3>
+        <p class="mt-2 leading-snug" lang="en">
+          <strong class="font-semibold">{position}</strong>
+          <span class="block text-mist-dim">
+            {startDate} – {endDate}
+          </span>
+        </p>
+        <div class="results">
+          {t.proof.results.map(({ from, value, label }) => (
             <p>
-              <strong class="figure">{value}</strong>
+              <strong class="figure">
+                {from && <small>{from}</small>} {value}
+              </strong>
               <span class="mt-3 block leading-snug">{label}</span>
             </p>
           ))}
-          <p>
-            <strong class="figure">409</strong>
-            <span class="mt-3 block leading-snug">{proof.before}</span>
-          </p>
-          <p>
-            <strong class="figure text-(--glow)">10</strong>
-            <span class="mt-3 block leading-snug">{proof.after}</span>
-          </p>
         </div>
+        <p class="mt-4 leading-snug text-mist-dim">{t.proof.text}</p>
+        <JobNav {t} at={0} />
       </div>
     </div>
   </div>

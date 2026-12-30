@@ -6,7 +6,8 @@ export type ExperienceEntry = {
   endDate: string;
   description: string[];
   techStack: string[];
-  featured: boolean;
+  /** What the home page shows of it: one number, and a line about the work. */
+  highlight?: { from?: string; figure: string; label: string; note: string };
   /** Why it ended, shown beside the dates. */
   ended?: string;
 };
@@ -15,7 +16,7 @@ export const experiences: ExperienceEntry[] = [
   {
     id: 'circadence',
     company: 'Circadence',
-    position: 'Lead UI Developer',
+    position: 'Lead Full-Stack Dev',
     startDate: 'Sep 2025',
     endDate: 'Present',
     description: [
@@ -35,7 +36,6 @@ export const experiences: ExperienceEntry[] = [
       'Agile',
       'Roadmap Planning',
     ],
-    featured: true,
   },
   {
     id: 'starbucks',
@@ -49,7 +49,12 @@ export const experiences: ExperienceEntry[] = [
       'Upgraded UI libraries, raising the Lighthouse performance score from 65 to 90',
     ],
     techStack: ['TypeScript', 'React', 'GraphQL', 'Apollo Client'],
-    featured: true,
+    highlight: {
+      from: '65 to',
+      figure: '90',
+      label: 'Lighthouse performance score',
+      note: 'I helped build a new web app for store managers.',
+    },
   },
   {
     id: 'stellarfi',
@@ -63,7 +68,11 @@ export const experiences: ExperienceEntry[] = [
       'Built an E2E testing framework that uncovered two major regression bugs in the production account-creation flow',
     ],
     techStack: ['TypeScript', 'React', 'API Development', 'E2E Testing'],
-    featured: true,
+    highlight: {
+      figure: '~100',
+      label: 'New users a week from a brand refresh',
+      note: 'I created the design system behind it. Before that, I built the feature Sana Benefits members use to choose a healthcare plan.',
+    },
   },
   {
     id: 'sana-benefits',
@@ -77,7 +86,6 @@ export const experiences: ExperienceEntry[] = [
       'Built the feature members use to choose a healthcare plan',
     ],
     techStack: ['React', 'Jest', 'SASS', 'Ruby on Rails'],
-    featured: true,
   },
   {
     id: 'purple',
@@ -92,7 +100,11 @@ export const experiences: ExperienceEntry[] = [
       'Raised test coverage by 40% with Jest and React Testing Library',
     ],
     techStack: ['Vue.js', 'React', 'Redux', 'SASS', 'Docker', 'AWS', 'Commerce Tools'],
-    featured: true,
+    highlight: {
+      figure: '+40%',
+      label: 'Test coverage',
+      note: 'I built promotions for multi-million-dollar sales and created the order-history feature.',
+    },
   },
   {
     id: 'regis-company',
@@ -107,7 +119,12 @@ export const experiences: ExperienceEntry[] = [
       'Used my UX background to help design, development, and product work together, raising productivity 20% on our burndown charts',
     ],
     techStack: ['React', 'Python', 'MobX'],
-    featured: true,
+    highlight: {
+      from: '6 s to',
+      figure: '500 ms',
+      label: 'Project load time',
+      note: 'I integrated a new Python API for a corporate training app.',
+    },
   },
   {
     id: 'charter',
@@ -121,7 +138,6 @@ export const experiences: ExperienceEntry[] = [
       'Ran user tests that informed the next six months of the product roadmap',
     ],
     techStack: ['React', 'Redux', 'WebSockets', 'RethinkDB'],
-    featured: false,
   },
   {
     id: 'freelance',
@@ -134,7 +150,6 @@ export const experiences: ExperienceEntry[] = [
       'Made visual assets and interactive prototypes',
     ],
     techStack: [],
-    featured: false,
   },
   {
     id: 'gogo-business-aviation',
@@ -148,7 +163,6 @@ export const experiences: ExperienceEntry[] = [
       'Wrote end-to-end tests with Mocha.js',
     ],
     techStack: ['MongoDB', 'Express', 'Angular', 'Node.js', 'Mocha.js'],
-    featured: false,
   },
   {
     id: 'playful-computation',
@@ -162,7 +176,6 @@ export const experiences: ExperienceEntry[] = [
       'Led marketing for a university hackathon',
     ],
     techStack: ['Jekyll', 'HTML', 'CSS', 'jQuery', 'Android'],
-    featured: false,
   },
   {
     id: 'cu-boulder-it',
@@ -175,6 +188,10 @@ export const experiences: ExperienceEntry[] = [
       'Developed a lab website and built a web app tracking department printer charges',
     ],
     techStack: ['HTML', 'CSS', 'Django', 'MySQL', 'Git'],
-    featured: false,
   },
 ];
+
+/** Those with a scene of their own on the home page. The latest has one too, with its words in every language; see Tally.astro. */
+export const highlighted = experiences.flatMap((job) =>
+  job.highlight ? [{ ...job, highlight: job.highlight }] : [],
+);

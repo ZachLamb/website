@@ -111,7 +111,7 @@ styles = {
 
 # --- content ---
 NAME = "Zach Lamb"
-TITLE = "Lead UI Developer"
+TITLE = "Lead Full-Stack Dev"
 AVAILABILITY = "Open to remote"
 CONTACT = (
     "zachlamb.io &nbsp;·&nbsp; "
@@ -120,7 +120,7 @@ CONTACT = (
 )
 
 SUMMARY = (
-    "Lead UI Developer at Circadence, where my team builds the interface for RangeGPT, an AI "
+    "Lead Full-Stack Dev at Circadence, where my team builds the interface for RangeGPT, an AI "
     "platform that simulates real cyberattacks on live hardware. I lead the team, run our "
     "agile process, help shape the product roadmap, and ship full-stack features in React "
     "and TypeScript. Human-centered design background, Certified ScrumMaster."
@@ -130,7 +130,7 @@ SUMMARY = (
 EXPERIENCE = [
     {
         "company": "Circadence",
-        "position": "Lead UI Developer",
+        "position": "Lead Full-Stack Dev",
         "start": "Sep 2025",
         "end": "Present",
         "bullets": [
